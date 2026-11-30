@@ -4,7 +4,7 @@
  * A validação do IS fica em Pendências → IMPOSTO SELETIVO, separada da de IBS/CBS e com o mesmo funcionamento:
  * produtos do Anexo XVII aguardando validação, escolha marcada na hora e gravada, "Validados nesta análise" depois de
  * recarregar, falha de comunicação desfaz a marcação. O Relatório Final volta ao layout anterior e o relatório
- * IMPOSTO SELETIVO (7 colunas) só traz os produtos validados.
+ * IMPOSTO SELETIVO (8 colunas, sem valor do IS; na revenda a CBS é integral) só traz os produtos validados.
  *
  * A. XMLs reais da padaria (agosto/2026)   B. as mesmas notas como venda do fabricante em março/2027   C. 10.000 XMLs
  * IBS/CBS: os vereditos não mudam com as escolhas do IS.
@@ -250,11 +250,21 @@ try {
   await aba("Relatório Final");
   const relIS = await relatorio("is");
   const lin = (cp) => relIS.linhas.find((l) => l[0] === cp);
-  ok(relIS.linhas.length === 2 && relIS.linhas.every((l) => l.length === 7), "relatório IMPOSTO SELETIVO: só os 2 produtos validados, em 7 colunas (formato do relatório final)");
-  ok(lin(coca.cProd)[3] === "Não incide" && lin(coca.cProd)[4] === "IBS/CBS 1% (CBS 0,9% + IBS 0,1%) — tributação integral" && /tributação de IBS\/CBS do enquadramento/.test(lin(coca.cProd)[6]),
-    `sem IS: a coluna mostra a alíquota de IBS/CBS do enquadramento: "${lin(coca.cProd).slice(3, 6).join(" | ")}"`);
-  ok(lin(vinho.cProd)[3] === "Incide (recolhido na etapa anterior)" && lin(vinho.cProd)[4] === "0%" && lin(vinho.cProd)[5] === "0,00" && /sem nova cobrança na revenda/.test(lin(vinho.cProd)[6]) && /custo de aquisição/.test(lin(vinho.cProd)[6]),
-    `com IS na revenda: alíquota de registro 0%, sem nova cobrança (IS integra o custo de aquisição): "${lin(vinho.cProd).slice(3, 6).join(" | ")}"`);
+  const colunasIS = await pagina.evaluate(() => COLUNAS_RELATORIO_IS);
+  ok(colunasIS.join("|") === "Código produto|Descrição|NCM|Imposto Seletivo|Alíquota IS|CBS (alíquota de registro)|IBS (alíquota de registro)|Instrução" && !colunasIS.some((c) => /Valor/i.test(c)),
+    "relatório IMPOSTO SELETIVO: colunas Imposto Seletivo e Alíquota IS mantidas, CBS e IBS separadas, sem a coluna \"Valor do IS\"");
+  ok(relIS.linhas.length === 2 && relIS.linhas.every((l) => l.length === 8), "relatório IMPOSTO SELETIVO: só os 2 produtos validados, em 8 colunas");
+  ok(lin(coca.cProd)[3] === "Não incide" && lin(coca.cProd)[4] === "Não se aplica" && lin(coca.cProd)[5] === "CBS 0,9% — integral" && lin(coca.cProd)[6] === "IBS 0,1% — integral" && /tributação de IBS\/CBS do enquadramento/.test(lin(coca.cProd)[7]),
+    `sem IS: CBS e IBS do enquadramento: "${lin(coca.cProd).slice(3, 7).join(" | ")}"`);
+  const lv = lin(vinho.cProd);
+  ok(lv[3] === "Sujeito ao IS — recolhido na etapa anterior" && /^8%/.test(lv[4]),
+    `revenda: produto identificado como sujeito ao IS e alíquota do IS visível: "${lv.slice(3, 5).join(" | ")}"`);
+  ok(lv[5] === "CBS 0,9% — integral (sem redução pelo IS)" && lv[5] === "CBS " + "0,9%" + " — integral (sem redução pelo IS)" && lv[6] === "IBS 0,1% — integral",
+    `revenda: CBS com a alíquota integral, a mesma de um produto sem IS (o IS não reduz a CBS): "${lv.slice(5, 7).join(" | ")}"`);
+  ok(/^REVENDA — TRIBUTADA INTEGRALMENTE\./.test(lv[7]) && /não reduz, não abate, não compensa e não modifica a alíquota nem o valor da CBS/.test(lv[7])
+    && /recolhido na etapa anterior da cadeia/.test(lv[7]) && /incorporado ao custo do produto/.test(lv[7]) && /comprometer a margem/.test(lv[7])
+    && /Identificar o IS não significa reduzir a CBS da revenda/.test(lv[7]) && /com alíquota de 8%/.test(lv[7]),
+    "instrução da revenda: TRIBUTADA INTEGRALMENTE, CBS integral, alíquota do IS e explicação do IS já recolhido na etapa anterior (custo e margem)");
   ok(!lin(cerveja.cProd), "produto com validação fiscal pendente não aparece no relatório");
   for (const f of ["csv", "excel", "pdf"]) { const d = await exportar(f); if (d.bytes < 500) ok(false, `exportação ${f} vazia`); }
   ok(true, "relatório IMPOSTO SELETIVO: CSV, Excel e PDF exportados");
@@ -289,8 +299,9 @@ try {
   const relB = await relatorio("is");
   const lb = relB.linhas.find((l) => l[0] === acucar.cProd);
   const lc = relB.linhas.find((l) => l[0] === cerv.cProd);
-  ok(relB.linhas.length === 2 && lb[3] === "Incide" && lb[4] === "2,6%" && lb[5] === acucar.valorFinal.toFixed(2).replace(".", ","), `fabricante (CFOP 5101): a alíquota da MP é registrada e o IS calculado — a regra de 0% vale só para a revenda: "${lb.slice(3, 6).join(" | ")}"`);
-  ok(lc[3] === "Incide" && lc[4] === "4,2%" && lc[5] !== "Não calculado", `relatório: "${lc.slice(3, 6).join(" | ")}"`);
+  ok(relB.linhas.length === 2 && relB.linhas.every((l) => l.length === 8) && lb[3] === "Incide — destacar na saída" && /^2,6%/.test(lb[4]) && /^CBS/.test(lb[5]) && /^IBS/.test(lb[6]) && /grupo IS da NF-e/.test(lb[7]),
+    `fabricante (CFOP 5101): alíquota da MP, destaque do IS na saída e CBS/IBS do enquadramento, sem coluna de valor: "${lb.slice(3, 7).join(" | ")}"`);
+  ok(lc[3] === "Incide — destacar na saída" && /^4,2%/.test(lc[4]), `relatório: "${lc.slice(3, 7).join(" | ")}"`);
   tabela.push({ cenario: "B. fabricante 2027", processar: seg(tProc), "pendências IS": seg(tAba), "relatório IS": seg(relB.ms), produtos: ps.length, "Anexo XVII": doAnexo.length });
 
   // ---------- C. 10.000 XMLs ----------

@@ -754,8 +754,12 @@ const COLUNAS_RELATORIO_FINAL=['Código produto','Descrição','NCM','cClassTrib
 const COLUNAS_RELATORIO_RISCO=['cProd','Descrição','NCM informado','NCM adequado / possível enquadramento','CST atual','CST esperado','cClassTrib atual','cClassTrib esperado','Redução IBS','Redução CBS','Alíquota aplicável','Alíquota atualmente considerada','Diferença (R$)','Motivo do INCORRETO — risco','Fundamento legal','Fonte','Instrução'];
 /** Recálculo e Corretos: as colunas do relatório final mais o resultado e o impacto do recálculo. */
 const COLUNAS_RELATORIO_IMPACTO=COLUNAS_RELATORIO_FINAL.concat(['Resultado','Economia (R$)','Valor a pagar (R$)']);
-/** Imposto Seletivo: mesmo formato do relatório final, só com os produtos validados em Pendências → Imposto Seletivo. */
-const COLUNAS_RELATORIO_IS=['Código produto','Descrição','NCM','Imposto Seletivo','Alíquota de registro IS','Valor do IS (R$)','Instrução'];
+/**
+ * Imposto Seletivo: só os produtos validados em Pendências → Imposto Seletivo. O IS aparece como informação de
+ * custo e precificação (situação e alíquota do IS); a CBS e o IBS a registrar vêm do enquadramento de IBS/CBS, e na
+ * revenda a CBS é registrada com a alíquota integral: o IS nunca reduz a CBS. Não há coluna de valor do IS.
+ */
+const COLUNAS_RELATORIO_IS=['Código produto','Descrição','NCM','Imposto Seletivo','Alíquota IS','CBS (alíquota de registro)','IBS (alíquota de registro)','Instrução'];
 const colunasRelatorio=()=>modoRelatorioFinal==='is'?COLUNAS_RELATORIO_IS:modoRelatorioFinal==='corretos'?COLUNAS_RELATORIO_IMPACTO:COLUNAS_RELATORIO_FINAL;
 /** Norma que define o enquadramento (e a alíquota) a utilizar: regra aplicada, regime do art. 275 ou regra geral. */
 function normaDoEnquadramento(v){
@@ -937,7 +941,7 @@ async function carregarRelatorioFinal(){
      const vereditosIS=new Map();
      for(const v of await buscarResultados()){ const k=(v.ncm||'')+'|'+v.cProd; if(!vereditosIS.has(k)) vereditosIS.set(k,v); }
      if(modo!==modoRelatorioFinal) return;
-     explicacao.textContent='Imposto Seletivo: produtos com o Imposto Seletivo validado em Pendências → Imposto Seletivo. O IS é um tributo separado: não altera o CST, o cClassTrib nem a alíquota de IBS/CBS.';
+     explicacao.textContent='Imposto Seletivo: produtos com o Imposto Seletivo validado em Pendências → Imposto Seletivo. A situação e a alíquota do IS são informação de custo e precificação; CBS e IBS são o registro tributário. Na revenda, a operação é TRIBUTADA INTEGRALMENTE: a CBS é registrada com a alíquota integral e o IS não a reduz. O IS é um tributo separado: não altera o CST, o cClassTrib nem a alíquota de IBS/CBS.';
      renderizar(isProdutos.filter(validadoIS).map(p=>linhaRelatorioIS(p,vereditosIS.get(p.chave))),'Nenhum produto com o Imposto Seletivo validado. Valide em Pendências → Imposto Seletivo.');
      return;
    }
@@ -1070,7 +1074,7 @@ function exportarRelatorioFinal(formato){
 
  if(formato==='excel'){
    if(typeof gerarXlsx!=='function'){ alert('Não foi possível carregar o gerador de Excel. Recarregue a página.'); return; }
-   baixarArquivo(nome+'.xlsx',gerarXlsx(tabela,{aba:TITULO_RELATORIO[modoRelatorioFinal].slice(0,31),larguras:impacto?[16,45,12,16,12,22,70,26,14,16]:[16,45,12,16,12,22,70]}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+   baixarArquivo(nome+'.xlsx',gerarXlsx(tabela,{aba:TITULO_RELATORIO[modoRelatorioFinal].slice(0,31),larguras:modoRelatorioFinal==='is'?[16,40,12,30,26,34,30,100]:impacto?[16,45,12,16,12,22,70,26,14,16]:[16,45,12,16,12,22,70]}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
    return;
  }
 
@@ -1093,7 +1097,7 @@ function exportarRelatorioFinal(formato){
      styles:{fontSize:7,cellPadding:3,overflow:'linebreak'},
      headStyles:{fillColor:[44,66,51],textColor:[251,248,241]},
      alternateRowStyles:{fillColor:[250,248,243]},
-     columnStyles:impacto?{1:{cellWidth:120},6:{cellWidth:170}}:{1:{cellWidth:150},6:{cellWidth:220}},
+     columnStyles:modoRelatorioFinal==='is'?{1:{cellWidth:100},4:{cellWidth:70},7:{cellWidth:260}}:impacto?{1:{cellWidth:120},6:{cellWidth:170}}:{1:{cellWidth:150},6:{cellWidth:220}},
      ...(impacto?{styles:{fontSize:7,cellPadding:3,overflow:'linebreak'}}:{})
    };
    window.jspdf.autoTable?window.jspdf.autoTable(doc,opcoesTabela):doc.autoTable(opcoesTabela);
@@ -2699,8 +2703,8 @@ function opcoesIS(p){
  const motivo=p.motivos&&p.motivos[0]?p.motivos[0].motivo:'';
  return [
   revendaIS(p)
-   ?{tipo:'INCIDENCIA',resultado:'Incide IS na etapa anterior — alíquota de registro 0% (sem nova cobrança na revenda)',
-     explicacao:(p.categoria?p.categoria.nome+': ':'')+'produto sujeito ao Imposto Seletivo. O IS é recolhido uma única vez pelo fabricante ou importador'+(p.aliquota&&p.aliquota.aliquota!=null?' (alíquota '+aliquotaIS(p)+(alternativasIS(p)?', ou '+alternativasIS(p):'')+')':'')+' e integra o custo de aquisição.'}
+   ?{tipo:'INCIDENCIA',resultado:'Incide IS na etapa anterior — revenda TRIBUTADA INTEGRALMENTE (CBS com alíquota integral)'+(p.aliquota&&p.aliquota.aliquota!=null?'; alíquota do IS '+aliquotaIS(p)+' para custo e preço':''),
+     explicacao:(p.categoria?p.categoria.nome+': ':'')+'produto sujeito ao Imposto Seletivo. O IS é recolhido uma única vez pelo fabricante ou importador'+(p.aliquota&&p.aliquota.aliquota!=null?' (alíquota '+aliquotaIS(p)+(alternativasIS(p)?', ou '+alternativasIS(p):'')+')':'')+' e já está incorporado ao custo do produto: considere esse impacto no preço e na margem. O IS não reduz a CBS da revenda.'}
    :{tipo:'INCIDENCIA',resultado:'Incide IS'+(p.aliquota&&p.aliquota.aliquota!=null?' — alíquota '+aliquotaIS(p):'')+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':''),
      explicacao:(p.categoria?p.categoria.nome+': ':'')+'o estabelecimento é o fabricante ou o importador do produto (primeiro fornecimento).'},
   {tipo:'NAO_INCIDENCIA',resultado:'Não incide IS — vale a alíquota de IBS/CBS do enquadramento do produto',explicacao:'Produto não sujeito ao Imposto Seletivo.'+(p.situacao==='NAO_INCIDENCIA'&&motivo&&!p.categoria?' '+motivo:'')},
@@ -2720,7 +2724,7 @@ function cartaoPendenteIS(p){
   '</div>'+
   '<div class="bloco"><span class="rotulo">Enquadramento no Imposto Seletivo</span>'+
    '<div class="descricao-legal">'+esc(p.categoria?p.categoria.descricaoLegal:'NCM fora do Anexo XVII da LC 214/2025')+'</div>'+
-   '<div class="small">Sugestão do sistema: '+esc(p.categoria&&revendaIS(p)?'Incide IS na etapa anterior (alíquota de registro 0% na revenda)':ROTULO_IS[p.sugestao])+'.</div></div>'+
+   '<div class="small">Sugestão do sistema: '+esc(p.categoria&&revendaIS(p)?'Incide IS na etapa anterior (revenda tributada integralmente: CBS com alíquota integral)':ROTULO_IS[p.sugestao])+'.</div></div>'+
   '<div class="pergunta-multipla">'+
    '<div class="pergunta-validacao"><span class="rotulo">Pergunta</span>Este produto tem incidência de Imposto Seletivo nas vendas desta análise? O resultado de cada opção aparece ao lado.</div>'+
    '<ol class="mc-opcoes">'+opcoesIS(p).map(o=>
@@ -2735,43 +2739,64 @@ function cartaoPendenteIS(p){
   '<details class="nao-imprimir"><summary>Detalhes</summary>'+
    (p.motivos||[]).map(m=>'<p class="small">'+esc(m.motivo)+'</p>').join('')+
    '<p class="small"><strong>Fundamento:</strong> '+esc((p.fundamentos||[]).join('; '))+'</p>'+
-   (p.aliquota?'<p class="small"><strong>Alíquota de registro IS:</strong> '+esc(aliquotaIS(p))+' — '+esc(p.aliquota.regraCalculo)+' Vigência: a partir de '+esc(p.aliquota.vigenciaInicio.split('-').reverse().join('/'))+'.'+' Norma: '+esc(p.aliquota.dispositivo)+'.'+(alternativasIS(p)?' Outras alíquotas do código: '+esc(alternativasIS(p))+'.':'')+(p.baseNaVigencia===0?' As vendas desta análise são anteriores a essa vigência: a alíquota não é aplicada a elas.':'')+'</p>':'')+
+   (p.aliquota?'<p class="small"><strong>Alíquota do IS:</strong> '+esc(aliquotaIS(p))+' — '+esc(p.aliquota.regraCalculo)+' Vigência: a partir de '+esc(p.aliquota.vigenciaInicio.split('-').reverse().join('/'))+'.'+' Norma: '+esc(p.aliquota.dispositivo)+'.'+(alternativasIS(p)?' Outras alíquotas do código: '+esc(alternativasIS(p))+'.':'')+(p.baseNaVigencia===0?' As vendas desta análise são anteriores a essa vigência: a alíquota não é aplicada a elas.':'')+'</p>':'')+
   '</details>'+
  '</div>';
 }
-/**
- * Alíquota de IBS/CBS do produto conforme o enquadramento (a mesma do motor: alíquotas vigentes e redução), para a
- * coluna "Alíquota de registro IS" dos produtos sem Imposto Seletivo.
- */
-function aliquotaIbsCbsRegistro(v){
- if(!v) return 'IBS/CBS: não determinada';
- let red=null;
- if(v.esperado&&v.esperado.cClassTrib==='000001') red=0;
- else{
-   const r=v.reducaoExibicao;
-   if(r&&r.situacao==='regime_especifico'&&r.regimeEspecifico) red=r.regimeEspecifico.valor;
-   else if(r){ const vals=[...new Set((r.opcoes||[]).filter(o=>o&&o.valor!=null&&o.evidencia!=='nao_determinada').map(o=>o.valor))]; if(vals.length===1) red=vals[0]; }
- }
- const txt=aliquotaComReducao(v,red);
- if(txt==='-') return 'IBS/CBS: '+reducaoRelatorioFinal(v);
- return 'IBS/CBS '+txt+(red===0?' — tributação integral':'');
+/** Redução de IBS/CBS do enquadramento do produto (a mesma do motor); null quando não determinada. */
+function reducaoDoEnquadramento(v){
+ if(!v) return null;
+ if(v.esperado&&v.esperado.cClassTrib==='000001') return 0;
+ const r=v.reducaoExibicao;
+ if(r&&r.situacao==='regime_especifico'&&r.regimeEspecifico) return r.regimeEspecifico.valor;
+ if(r){ const vals=[...new Set((r.opcoes||[]).filter(o=>o&&o.valor!=null&&o.evidencia!=='nao_determinada').map(o=>o.valor))]; if(vals.length===1) return vals[0]; }
+ return null;
 }
-/** Linha do relatório final do IS (7 colunas, no formato das demais). v: veredito de IBS/CBS do produto. */
+const pctAliquota=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+'%';
+/** Alíquota vigente de um tributo (CBS ou IBS) nas vendas do produto, a mesma usada pelo motor. */
+const aliquotaDoTributo=(v,tributo)=>{ const a=v&&(v.aliquotaUsada||[]).find(x=>x.tributo===tributo); return a?a.aliquota:null; };
+/** CBS ou IBS a registrar conforme o enquadramento de IBS/CBS do produto (alíquota vigente com a redução). */
+function tributoDoEnquadramento(v,tributo){
+ const a=aliquotaDoTributo(v,tributo), red=reducaoDoEnquadramento(v);
+ if(a==null) return tributo+': alíquota não determinada';
+ if(red==null) return tributo+': depende do enquadramento ('+reducaoRelatorioFinal(v)+')';
+ return tributo+' '+pctAliquota(a*(1-red))+(red===0?' — integral':' (redução de '+pct(red)+')');
+}
+/** CBS da revenda de produto sujeito ao IS: sempre a alíquota integral (o IS não reduz, abate nem compensa a CBS). */
+function cbsIntegralRevenda(v){
+ const a=aliquotaDoTributo(v,'CBS');
+ return a==null?'CBS integral (alíquota vigente não determinada)':'CBS '+pctAliquota(a)+' — integral (sem redução pelo IS)';
+}
+/** Alíquota do IS para custo e preço: a da MP, as alternativas do código e a vigência quando as vendas são anteriores a ela. */
+function aliquotaISInformativa(p){
+ if(!p.aliquota||p.aliquota.aliquota==null) return 'Não determinada';
+ const vig=p.aliquota.vigenciaInicio?p.aliquota.vigenciaInicio.split('-').reverse().join('/'):'';
+ return aliquotaIS(p)+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':'')+(p.baseNaVigencia===0&&vig?' — vigente a partir de '+vig:'');
+}
+/**
+ * Linha do relatório final do IS (8 colunas). v: veredito de IBS/CBS do produto.
+ * Duas funções separadas: (1) informação e precificação — situação e alíquota do IS; (2) configuração tributária —
+ * CBS e IBS a registrar. Na revenda: REVENDA — TRIBUTADA INTEGRALMENTE, CBS integral, IS só informativo.
+ */
 function linhaRelatorioIS(p,v){
  const s=p.situacaoFinal;
  const norma=p.categoria?p.categoria.fundamento:'LC 214/2025, art. 409, § 1º, e Anexo XVII';
  if(s==='NAO_INCIDENCIA'){
    const enq=v&&v.esperado?' (CST '+v.esperado.cst+' e cClassTrib '+v.esperado.cClassTrib+')':'';
-   return [p.cProd,p.produto,p.ncm||'','Não incide',aliquotaIbsCbsRegistro(v),'0,00','Produto sem Imposto Seletivo: não destacar IS no documento fiscal. Vale a tributação de IBS/CBS do enquadramento do produto'+enq+'.\\nNorma: '+norma];
+   return [p.cProd,p.produto,p.ncm||'','Não incide','Não se aplica',tributoDoEnquadramento(v,'CBS'),tributoDoEnquadramento(v,'IBS'),'Produto sem Imposto Seletivo: não destacar IS no documento fiscal. Vale a tributação de IBS/CBS do enquadramento do produto'+enq+'.\\nNorma: '+norma];
  }
  if(revendaIS(p)){
-   const aliqFab=p.aliquota&&p.aliquota.aliquota!=null?' Alíquota do IS na etapa do fabricante: '+aliquotaIS(p)+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':'')+'.':'';
-   return [p.cProd,p.produto,p.ncm||'','Incide (recolhido na etapa anterior)','0%','0,00',
-    'Revenda: não destacar o Imposto Seletivo na saída — alíquota de registro 0%. O IS incide uma única vez, no fornecimento pelo fabricante ou na importação (LC 214/2025, arts. 410 e 424); o valor pago na etapa anterior integra o custo de aquisição do produto, sem nova cobrança na revenda.'+aliqFab+'\\nNorma: '+norma+(p.aliquota?'; '+p.aliquota.dispositivo:'')];
+   const aliq=p.aliquota&&p.aliquota.aliquota!=null?' com alíquota de '+aliquotaISInformativa(p):'';
+   const integralNoEnquadramento=!v||!v.esperado||v.esperado.cClassTrib==='000001';
+   const aviso=integralNoEnquadramento?'':'\\nAtenção: o enquadramento de IBS/CBS apurado para o produto (CST '+v.esperado.cst+' e cClassTrib '+v.esperado.cClassTrib+') indica redução. Produto com IBS/CBS reduzido não se sujeita ao IS (LC 214/2025, art. 413, III): confirme o enquadramento em Pendências antes de alterar o cadastro.';
+   return [p.cProd,p.produto,p.ncm||'','Sujeito ao IS — recolhido na etapa anterior',aliquotaISInformativa(p),cbsIntegralRevenda(v),tributoDoEnquadramento(v,'IBS'),
+    'REVENDA — TRIBUTADA INTEGRALMENTE.\\n'+
+    '1. Registro da CBS (configuração tributária): registrar a CBS com a alíquota integral da operação. O Imposto Seletivo não reduz, não abate, não compensa e não modifica a alíquota nem o valor da CBS da revenda. Não destacar IS na saída.\\n'+
+    '2. Imposto Seletivo (informação de custo e precificação): produto sujeito ao IS'+aliq+'. O IS é recolhido na etapa anterior da cadeia, pelo fabricante ou importador (LC 214/2025, arts. 410 e 424). Na revenda, esse imposto já está incorporado ao custo do produto. Identifique esse impacto na formação do preço: se não for considerado, pode comprometer a margem da operação. Identificar o IS não significa reduzir a CBS da revenda.'+
+    aviso+'\\nNorma: '+norma+(p.aliquota?'; '+p.aliquota.dispositivo:'')];
  }
- const valor=p.valorFinal!=null?p.valorFinal.toFixed(2).replace('.',','):'Não calculado';
  const obs=p.valorFinal!=null?'':' '+p.calculo;
- return [p.cProd,p.produto,p.ncm||'','Incide',aliquotaIS(p),valor,'Destacar o Imposto Seletivo no documento fiscal (grupo IS da NF-e/NFC-e)'+(p.aliquota?' com alíquota de '+aliquotaIS(p):'')+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':'')+'.'+obs+'\\nNorma: '+norma+(p.aliquota?'; '+p.aliquota.dispositivo:'')];
+ return [p.cProd,p.produto,p.ncm||'','Incide — destacar na saída',aliquotaISInformativa(p),tributoDoEnquadramento(v,'CBS'),tributoDoEnquadramento(v,'IBS'),'Destacar o Imposto Seletivo no documento fiscal (grupo IS da NF-e/NFC-e)'+(p.aliquota?' com alíquota de '+aliquotaIS(p):'')+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':'')+'.'+obs+' O IS é um tributo separado: não altera a CBS nem o IBS do produto.\\nNorma: '+norma+(p.aliquota?'; '+p.aliquota.dispositivo:'')];
 }
 function atualizarCartaoIS(chave){
  const p=isPorChave.get(chave);
@@ -2827,7 +2852,7 @@ document.addEventListener('click',ev=>{
  escolherIS(b.dataset.chave,b.dataset.is);
 });
 function exportarPendenciasIS(){
- baixar('pendencias-imposto-seletivo.csv',csv([['Produto','cProd','NCM','Base','Itens (vendas)','Enquadramento (Anexo XVII)','Sugestão do sistema','Motivo','Alíquota de registro IS','Resposta nesta análise']].concat(
+ baixar('pendencias-imposto-seletivo.csv',csv([['Produto','cProd','NCM','Base','Itens (vendas)','Enquadramento (Anexo XVII)','Sugestão do sistema','Motivo','Alíquota do IS','Resposta nesta análise']].concat(
   filtradasIS().map(p=>[p.produto,p.cProd,p.ncm,p.base,p.itens,p.categoria?p.categoria.nome:'',ROTULO_IS[p.sugestao],(p.motivos||[]).map(m=>m.motivo).join(' | '),aliquotaIS(p),p.escolha?ROTULO_IS[p.escolha.escolha]:'']))));
 }
 
