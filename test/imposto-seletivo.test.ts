@@ -221,21 +221,32 @@ test("escolha do usuário: confirma, troca e pendência; valor só com alíquota
 });
 
 test("IBS/CBS não mudam com o grupo IS no XML (tributos separados)", () => {
-  const xml = (comIS: boolean) => `<?xml version="1.0" encoding="UTF-8"?>
+  const xml = (comIS: boolean, cfop = "5101", ano = "2027-03") => `<?xml version="1.0" encoding="UTF-8"?>
 <nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe43260900000000000000650010000000011000000017" versao="4.00">
-<ide><mod>65</mod><serie>1</serie><nNF>1</nNF><dhEmi>2027-03-01T12:00:00-03:00</dhEmi><tpNF>1</tpNF><finNFe>1</finNFe></ide>
+<ide><mod>65</mod><serie>1</serie><nNF>1</nNF><dhEmi>${ano}-01T12:00:00-03:00</dhEmi><tpNF>1</tpNF><finNFe>1</finNFe></ide>
 <emit><CNPJ>00000000000000</CNPJ><CRT>3</CRT><enderEmit><UF>SC</UF></enderEmit></emit>
-<det nItem="1"><prod><cProd>R1</cProd><xProd>REFRIGERANTE</xProd><NCM>22021000</NCM><CFOP>5101</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vProd>10.00</vProd><vDesc>0.00</vDesc></prod>
+<det nItem="1"><prod><cProd>R1</cProd><xProd>REFRIGERANTE</xProd><NCM>22021000</NCM><CFOP>${cfop}</CFOP><uCom>UN</uCom><qCom>1.0000</qCom><vProd>10.00</vProd><vDesc>0.00</vDesc></prod>
 <imposto>${comIS ? "<IS><CSTIS>000</CSTIS><cClassTribIS>000001</cClassTribIS><vBCIS>10.00</vBCIS><pIS>2.6000</pIS><vIS>0.26</vIS></IS>" : ""}<IBSCBS><CST>000</CST><cClassTrib>000001</cClassTrib><gIBSCBS><vBC>10.00</vBC><gIBSUF><pIBSUF>0.1</pIBSUF></gIBSUF><gIBSMun><pIBSMun>0</pIBSMun></gIBSMun><gCBS><pCBS>0.9</pCBS></gCBS></gIBSCBS></IBSCBS></imposto></det>
 </infNFe></NFe><protNFe><infProt><chNFe>43260900000000000000650010000000011000000017</chNFe><cStat>100</cStat></infProt></protNFe></nfeProc>`;
   const baseNormativa = JSON.parse(readFileSync("data/base-normativa.json", "utf8")) as BaseNormativa;
   const empresa = JSON.parse(readFileSync("test/fixtures/empresa-teste.json", "utf8"));
-  const vereditos = (comIS: boolean) => {
-    const docs = selecionarVendas([lerXml(xml(comIS), "a.xml")]).documentos;
+  const vereditos = (comIS: boolean, cfop = "5101", ano = "2027-03") => {
+    const docs = selecionarVendas([lerXml(xml(comIS, cfop, ano), "a.xml")]).documentos;
     return classificarDocumentos(docs, { base: baseNormativa, empresa, validacoes: [], naturezaPorProduto: new Map(), aceitarProjecao: false, regrasBloqueadas: new Set() })
       .map(({ calculadoEm: _c, ...v }) => v);
   };
   assert.deepEqual(vereditos(true), vereditos(false));
+  // Revenda (CFOP 5102) de produto sujeito ao IS: tributada integralmente. A CBS é a alíquota integral do
+  // enquadramento, a mesma com ou sem o IS: o IS não reduz, não abate e não compensa a CBS da revenda.
+  const revenda = vereditos(true, "5102");
+  assert.deepEqual(revenda, vereditos(false, "5102"));
+  assert.equal(revenda[0]!.esperado?.cClassTrib, "000001");
+  // Com alíquota de referência vigente (2026): CBS integral de 0,9%, igual com ou sem IS e igual à do fabricante
+  const revenda2026 = vereditos(true, "5102", "2026-09");
+  assert.deepEqual(revenda2026, vereditos(false, "5102", "2026-09"));
+  assert.equal(revenda2026[0]!.esperado?.cClassTrib, "000001");
+  assert.equal(revenda2026[0]!.aliquotaUsada.find((a) => a.tributo === "CBS")?.aliquota, 0.009);
+  assert.deepEqual(revenda2026[0]!.aliquotaUsada, vereditos(true, "5101", "2026-09")[0]!.aliquotaUsada);
   const lido = selecionarVendas([lerXml(xml(true), "a.xml")]).documentos[0]!.itens[0]!;
   assert.deepEqual(lido.impostoSeletivo, { cst: "000", cClassTrib: "000001", base: 10, aliquota: 2.6, valor: 0.26 });
   assert.equal(lido.unidade, "UN");

@@ -100,18 +100,26 @@ A partir de 01/01/2028 as alíquotas dependem da lei prevista no art. 15 da MP. 
   - Os validados continuam registrados. O botão **"Mostrar validados"** os exibe com a escolha marcada, para revisar ou alterar.
   - Produtos fora do Anexo XVII (energéticos, isotônicos, sucos, águas) não viram pendência.
 - **Pendências de IBS/CBS:** seguem a mesma regra. O produto validado sai da lista assim que a gravação é confirmada e pode ser revisto em "Mostrar validados". A página de Resultados não mudou.
-- **Relatório Final:** os quatro relatórios de IBS/CBS ficam no layout anterior. A modalidade **IMPOSTO SELETIVO** tem 7 colunas (código, descrição, NCM, Imposto Seletivo, alíquota de registro IS, valor do IS e instrução com a norma) e traz **só os produtos validados**. Exporta em CSV, Excel e PDF.
-- **Coluna "Alíquota de registro IS":** o conteúdo depende do enquadramento de cada produto.
+- **Relatório Final:** os quatro relatórios de IBS/CBS ficam no layout anterior. A modalidade **IMPOSTO SELETIVO** traz **só os produtos validados** e exporta em CSV, Excel e PDF, com 8 colunas: código, descrição, NCM, **Imposto Seletivo**, **Alíquota IS**, **CBS (alíquota de registro)**, **IBS (alíquota de registro)** e instrução com a norma. **Não há coluna de valor do IS.**
 
-| Situação do produto | Imposto Seletivo | Alíquota de registro IS | Valor do IS |
-|---|---|---|---|
-| Sujeito ao IS, vendido em revenda (CFOP de mercadoria de terceiros) | Incide (recolhido na etapa anterior) | **0%** | 0,00 |
-| Sujeito ao IS, vendido pelo próprio fabricante (CFOP de produção própria) | Incide | alíquota da MP (ex.: 2,6%) | calculado a partir de 02/02/2027 |
-| Sem IS | Não incide | **alíquota de IBS/CBS do enquadramento** (ex.: "IBS/CBS 1% (CBS 0,9% + IBS 0,1%) — tributação integral") | 0,00 |
+O relatório separa duas funções do IS:
 
-Na revenda, o IS incide uma única vez, no fornecimento pelo fabricante ou na importação (LC 214/2025, arts. 410 e 424). O valor pago na etapa anterior integra o custo de aquisição e não há nova cobrança na saída. A instrução também informa a alíquota do IS na etapa do fabricante.
+1. **Informação e precificação:** as colunas "Imposto Seletivo" e "Alíquota IS" mostram se o produto está sujeito ao IS e qual é a alíquota (a da MP 1.399/2026, com as alternativas do código e a vigência). Servem para avaliar o impacto no custo, no preço e na margem.
+2. **Configuração tributária:** as colunas de CBS e IBS mostram o que registrar. O IS nunca reduz, abate, compensa ou modifica a CBS.
 
-- **Valor do IS:** calculado item a item e arredondado ao centavo, como o grupo IS de cada item da nota (o regulamento ainda vai dispor sobre o arredondamento, MP art. 12, § 8º). Só é calculado para operações a partir de 02/02/2027.
+| Situação do produto | Imposto Seletivo | Alíquota IS | CBS | Instrução |
+|---|---|---|---|---|
+| Sujeito ao IS, vendido em **revenda** (CFOP de mercadoria de terceiros) | Sujeito ao IS — recolhido na etapa anterior | alíquota da MP (ex.: 8%), para custo e preço | **alíquota integral** (ex.: "CBS 0,9% — integral (sem redução pelo IS)") | **REVENDA — TRIBUTADA INTEGRALMENTE**: CBS integral; o IS foi recolhido na etapa anterior, está no custo do produto e precisa entrar na formação do preço; identificar o IS não reduz a CBS |
+| Sujeito ao IS, vendido pelo **próprio fabricante** (CFOP de produção própria) | Incide — destacar na saída | alíquota da MP (ex.: 2,6%) | do enquadramento de IBS/CBS | destacar o IS no grupo IS da NF-e/NFC-e |
+| Sem IS | Não incide | Não se aplica | do enquadramento de IBS/CBS | vale a tributação de IBS/CBS do enquadramento |
+
+Na revenda, se o enquadramento de IBS/CBS apurado para o produto indicar redução, a instrução avisa para confirmar o enquadramento em Pendências (produto com IBS/CBS reduzido não se sujeita ao IS, art. 413, III). A CBS do relatório continua integral.
+
+A CBS e o IBS do relatório vêm das alíquotas de referência vigentes na data das vendas, as mesmas do motor. Para 2027, a alíquota de referência da CBS ainda não foi fixada: a coluna mostra "alíquota não determinada" até ela ser cadastrada em `src/parametros.ts`.
+
+O motor de IBS/CBS não usa o IS: o teste `test/imposto-seletivo.test.ts` confirma que, na revenda (CFOP 5102) de uma bebida sujeita ao IS, o veredito de IBS/CBS (CST, cClassTrib e alíquota da CBS) é o mesmo com e sem o grupo IS na nota, e igual ao do fabricante.
+
+O valor do IS continua calculado por item na análise e em Pendências (arredondado ao centavo, só para operações a partir de 02/02/2027), mas não aparece no Relatório Final.
 
 ## Análise dos produtos da padaria
 
