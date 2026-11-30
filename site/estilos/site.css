@@ -52,6 +52,7 @@ body.menu-aberto{overflow:hidden}
 .rodape-topo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.3fr);gap:clamp(40px,6vw,96px);padding-bottom:48px;border-bottom:1px solid var(--noite-linha)}
 .rodape-marca p{max-width:340px;margin:22px 0 26px;font-size:14.5px;color:var(--noite-texto-3)}
 .rodape-colunas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);gap:28px}
+.rodape-colunas.cinco{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr)}
 .rodape-colunas>div,.rodape-planos{display:flex;flex-direction:column;gap:12px}
 .rodape-colunas h4{margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-400)}
 .rodape-colunas a,.rodape-colunas span{font-size:14.5px;color:var(--noite-texto-2);transition:color .2s}
@@ -67,4 +68,5 @@ body.menu-aberto{overflow:hidden}
 @media (max-width:900px){
   .rodape-colunas{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
   .rodape-colunas>div:last-child{grid-column:1/-1}
+  .rodape-colunas.cinco{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

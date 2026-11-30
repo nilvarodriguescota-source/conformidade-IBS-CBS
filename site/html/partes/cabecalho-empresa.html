@@ -1,0 +1,63 @@
+<header class="topo topo-empresa" data-topo>
+  <div class="container topo-faixa">
+    <a class="marca clara" href="index.html" aria-label="Sabores Estratégicos Consultoria: início">
+      <img class="marca-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="34" height="40">
+      <span class="marca-texto"><strong>Sabores Estratégicos</strong><small>Consultoria · Estratégia · Tecnologia</small></span>
+    </a>
+    <nav class="topo-nav" aria-label="Menu principal">
+      <a href="index.html#empresa" data-menu="empresa">A Empresa</a>
+      <a href="consultoria.html" data-menu="consultoria">Consultoria</a>
+      <a href="index.html#solucoes" data-menu="solucoes">Soluções</a>
+      <div class="menu-suspenso" data-suspenso>
+        <button class="menu-suspenso-botao" type="button" aria-expanded="false" aria-controls="painel-ferramentas" data-menu="ferramentas">
+          Ferramentas <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-b"/></svg>
+        </button>
+        <div class="menu-suspenso-painel" id="painel-ferramentas">
+          <p class="menu-suspenso-titulo">Ferramentas da Sabores Estratégicos</p>
+          <a class="ferramenta-item destaque" href="ferramenta-ibs-cbs.html">
+            <span class="ferramenta-icone"><svg class="i" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+            <span><strong>Conformidade IBS/CBS</strong><small>Análise e conformidade tributária</small></span>
+            <svg class="i i-sm ferramenta-seta" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
+          <a class="ferramenta-item" href="consultoria.html#gestao-indicadores">
+            <span class="ferramenta-icone"><svg class="i" aria-hidden="true"><use href="#i-painel"/></svg></span>
+            <span><strong>Gestão e Indicadores</strong><small>Dados que geram performance</small></span>
+            <svg class="i i-sm ferramenta-seta" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
+          <a class="ferramenta-item" href="consultoria.html#diagnostico">
+            <span class="ferramenta-icone"><svg class="i" aria-hidden="true"><use href="#i-lampada"/></svg></span>
+            <span><strong>Diagnóstico Empresarial</strong><small>Entenda hoje, planeje e organize amanhã</small></span>
+            <svg class="i i-sm ferramenta-seta" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#conteudos" data-menu="conteudos">Conteúdos</a>
+      <a href="index.html#contato" data-menu="contato">Contato</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="btn btn-ouro btn-pequeno topo-cta" href="index.html#contato">Fale Conosco <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <button class="topo-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu" data-abrir-menu>
+        <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- Fora do <header>: o desfoque do cabeçalho prenderia um painel fixo dentro dele -->
+<div class="menu-movel menu-movel-empresa" id="menu-movel" hidden>
+  <nav aria-label="Menu">
+    <a href="index.html#empresa"><span>01</span>A Empresa</a>
+    <a href="consultoria.html"><span>02</span>Consultoria</a>
+    <a href="index.html#solucoes"><span>03</span>Soluções</a>
+    <div class="menu-movel-grupo">
+      <p><span>04</span>Ferramentas</p>
+      <a class="sub destaque" href="ferramenta-ibs-cbs.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-escudo"/></svg>Conformidade IBS/CBS</a>
+      <a class="sub" href="consultoria.html#gestao-indicadores"><svg class="i i-sm" aria-hidden="true"><use href="#i-painel"/></svg>Gestão e Indicadores</a>
+      <a class="sub" href="consultoria.html#diagnostico"><svg class="i i-sm" aria-hidden="true"><use href="#i-lampada"/></svg>Diagnóstico Empresarial</a>
+    </div>
+    <a href="index.html#conteudos"><span>05</span>Conteúdos</a>
+    <a href="index.html#contato"><span>06</span>Contato</a>
+  </nav>
+  <div class="menu-movel-acoes">
+    <a class="btn btn-ouro btn-grande btn-bloco" href="index.html#contato">Fale Conosco <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+</div>

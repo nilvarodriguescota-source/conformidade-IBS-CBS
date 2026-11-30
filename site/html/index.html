@@ -3,742 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conformidade IBS/CBS · Descubra quais produtos saem com imposto errado</title>
-<meta name="description" content="Envie os arquivos XML das suas notas de venda e descubra quais produtos estão com o imposto novo (IBS/CBS) errado, o que corrigir no cadastro de cada um e por quê.">
+<title>Sabores Estratégicos · Consultoria, Estratégia e Tecnologia</title>
+<meta name="description" content="A Sabores Estratégicos é uma consultoria especializada em estratégia, gestão e tecnologia: diagnóstico empresarial, indicadores, gestão financeira e ferramentas como a Conformidade IBS/CBS.">
 <meta name="theme-color" content="#0B140F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Conformidade IBS/CBS · Sabores Estratégicos">
-<meta property="og:description" content="Um código errado no cadastro do produto se repete em toda venda. Descubra, pelas suas próprias notas, quais produtos precisam de correção.">
+<meta property="og:title" content="Sabores Estratégicos Consultoria">
+<meta property="og:description" content="Estratégia que transforma dados em decisões. Consultoria, gestão, indicadores e ferramentas para o crescimento do seu negócio.">
 <link rel="icon" type="image/png" href="marca/icone.png">
 <link rel="preload" href="site/fontes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="site/fontes/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site/css/inicio.css">
-<script type="module" src="site/js/inicio.js"></script>
+<link rel="stylesheet" href="site/css/empresa.css">
+<script type="module" src="site/js/empresa.js"></script>
 </head>
-<body class="pagina-inicio">
+<body class="pagina-empresa" data-pagina="inicio">
 <!-- @parte icones -->
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<!-- @parte cabecalho-site -->
+<!-- @parte cabecalho-empresa -->
 
 <main id="conteudo">
 
-<!-- ================= 1. HERO: o problema financeiro ================= -->
-<section class="hero no-escuro" id="inicio">
-  <div class="hero-fundo" aria-hidden="true">
-    <div class="hero-brilho um"></div>
-    <div class="hero-brilho dois"></div>
-    <img class="hero-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480">
+<!-- ================= HERO: a empresa ================= -->
+<section class="e-hero no-escuro" id="inicio">
+  <div class="e-hero-fundo" aria-hidden="true">
+    <span class="e-brilho um"></span>
+    <span class="e-brilho dois"></span>
+    <img class="e-hero-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480">
   </div>
-
-  <div class="container hero-conteudo">
-    <div class="hero-texto">
-      <a class="hero-selo" href="#risco" data-revelar>
-        <em>Reforma Tributária</em><span class="sr"> · </span>
-        <span class="hero-selo-texto">IBS e CBS, os impostos novos, já estão nas notas</span>
-        <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-d"/></svg>
-      </a>
-      <h1 data-revelar style="--atraso:.08s">Descubra quais produtos estão saindo <em>com o imposto errado nas suas notas.</em></h1>
-      <p class="hero-sub" data-revelar style="--atraso:.16s">Se um produto está cadastrado com o código errado, o erro se repete em toda venda: o imposto sai maior ou menor do que a lei manda. Envie os arquivos das suas notas de venda e receba a lista do que corrigir em cada produto.</p>
-      <div class="hero-ctas" data-revelar style="--atraso:.24s">
-        <a class="btn btn-ouro btn-grande" href="#planos">Conferir minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <a class="btn btn-fantasma btn-grande" href="#exemplo">Ver um exemplo</a>
+  <div class="container e-hero-grade">
+    <div class="e-hero-texto">
+      <p class="eyebrow" data-revelar>Sabores Estratégicos Consultoria</p>
+      <h1 data-revelar style="--atraso:.08s">Estratégia que transforma dados <em>em decisões</em></h1>
+      <p class="e-hero-sub" data-revelar style="--atraso:.16s">A Sabores Estratégicos é uma consultoria especializada em estratégia, gestão e tecnologia, que ajuda empresas a otimizar processos, reduzir custos e aumentar resultados com base em dados, inteligência e visão de futuro.</p>
+      <div class="e-hero-ctas" data-revelar style="--atraso:.24s">
+        <a class="btn btn-ouro btn-grande" href="#empresa">Conheça nossa empresa <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn-fantasma btn-grande" href="#solucoes">Nossas soluções</a>
       </div>
-      <ul class="hero-provas" data-revelar style="--atraso:.32s">
-        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Notas NF-e e NFC-e</li>
-        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Até 10.000 notas por envio</li>
-        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Seus arquivos ficam no seu computador</li>
-        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Nada para instalar</li>
+      <ul class="e-hero-pilares" data-revelar style="--atraso:.32s" aria-label="Áreas de atuação">
+        <li>Consultoria</li><li>Estratégia</li><li>Tecnologia</li><li>Gestão</li><li>Indicadores</li>
       </ul>
     </div>
 
-    <!-- Painel de demonstração (dados ilustrativos) -->
-    <div class="hero-visual" data-paralaxe data-revelar="zoom" style="--atraso:.2s">
-      <p class="sr">Ilustração com dados de demonstração: painel com itens avaliados, corretos, com recálculo de impostos e para validar, e a lista de produtos conferidos.</p>
-      <div class="vitrine" aria-hidden="true">
-        <div class="janela" data-camada="1">
-          <div class="janela-barra">
-            <span class="janela-pontos"><i></i><i></i><i></i></span>
-            <span class="janela-url"><svg class="i i-sm"><use href="#i-cadeado"/></svg>conformidade · dashboard</span>
-          </div>
-          <div class="janela-topo">
-            <img src="site/imagens/coruja-negativa-grande.png" alt="" width="20" height="24">
-            <div><strong>Conformidade IBS/CBS</strong><small>Demonstração · dados ilustrativos</small></div>
-          </div>
-          <div class="janela-abas"><span>Análise</span><span class="ativa">Dashboard</span><span>Resultados</span><span>Pendências</span><span>Relatório Final</span></div>
-          <div class="janela-corpo">
-            <div class="kpis">
-              <div class="kpi"><small>Itens avaliados</small><b data-contar="3482">3.482</b></div>
-              <div class="kpi ok"><small>Corretos</small><b data-contar="2917">2.917</b></div>
-              <div class="kpi eco"><small>C/ recal impostos</small><b data-contar="318">318</b></div>
-              <div class="kpi pend"><small>Precisam validar</small><b data-contar="247">247</b></div>
-            </div>
-            <div class="janela-graficos">
-              <div class="mini-painel rosca">
-                <small>Conformidade</small>
-                <div class="rosca-grafico">
-                  <svg viewBox="0 0 120 120"><circle class="trilho" cx="60" cy="60" r="46"/><circle class="arco ok" cx="60" cy="60" r="46" pathLength="100" style="--fatia:93;--inicio:0"/><circle class="arco pend" cx="60" cy="60" r="46" pathLength="100" style="--fatia:7;--inicio:93"/></svg>
-                </div>
-              </div>
-              <div class="mini-painel barras">
-                <small>Resultados apurados</small>
-                <div class="barras-grafico">
-                  <span style="--h:92%" class="ok"></span><span style="--h:22%" class="pend"></span><span style="--h:4%" class="neutro"></span>
-                </div>
-                <div class="barras-legenda"><i class="ok"></i>Corretos<i class="pend"></i>Pendentes<i class="neutro"></i>Incorretos</div>
-              </div>
-            </div>
-            <div class="lista-itens">
-              <div class="item"><span class="item-icone ok"><svg class="i i-sm"><use href="#i-check"/></svg></span><div><b>PÃO DE FORMA 500G</b><small>NCM 1905.90.10 · código certo, é só manter</small></div><span class="chip chip-ok">Correto</span></div>
-              <div class="item"><span class="item-icone pend"><svg class="i i-sm"><use href="#i-relogio"/></svg></span><div><b>PASTEL FRANGO 20 UND</b><small>NCM 1902.20.00 · pode ter desconto, falta sua resposta</small></div><span class="chip chip-pend">Precisa validar</span></div>
-              <div class="item"><span class="item-icone eco"><svg class="i i-sm"><use href="#i-moedas"/></svg></span><div><b>PÃO FRANCÊS KG</b><small>NCM 1905.90.90 · a lei dá imposto zero, a nota cobrou cheio</small></div><span class="chip chip-eco">C/ recal impostos</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flutuante f-processando" data-camada="3">
-          <span class="flutuante-icone"><svg class="i"><use href="#i-upload"/></svg></span>
-          <div class="flutuante-texto">
-            <b>Lendo suas notas</b>
-            <div class="progresso"><i></i></div>
-            <small><span data-contar="1250">1.250</span> notas · NF-e e NFC-e · exemplo</small>
-          </div>
-        </div>
-
-        <div class="flutuante f-economia" data-camada="2">
-          <small>Exemplo de análise</small>
-          <b>R$ 486<span>,30</span></b>
-          <svg class="faisca" viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 30 L15 26 L30 28 L45 20 L60 22 L75 13 L90 15 L105 6 L120 4"/></svg>
-          <small class="fraco">de imposto calculado a mais</small>
-        </div>
-
-        <div class="flutuante f-regra" data-camada="4">
-          <span class="flutuante-icone ok"><svg class="i"><use href="#i-check"/></svg></span>
-          <div class="flutuante-texto"><b>Regra da lei confirmada</b><small>Pão de forma · LC 214/2025, Anexo VII, item 12</small></div>
-        </div>
-
-        <div class="flutuante f-relatorio" data-camada="2">
-          <svg class="i"><use href="#i-relatorio"/></svg>
-          <b>Lista do que corrigir</b>
-          <span class="formatos"><i>PDF</i><i>Excel</i><i>CSV</i></span>
-        </div>
+    <!-- Composição visual: crescimento, dados e estratégia (ilustrativa, sem números reais) -->
+    <div class="e-hero-visual" data-revelar="zoom" style="--atraso:.2s" aria-hidden="true">
+      <div class="e-orbita"></div>
+      <div class="e-painel">
+        <div class="e-painel-topo"><span class="e-ponto"></span>Visão estratégica<span class="e-painel-tag">Crescimento sustentável</span></div>
+        <svg class="e-grafico" viewBox="0 0 400 210" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="eg-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9AE7C" stop-opacity=".42"/><stop offset="1" stop-color="#C9AE7C" stop-opacity="0"/></linearGradient>
+            <linearGradient id="eg-linha" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A9283"/><stop offset=".55" stop-color="#C9AE7C"/><stop offset="1" stop-color="#EAD6AA"/></linearGradient>
+          </defs>
+          <g class="e-grade-linhas"><path d="M0 42H400M0 84H400M0 126H400M0 168H400"/></g>
+          <g class="e-barras"><rect x="22" y="150" width="26" height="60" rx="5"/><rect x="82" y="132" width="26" height="78" rx="5"/><rect x="142" y="138" width="26" height="72" rx="5"/><rect x="202" y="108" width="26" height="102" rx="5"/><rect x="262" y="86" width="26" height="124" rx="5"/><rect x="322" y="58" width="26" height="152" rx="5"/></g>
+          <path d="M0 176 C50 168 80 150 120 146 C170 141 190 128 230 108 C275 86 300 84 335 60 C360 44 380 30 400 22 L400 210 L0 210Z" fill="url(#eg-area)"/>
+          <path class="e-linha" d="M0 176 C50 168 80 150 120 146 C170 141 190 128 230 108 C275 86 300 84 335 60 C360 44 380 30 400 22" fill="none" stroke="url(#eg-linha)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="335" cy="60" r="6" class="e-marcador"/>
+        </svg>
+        <div class="e-painel-rodape"><span>Diagnóstico</span><span>Planejamento</span><span>Execução</span><span>Resultado</span></div>
       </div>
-    </div>
-  </div>
-
-  <div class="letreiro" aria-hidden="true">
-    <div class="letreiro-trilho">
-      <span>Padarias</span><span>Confeitarias</span><span>Restaurantes</span><span>Bares</span><span>Lanchonetes</span><span>Indústrias de alimentos</span><span>Distribuidoras</span>
-      <span>Padarias</span><span>Confeitarias</span><span>Restaurantes</span><span>Bares</span><span>Lanchonetes</span><span>Indústrias de alimentos</span><span>Distribuidoras</span>
+      <div class="e-flutuante um"><span class="e-flutuante-icone"><svg class="i"><use href="#i-alvo"/></svg></span><span><b>Estratégia</b><small>Decisões orientadas por dados</small></span></div>
+      <div class="e-flutuante dois"><span class="e-flutuante-icone"><svg class="i"><use href="#i-tendencia"/></svg></span><span><b>Indicadores</b><small>Gestão com medida</small></span></div>
+      <div class="e-flutuante tres"><span class="e-flutuante-icone"><svg class="i"><use href="#i-escudo"/></svg></span><span><b>Ferramentas</b><small>Tecnologia para a gestão</small></span></div>
     </div>
   </div>
 </section>
 
-<!-- ================= 2. O RISCO ================= -->
-<section class="secao problema" id="risco">
-  <div class="container">
-    <div class="problema-grade">
-      <div class="cabeca-secao" data-revelar>
-        <h2 class="titulo-secao">Um erro cadastrado uma vez <em>se repete em todas as vendas.</em></h2>
-        <p class="lead">Pense numa receita de pão: se ela pede sal demais, todo pão sai salgado até alguém corrigir a receita. Com o imposto é igual. Cada produto tem no cadastro dois códigos que dizem à nota quanto cobrar de IBS e CBS. Se um deles está errado, <span class="grifo">o erro vai junto em cada venda daquele produto,</span> até alguém corrigir. Um produto vendido 40 vezes por dia leva o mesmo erro para cerca de 1.200 notas por mês.</p>
-      </div>
-      <div class="dores">
-        <article class="dor eco" data-revelar style="--atraso:.05s">
-          <span class="dor-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-moedas"/></svg></span>
-          <div><h3>Desconto da lei que ficou de fora</h3><p>A lei dá imposto zero ou com desconto para o produto, mas ele sai na nota com o imposto cheio. Resultado: o imposto sai maior do que deveria, venda após venda.</p></div>
-        </article>
-        <article class="dor risco" data-revelar style="--atraso:.12s">
-          <span class="dor-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-alerta"/></svg></span>
-          <div><h3>Desconto que não vale para o produto</h3><p>O contrário também acontece: o produto sai com um desconto que a lei não dá para ele. O imposto fica menor do que deveria, e a diferença vira um valor a pagar que cresce a cada venda.</p></div>
-        </article>
-        <article class="dor" data-revelar style="--atraso:.19s">
-          <span class="dor-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-relogio"/></svg></span>
-          <div><h3>Conferir tudo na mão</h3><p>Revisar o cadastro inteiro numa planilha, produto por produto, demora e depende de alguém que saiba a lei de cor.</p></div>
-        </article>
-      </div>
+<!-- ================= A EMPRESA ================= -->
+<section class="secao e-empresa" id="empresa">
+  <div class="container e-empresa-grade">
+    <div class="e-empresa-texto" data-revelar="esquerda">
+      <p class="eyebrow">A Empresa</p>
+      <h2 class="titulo-secao">Consultoria, estratégia e tecnologia <em>a serviço da gestão</em></h2>
+      <p class="lead">Unimos experiência de gestão, análise de dados e ferramentas próprias para que o empresário enxergue o negócio com clareza: onde está, para onde quer ir e o que precisa mudar no caminho.</p>
+      <ul class="e-valores">
+        <li><svg class="i" aria-hidden="true"><use href="#i-bussola"/></svg><div><strong>Visão empresarial</strong><span>Planejamento com começo, meio e medida.</span></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-painel"/></svg><div><strong>Análise de dados</strong><span>Indicadores que mostram o que os números escondem.</span></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-camadas"/></svg><div><strong>Tecnologia aplicada</strong><span>Ferramentas desenvolvidas para apoiar decisões.</span></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-tendencia"/></svg><div><strong>Crescimento sustentável</strong><span>Resultados que se mantêm depois da consultoria.</span></div></li>
+      </ul>
     </div>
-    <p class="risco-nota" data-revelar><b>Por que corrigir agora?</b> Em 2026 o IBS e a CBS ainda estão em teste, com alíquotas pequenas (CBS 0,9% e IBS 0,1%), então o erro custa pouco. Em 2027 a CBS passa a ser cobrada de verdade, no lugar do PIS e da Cofins, com uma alíquota bem maior (ainda não definida), e o mesmo código errado passa a pesar em cada venda. Corrigir agora é como consertar um vazamento enquanto ele ainda é uma gota.</p>
-    <div class="chamada" data-revelar>
-      <p>Quais dos seus produtos estão assim? <b>Suas notas de venda respondem.</b></p>
-      <a class="btn btn-verde btn-grande" href="#planos">Descobrir nas minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
+    <figure class="e-retrato" data-revelar="direita">
+      <div class="e-retrato-moldura" aria-hidden="true"></div>
+      <div class="e-retrato-foto"><img src="site/imagens/nilva-rodrigues.webp" alt="Nilva Rodrigues, fundadora da Sabores Estratégicos" width="720" height="900" loading="lazy"></div>
+      <div class="e-retrato-selo"><b>+20 anos</b><span>de experiência em gestão</span></div>
+      <figcaption><strong>Nilva Rodrigues</strong><span>Fundadora e consultora · Sabores Estratégicos</span></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ================= 2b. AS PALAVRAS QUE APARECEM NA PÁGINA =================
-     Seção nova. Usa exatamente o mesmo visual da seção "Para quem é".
-     Para remover, apague daqui até o fim desta <section>. -->
-<section class="secao para-quem" id="palavras">
+<!-- ================= SOLUÇÕES ================= -->
+<section class="secao e-solucoes" id="solucoes">
   <div class="container">
-    <div class="cabeca-secao" data-revelar>
-      <h2 class="titulo-secao">Quatro palavras <em>e você entende tudo.</em></h2>
-      <p class="lead">IBS e CBS são os dois impostos novos da Reforma Tributária. Aos poucos, eles tomam o lugar de PIS, Cofins, ICMS e ISS. Para entender o resto da página, só faltam estas quatro palavras:</p>
+    <div class="cabeca-secao centro" data-revelar>
+      <p class="eyebrow">Soluções</p>
+      <h2 class="titulo-secao">Consultoria, tecnologia e ferramentas <em>para o crescimento do seu negócio</em></h2>
     </div>
-    <div class="publicos">
-      <article class="publico" data-revelar>
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-xml"/></svg></span>
-        <h3>XML</h3>
-        <p><b>É a nota fiscal em forma de arquivo.</b> Toda nota que você emite gera um. O sistema que emite suas notas guarda esses arquivos, e o seu contador costuma recebê-los todo mês. É só pedir a ele.</p>
+    <div class="e-cartoes">
+      <article class="e-cartao" data-revelar style="--atraso:0s">
+        <span class="e-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-alvo"/></svg></span>
+        <p class="e-cartao-tipo">Consultoria</p>
+        <h3>Consultoria Estratégica</h3>
+        <p>Diagnóstico, planejamento e suporte para decisões mais assertivas.</p>
+        <a class="e-saiba" href="consultoria.html#estrategica">Saiba mais <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </article>
-      <article class="publico" data-revelar style="--atraso:.06s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-lista"/></svg></span>
-        <h3>Cadastro</h3>
-        <p><b>É a receita que toda venda segue.</b> A ficha de cada produto no seu sistema, com nome, preço e códigos. Toda nota copia as informações dessa ficha.</p>
+      <article class="e-cartao" data-revelar style="--atraso:.08s">
+        <span class="e-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-painel"/></svg></span>
+        <p class="e-cartao-tipo">Consultoria</p>
+        <h3>Gestão e Indicadores</h3>
+        <p>Indicadores personalizados para uma gestão mais eficiente e orientada por dados.</p>
+        <a class="e-saiba" href="consultoria.html#gestao-indicadores">Saiba mais <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </article>
-      <article class="publico" data-revelar style="--atraso:.12s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-lupa"/></svg></span>
-        <h3>NCM</h3>
-        <p><b>É o RG do produto.</b> Um código de 8 números que diz o que ele é. É por ele que se encontra a regra da lei para aquele produto.</p>
+      <article class="e-cartao" data-revelar style="--atraso:.16s">
+        <span class="e-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-lampada"/></svg></span>
+        <p class="e-cartao-tipo">Consultoria</p>
+        <h3>Diagnóstico Empresarial</h3>
+        <p>Análise completa para identificar oportunidades, reduzir riscos e gerar valor.</p>
+        <a class="e-saiba" href="consultoria.html#diagnostico">Saiba mais <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </article>
-      <article class="publico" data-revelar style="--atraso:.18s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-calculadora"/></svg></span>
-        <h3>CST e cClassTrib</h3>
-        <p><b>É a instrução de quanto imposto cobrar.</b> São os dois códigos que dizem à nota se o IBS e a CBS vão cheios, com desconto ou zerados. Quando esta página fala em "os dois códigos", são eles. É isso que a análise confere.</p>
+      <article class="e-cartao e-cartao-ferramenta" data-revelar style="--atraso:.24s">
+        <span class="e-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+        <p class="e-cartao-tipo">Ferramenta Sabores Estratégicos</p>
+        <h3>Conformidade IBS/CBS</h3>
+        <p>Solução tecnológica da Sabores Estratégicos para análise e conformidade tributária na Reforma.</p>
+        <a class="e-saiba" href="ferramenta-ibs-cbs.html">Saiba mais <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= 3. A SOLUÇÃO: como funciona a análise ================= -->
-<section class="secao como-funciona" id="solucao">
-  <div class="container">
-    <div class="como-cabeca cabeca-secao" data-revelar>
-      <h2 class="titulo-secao">Comece pelo que você vende, <em>não pelo cadastro inteiro.</em></h2>
-      <p class="lead">Sua empresa pode ter 10 mil produtos cadastrados, mas só uma parte deles é vendida de verdade. As suas notas de venda mostram quais são, e a análise confere só esses. Veja como funciona:</p>
+<!-- ================= FERRAMENTAS: o caminho até a ferramenta ================= -->
+<section class="secao e-ferramentas no-escuro" id="ferramentas">
+  <div class="container e-ferramentas-grade">
+    <div data-revelar="esquerda">
+      <p class="eyebrow">Ferramentas</p>
+      <h2 class="titulo-secao">Ferramentas próprias <em>para apoiar a gestão</em></h2>
+      <p class="lead">Além da consultoria, a Sabores Estratégicos desenvolve ferramentas que levam método e tecnologia para a rotina da empresa. A primeira delas é a Conformidade IBS/CBS.</p>
+      <a class="btn btn-ouro btn-grande" href="ferramenta-ibs-cbs.html">Conhecer a Conformidade IBS/CBS <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
     </div>
-
-    <ol class="passos">
-      <li class="passo" data-revelar style="--atraso:.04s">
-        <span class="passo-num">01</span>
-        <span class="passo-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-upload"/></svg></span>
-        <h3>Você envia as notas</h3>
-        <p>Arraste os arquivos XML das suas notas de venda (NF-e e NFC-e), soltos ou num .zip. Cabem até 10.000 por envio, e dá para enviar mais de uma vez.</p>
-      </li>
-      <li class="passo" data-revelar style="--atraso:.1s">
-        <span class="passo-num">02</span>
-        <span class="passo-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-lupa"/></svg></span>
-        <h3>A análise confere cada produto</h3>
-        <p>Ela compara os dois códigos de cada produto vendido com o que a lei manda para aquele produto, na data da venda.</p>
-      </li>
-      <li class="passo" data-revelar style="--atraso:.16s">
-        <span class="passo-num">03</span>
-        <span class="passo-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-check-circulo"/></svg></span>
-        <h3>Cada produto ganha um resultado</h3>
-        <p>Está certo, precisa trocar o código (e você vê quanto imposto saiu a mais ou a menos) ou depende de uma resposta sua.</p>
-      </li>
-      <li class="passo" data-revelar style="--atraso:.22s">
-        <span class="passo-num">04</span>
-        <span class="passo-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-mao"/></svg></span>
-        <h3>Você responde só o que faltar</h3>
-        <p>Quando a lei dá desconto para o NCM do produto, aparece uma pergunta: "O que é este produto?". O desconto só entra na conta depois da sua resposta, e cada opção mostra o resultado antes de você clicar.</p>
-      </li>
-      <li class="passo" data-revelar style="--atraso:.28s">
-        <span class="passo-num">05</span>
-        <span class="passo-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-relatorio"/></svg></span>
-        <h3>Você recebe a lista do que corrigir</h3>
-        <p>Produto por produto: os códigos certos, o que fazer e o trecho da lei que explica. Em CSV, Excel e PDF.</p>
-      </li>
+    <ol class="e-trilha" data-revelar="direita" aria-label="Como chegar à ferramenta">
+      <li><span class="e-trilha-n">1</span><div><strong>Sabores Estratégicos</strong><small>A consultoria</small></div></li>
+      <li><span class="e-trilha-n">2</span><div><strong>Ferramentas</strong><small>Soluções tecnológicas da empresa</small></div></li>
+      <li class="atual"><span class="e-trilha-n">3</span><div><strong>Conformidade IBS/CBS</strong><small>Apresentação da ferramenta</small></div></li>
+      <li><span class="e-trilha-n">4</span><div><strong>Acessar Ferramenta</strong><small>Sistema de Conformidade IBS/CBS</small></div></li>
     </ol>
-
-    <div class="comparativo" data-revelar>
-      <div class="comparativo-lado antes">
-        <p class="comparativo-titulo"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Do jeito antigo</p>
-        <ul>
-          <li>Revisar o cadastro inteiro, até o que nunca vende</li>
-          <li>Dar desconto só olhando o NCM, sem ver o que o produto é</li>
-          <li>Devoluções e notas canceladas misturadas com as vendas</li>
-          <li>Planilhas soltas e respostas que se perdem</li>
-          <li>"Acho que está certo"</li>
-        </ul>
-      </div>
-      <div class="comparativo-meio" aria-hidden="true"><span><svg class="i"><use href="#i-seta"/></svg></span></div>
-      <div class="comparativo-lado depois">
-        <p class="comparativo-titulo"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Pelas suas vendas</p>
-        <ul>
-          <li>Só os produtos que você vendeu, com um resultado para cada</li>
-          <li>Nenhum desconto no chute: se depende do produto, você confirma</li>
-          <li>Devoluções, canceladas e notas repetidas ficam de fora, com o motivo</li>
-          <li>Tudo num painel, com as suas respostas salvas</li>
-          <li>"Está certo, e aqui está a lei que mostra"</li>
-        </ul>
-      </div>
-    </div>
-    <div class="solucao-fecho" data-revelar>
-      <p>Antes: milhares de linhas para revisar. <b>Depois: só a lista do que precisa de atenção, e o porquê.</b></p>
-      <a class="btn btn-verde btn-grande" href="#planos">Conferir minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
   </div>
 </section>
 
-<!-- ================= 4. DEMONSTRAÇÃO ================= -->
-<section class="secao vitrine-produto no-escuro" id="demonstracao">
-  <div class="container">
-    <div class="demo" data-demo>
-      <div class="cabeca-secao demo-cabeca" data-revelar>
-        <h2 class="titulo-secao">Veja uma análise <em>do arquivo ao relatório.</em></h2>
-        <p class="lead">Quatro telas de uma análise de demonstração, com dados de exemplo: o painel com o resumo, a pergunta que tira as dúvidas, a lista do que corrigir e a consulta de um NCM.</p>
-      </div>
-
-      <div class="demo-abas" role="group" aria-label="Telas da demonstração" data-revelar="esquerda">
-        <button type="button" aria-pressed="true" data-demo-aba="visao">
-          <span class="demo-aba-icone"><svg class="i" aria-hidden="true"><use href="#i-painel"/></svg></span>
-          <span><b>Dashboard</b><small>O resumo da empresa: quanto está certo, quanto imposto saiu a mais e o que falta.</small></span>
-          <i class="demo-tempo" aria-hidden="true"></i>
-        </button>
-        <button type="button" aria-pressed="false" data-demo-aba="pendencias">
-          <span class="demo-aba-icone"><svg class="i" aria-hidden="true"><use href="#i-mao"/></svg></span>
-          <span><b>Pendências</b><small>Uma pergunta por produto. Cada resposta mostra o resultado antes do clique.</small></span>
-          <i class="demo-tempo" aria-hidden="true"></i>
-        </button>
-        <button type="button" aria-pressed="false" data-demo-aba="relatorio">
-          <span class="demo-aba-icone"><svg class="i" aria-hidden="true"><use href="#i-relatorio"/></svg></span>
-          <span><b>Relatório final</b><small>Os códigos certos de cada produto e o que mudar no cadastro.</small></span>
-          <i class="demo-tempo" aria-hidden="true"></i>
-        </button>
-        <button type="button" aria-pressed="false" data-demo-aba="ncm">
-          <span class="demo-aba-icone"><svg class="i" aria-hidden="true"><use href="#i-lupa"/></svg></span>
-          <span><b>Consulta por NCM</b><small>Vai cadastrar um produto novo? Descubra os códigos certos antes, sem precisar de nota.</small></span>
-          <i class="demo-tempo" aria-hidden="true"></i>
-        </button>
-      </div>
-
-      <div class="demo-palco" data-revelar="direita" aria-hidden="true">
-        <div class="demo-janela">
-          <div class="janela-barra"><span class="janela-pontos"><i></i><i></i><i></i></span><span class="janela-url"><svg class="i i-sm"><use href="#i-info"/></svg>Demonstração · dados ilustrativos</span></div>
-
-          <!-- Visão geral -->
-          <div class="demo-tela ativa" data-demo-tela="visao">
-            <div class="dt-titulo">Dashboard</div>
-            <div class="dt-dupla">
-              <div class="dt-cartao destaque-atencao">
-                <small>Situação da empresa</small>
-                <b>84% <span class="dt-selo">Atenção</span></b>
-                <p>Produtos com os dois códigos certos.</p>
-              </div>
-              <div class="dt-cartao destaque-ouro">
-                <small>Economia potencial</small>
-                <b>R$ 486,30</b>
-                <p>Imposto calculado a mais, menos o calculado a menos.</p>
-              </div>
-            </div>
-            <div class="dt-dupla">
-              <div class="dt-cartao">
-                <small>Resultados apurados</small>
-                <div class="dt-barras-h">
-                  <div><span>Corretos</span><i class="ok" style="--w:93%"></i><b>3.235</b></div>
-                  <div><span>Pendentes</span><i class="pend" style="--w:7%"></i><b>247</b></div>
-                  <div><span>Incorretos</span><i class="risco" style="--w:0%"></i><b>0</b></div>
-                </div>
-              </div>
-              <div class="dt-cartao">
-                <small>Resultados por NCM</small>
-                <div class="dt-tabela">
-                  <div><span>1905.90.10</span><span class="chip chip-ok">Correto</span></div>
-                  <div><span>1905.90.90</span><span class="chip chip-eco">Recal.</span></div>
-                  <div><span>1902.20.00</span><span class="chip chip-pend">Validar</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pendências -->
-          <div class="demo-tela" data-demo-tela="pendencias">
-            <div class="dt-titulo">Pendências da análise atual</div>
-            <div class="dt-produto">
-              <div><b>PASTEL FRANGO 20 UND</b><small>NCM 1902.20.00 · Regra encontrada pelo NCM: Anexo VII, item 9</small></div>
-              <span class="chip chip-pend">Precisa validar</span>
-            </div>
-            <p class="dt-pergunta">O que é este produto?</p>
-            <div class="dt-opcoes">
-              <div class="dt-opcao marcada"><i></i><div><b>É Massas alimentícias (Anexo VII, item 9)</b><small>Redução de 60% · CST 200 · cClassTrib 200034</small></div></div>
-              <div class="dt-opcao"><i></i><div><b>Preparado e servido para consumo no local</b><small>Redução de 40% · CST 200 · cClassTrib 200047</small></div></div>
-              <div class="dt-opcao"><i></i><div><b>Vendido como mercadoria; NCM 1902.20.00 correto</b><small>Tributação integral · CST 000 · cClassTrib 000001</small></div></div>
-              <div class="dt-opcao"><i></i><div><b>O NCM informado está errado</b><small>Ajustar o NCM no cadastro</small></div></div>
-            </div>
-            <p class="dt-rodape">Não sabe? Deixe sem resposta: o produto continua pendente.</p>
-          </div>
-
-          <!-- Relatório final -->
-          <div class="demo-tela" data-demo-tela="relatorio">
-            <div class="dt-titulo">Relatório Final <span class="dt-exportar"><i>CSV</i><i>Excel</i><i>PDF</i></span></div>
-            <div class="dt-relatorio">
-              <div class="dt-rel-cab"><span>Produto</span><span>NCM</span><span>cClassTrib</span><span>CST</span><span>Instrução</span></div>
-              <div class="dt-rel-linha"><span><b>PÃO FRANCÊS KG</b></span><span>1905.90.90</span><span class="destaque">200003</span><span class="destaque">200</span><span>Alterar o cadastro do produto para o CST 200 e cClassTrib 200003</span></div>
-              <div class="dt-rel-linha"><span><b>PASTEL FRANGO 20 UND</b> <span class="chip chip-ok sem-ponto">validado</span></span><span>1902.20.00</span><span class="destaque">200034</span><span class="destaque">200</span><span>Alterar o cadastro do produto para o CST 200 e cClassTrib 200034</span></div>
-              <div class="dt-rel-linha"><span><b>PÃO DE FORMA 500G</b> <span class="chip chip-ok sem-ponto">validado</span></span><span>1905.90.10</span><span>200034</span><span>200</span><span>Cadastro correto: manter</span></div>
-              <div class="dt-rel-linha"><span><b>REFRIGERANTE LATA</b></span><span>2202.10.00</span><span>000001</span><span>000</span><span>Cadastro correto: manter</span></div>
-            </div>
-          </div>
-
-          <!-- Consulta por NCM -->
-          <div class="demo-tela" data-demo-tela="ncm">
-            <div class="dt-titulo">Consulta Tributária por NCM</div>
-            <div class="dt-consulta">
-              <span class="dt-input">1905.90.10</span>
-              <span class="dt-input menor">NFC-e (modelo 65)</span>
-              <span class="dt-input menor">Mercadoria</span>
-              <span class="dt-botao">Consultar NCM</span>
-            </div>
-            <div class="dt-cartao dt-resultado-ncm">
-              <div class="dt-resultado-topo"><b>Regra candidata</b><span class="chip chip-pend">Requer validação humana</span></div>
-              <div class="dt-campos">
-                <div><small>CST</small><b>200</b></div>
-                <div><small>cClassTrib</small><b>200034</b></div>
-                <div><small>Redução</small><b>60%</b></div>
-              </div>
-              <p><svg class="i i-sm"><use href="#i-fundamento"/></svg>LC 214/2025, Anexo VII, item 12 (Pão de forma) · conferida com a fonte oficial</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 5. O QUE VOCÊ DESCOBRE ================= -->
-<section class="secao beneficios no-escuro" id="descobertas">
-  <div class="beneficios-fundo" aria-hidden="true"></div>
+<!-- ================= CONTEÚDOS ================= -->
+<section class="secao e-conteudos" id="conteudos">
   <div class="container">
     <div class="cabeca-secao" data-revelar>
-      <h2 class="titulo-secao">O que você descobre <em>nas suas próprias vendas.</em></h2>
-      <p class="lead">Cada produto que saiu nas suas notas recebe um resultado e uma instrução do que fazer.</p>
+      <p class="eyebrow">Conteúdos</p>
+      <h2 class="titulo-secao">Conhecimento para <em>decidir melhor</em></h2>
+      <p class="lead">Temas que acompanhamos de perto e compartilhamos com empresários e gestores.</p>
     </div>
-
-    <div class="bento">
-      <article class="bento-card largo economia" data-revelar>
-        <div class="bento-texto">
-          <h3>Onde há imposto a mais ou a menos</h3>
-          <p>Quando a nota usou o código errado, a análise refaz a conta do imposto com o código certo. Se ficou de fora um desconto que a lei dava, a diferença aparece como "Economia". Se foi usado um desconto que a lei não dá para aquele produto, ou se a nota saiu sem os campos do IBS/CBS quando eles já eram obrigatórios, aparece como "Valor a pagar". O painel mostra as duas partes e o saldo.</p>
-        </div>
-        <div class="bento-visual valor-economia" aria-hidden="true"><small>Exemplo · economia potencial</small><b>R$ 486,30</b><span class="chip chip-eco">318 itens com o imposto recalculado</span></div>
-      </article>
-
-      <article class="bento-card" data-revelar style="--atraso:.06s">
-        <h3>O que está certo e o que não está</h3>
-        <p>Cada produto recebe um destes resultados: <b>Correto</b> (é só manter), <b>C/ recal impostos</b> (a regra é conhecida, mas a nota usou outro código: o relatório diz qual usar), <b>Precisa validar</b> (depende de uma resposta sua) ou <b>Ajustar NCM</b> (você indicou que o NCM está errado). Notas que saíram sem os campos do IBS/CBS também aparecem: antes de 03/08/2026 viram <b>Não obrigatório</b> e ficam fora da conta, porque os campos ainda não eram exigidos; depois dessa data, recebem os códigos a cadastrar e o valor a pagar.</p>
-        <div class="estados-visual" aria-hidden="true"><span class="chip chip-ok">Correto</span><span class="chip chip-eco">C/ recal impostos</span><span class="chip chip-pend">Precisa validar</span><span class="chip chip-risco">Ajustar NCM</span><span class="chip chip-neutro">Não obrigatório</span></div>
-      </article>
-
-      <article class="bento-card" data-revelar>
-        <h3>O que mudar no cadastro</h3>
-        <p>Os dois códigos certos de cada produto, com a instrução do que fazer e a lei. O que ainda depende de resposta aparece separado, só como sugestão: responda em Pendências antes de mudar o cadastro.</p>
-        <div class="regra-visual" aria-hidden="true">
-          <span class="regra-linha"><b>CST a utilizar</b>200</span>
-          <span class="regra-linha"><b>cClassTrib a utilizar</b>200003</span>
-        </div>
-      </article>
-
-      <article class="bento-card" data-revelar style="--atraso:.06s">
-        <h3>O que depende da sua resposta</h3>
-        <p>Quando a lei dá desconto para o NCM, o produto vai para Pendências até você confirmar o que ele é. Os produtos que mais vendem, em valor, aparecem primeiro. Enquanto você não responde, o valor dele fica fora da conta.</p>
-        <div class="arte-pendencias" aria-hidden="true">
-          <b>O que é este produto?</b>
-          <span class="opcao marcada">Massa alimentícia · Anexo VII</span>
-          <span class="opcao">Preparado no local</span>
-        </div>
-      </article>
-
-      <article class="bento-card" data-revelar style="--atraso:.12s">
-        <h3>O porquê de cada resultado</h3>
-        <p>O motivo de cada resultado e o trecho da lei da Reforma (LC 214/2025) que o explica, com link para a lei e para a tabela oficial de códigos do governo. Para você conferir com o seu contador.</p>
-        <ol class="trilha-visual" aria-hidden="true"><li>Regra encontrada</li><li>Motivo do resultado</li><li>Norma</li></ol>
-      </article>
-    </div>
-    <div class="chamada" data-revelar>
-      <p>Isso tudo, com os produtos da sua empresa. <b>Comece pelas vendas do último mês.</b></p>
-      <a class="btn btn-ouro btn-grande" href="#planos">Quero a minha análise <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <div class="e-temas">
+      <a class="e-tema" href="#" data-link-instagram data-revelar>
+        <span class="e-tema-tag">Reforma Tributária</span>
+        <h3>IBS e CBS na prática: o que muda no cadastro dos produtos</h3>
+        <span class="e-saiba">Acompanhe no Instagram <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="e-tema" href="#" data-link-instagram data-revelar style="--atraso:.08s">
+        <span class="e-tema-tag">Indicadores</span>
+        <h3>Os números que todo dono deveria olhar toda semana</h3>
+        <span class="e-saiba">Acompanhe no Instagram <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="e-tema" href="#" data-link-instagram data-revelar style="--atraso:.16s">
+        <span class="e-tema-tag">Gestão Financeira</span>
+        <h3>Custos, margem e caixa: onde o resultado costuma escapar</h3>
+        <span class="e-saiba">Acompanhe no Instagram <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ================= 6. POR QUE É DIFERENTE ================= -->
-<section class="secao diferente" id="diferente">
+<!-- ================= CONTATO ================= -->
+<section class="secao e-contato" id="contato">
   <div class="container">
-    <div class="cabeca-secao centro" data-revelar>
-      <h2 class="titulo-secao">Quando falta informação, <em>a análise pergunta em vez de chutar.</em></h2>
-      <p class="lead">Em imposto, uma resposta errada com cara de certa sai mais cara do que uma dúvida. Por isso a análise só decide o que a lei deixa decidir, e mostra de onde veio cada resultado.</p>
-    </div>
-
-    <div class="argumentos">
-      <article class="argumento" data-revelar>
-        <span class="argumento-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-escudo"/></svg></span>
-        <h3>Nenhum desconto no chute</h3>
-        <p>Se a lei dá desconto para o NCM, ele só entra na conta depois que você confirma o que o produto é. Se a alíquota do período ainda não foi publicada, o valor fica em branco, em vez de inventado.</p>
-      </article>
-      <article class="argumento" data-revelar style="--atraso:.06s">
-        <span class="argumento-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-lupa"/></svg></span>
-        <h3>O NCM ajuda, mas não decide sozinho</h3>
-        <p>O pão francês tem imposto zero, mas o NCM dele também é usado por outros produtos. Se um bolo for vendido com esse mesmo NCM, a análise percebe pelo nome do produto na nota, não dá o imposto zero para ele e pergunta a você o que o produto é. Nenhum desconto entra na conta antes da sua resposta.</p>
-        <span class="chip chip-risco sem-ponto argumento-chip" aria-hidden="true">BOLO BANDEJA · imposto zero não aplicado</span>
-      </article>
-      <article class="argumento" data-revelar style="--atraso:.12s">
-        <span class="argumento-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-moedas"/></svg></span>
-        <h3>Os dois lados da conta</h3>
-        <p>A análise não procura só economia. Se a nota usou um desconto que a lei não dá para o produto, você vê o imposto cheio e o valor a pagar. Se a resposta depende do produto, ela pergunta antes de fazer a conta.</p>
-      </article>
-    </div>
-
-    <article class="bento-card largo privacidade no-escuro" data-revelar>
-      <div class="bento-texto">
-        <h3>Seus arquivos não saem do seu computador</h3>
-        <p>A análise acontece dentro do seu navegador e fica salva nele. Os arquivos não são enviados para nenhum servidor, e a página não tem rastreadores nem contadores de visitas.</p>
-        <p class="privacidade-ressalva">Um cuidado: não existe cópia na nuvem. Em outro computador a análise começa vazia, e limpar os dados do navegador apaga a análise. Suas notas e o sistema que emite suas notas continuam como estão.</p>
+    <div class="e-contato-caixa no-escuro" data-revelar="zoom">
+      <img class="e-contato-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480" aria-hidden="true">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2 class="titulo-secao">Vamos conversar sobre <em>o seu negócio?</em></h2>
+        <p class="lead">Conte o momento da sua empresa. Respondemos em <span data-contato="horario"></span>.</p>
       </div>
-      <div class="bento-visual cofre" aria-hidden="true">
-        <div class="cofre-janela"><svg class="i"><use href="#i-navegador"/></svg><span>Seu navegador</span></div>
-        <div class="cofre-arquivos"><i>XML</i><i>XML</i><i>ZIP</i><i>XML</i></div>
-        <div class="cofre-selo"><svg class="i"><use href="#i-cadeado"/></svg>Análise salva</div>
-      </div>
-    </article>
-    <div class="chamada" data-revelar>
-      <p>Sem chute, sem instalar nada <b>e sem seus arquivos saírem do computador.</b></p>
-      <a class="btn btn-verde btn-grande" href="#planos">Começar minha análise <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 7. PARA QUEM É ================= -->
-<section class="secao para-quem" id="para-quem">
-  <div class="container">
-    <div class="cabeca-secao" data-revelar>
-      <h2 class="titulo-secao">Feito para o setor de alimentação, <em>do balcão à indústria.</em></h2>
-      <p class="lead">Padarias, confeitarias, restaurantes, bares, lanchonetes, indústrias de alimentos e distribuidoras têm muitos produtos, NCMs parecidos e descontos que dependem do que cada item é. É aí que os erros aparecem.</p>
-    </div>
-    <div class="publicos">
-      <article class="publico" data-revelar>
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-pao"/></svg></span>
-        <h3>Padarias e confeitarias</h3>
-        <p>Pão francês, pão de forma e bolo têm NCMs parecidos, às vezes iguais, mas a lei trata cada um de um jeito. Veja onde a regra do NCM vale para o produto e onde não vale.</p>
-      </article>
-      <article class="publico" data-revelar style="--atraso:.06s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-talheres"/></svg></span>
-        <h3>Restaurantes, bares e lanchonetes</h3>
-        <p>Informe na análise que você vende para consumo no local, e cada produto recebe a pergunta: foi preparado e servido aqui ou vendido como mercadoria? O que é preparado e servido no local tem regra própria, com desconto de 40% no imposto.</p>
-      </article>
-      <article class="publico" data-revelar style="--atraso:.12s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-caminhao"/></svg></span>
-        <h3>Indústrias de alimentos e distribuidoras</h3>
-        <p>Muitas notas de uma vez: até 10.000 arquivos por envio, vários envios na mesma análise e uma pergunta por produto, não por nota.</p>
-      </article>
-      <article class="publico secundario" data-revelar style="--atraso:.18s">
-        <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-calculadora"/></svg></span>
-        <h3>Contadores e consultores</h3>
-        <p>Também serve para quem entrega um diagnóstico ao cliente, com o motivo e a lei em cada resultado. Uma empresa por análise.</p>
-      </article>
-    </div>
-    <div class="chamada" data-revelar>
-      <p>Reconheceu a sua empresa aqui? <b>Confira o cadastro antes de 2027.</b></p>
-      <a class="btn btn-verde btn-grande" href="#planos">Ver os planos <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
-    <p class="para-quem-nota" data-revelar>Empresa do Simples Nacional? Antes de contratar, <a href="#faq-simples">leia a resposta sobre o Simples nas Dúvidas</a>.</p>
-  </div>
-</section>
-
-<!-- ================= 8. PROVA: exemplo de análise ================= -->
-<section class="secao exemplo" id="exemplo">
-  <div class="container">
-    <div class="cabeca-secao exemplo-cabeca" data-revelar>
-      <h2 class="titulo-secao">Antes de contratar, <em>veja um resultado por inteiro.</em></h2>
-      <p class="lead">Estamos em pré-lançamento, então ainda não temos resultados de clientes para mostrar. Em vez disso, abrimos aqui uma análise de demonstração inteira: o que cada número quer dizer e o que você faz com ele.</p>
-    </div>
-
-    <div class="exemplo-folha" data-revelar>
-      <span class="carimbo">Exemplo de análise<small>Demonstração</small></span>
-      <div class="exemplo-topo">
-        <div class="exemplo-valor">
-          <small>Economia potencial</small>
-          <b>R$ 486,30</b>
-          <p>É o saldo da conta refeita: o imposto que saiu a mais (desconto da lei que ficou de fora) menos o que saiu a menos (desconto usado sem a lei dar, ou nota sem os campos do IBS/CBS quando eles já eram obrigatórios). O valor é pequeno porque 2026 é ano de teste, com alíquotas de 0,9% (CBS) e 0,1% (IBS). O que pesa é o código errado, que continua nas próximas notas. <b>Não é dinheiro devolvido nem crédito:</b> serve para mostrar onde ajustar.</p>
-        </div>
-        <dl class="exemplo-numeros">
-          <div class="neutro"><dt>Itens avaliados</dt><dd><b>3.482</b>Cada produto de cada nota de venda conta como um item.</dd></div>
-          <div class="ok"><dt>Corretos</dt><dd><b>2.917</b>O código bate com a lei. O que fazer: nada, é só manter.</dd></div>
-          <div class="eco"><dt>Corretos c/ recal impostos</dt><dd><b>318</b>A regra certa já é conhecida, mas a nota usou outro código ou saiu sem os campos do IBS/CBS. O que fazer: trocar os dois códigos no cadastro, como o relatório indica.</dd></div>
-          <div class="pend"><dt>Precisam validar</dt><dd><b>247</b>Depende do que o produto é. O que fazer: responder uma pergunta por produto em Pendências.</dd></div>
-        </dl>
-      </div>
-      <div class="exemplo-caso">
-        <p class="exemplo-caso-titulo"><b>Um produto, do começo ao fim</b><span>PÃO FRANCÊS KG · NCM 1905.90.90</span></p>
-        <ol class="exemplo-trilha">
-          <li><small>Como saiu na nota</small><b>CST 000 · cClassTrib 000001</b><span>Imposto cheio</span></li>
-          <li><small>O que a lei diz</small><b>Imposto zero</b><span>Cesta básica (Anexo I, item 16) · confirmado</span></li>
-          <li><small>O que você faz</small><b>CST 200 · cClassTrib 200003</b><span>Troque estes códigos no cadastro do produto. As próximas notas já saem certas.</span></li>
-        </ol>
-        <div class="exemplo-selos"><span class="chip chip-ok">Validado por uma pessoa</span><span class="chip chip-ok">Regra conferida com a fonte oficial</span></div>
-      </div>
-      <p class="exemplo-nota">Números de uma análise de demonstração, não de cliente. Nem todo arquivo enviado entra na conta: notas de entrada, devoluções, notas que o arquivo mostra como não autorizadas, canceladas (quando o XML do cancelamento vai junto), repetidas e arquivos que não são nota ficam de fora, com o motivo.</p>
-    </div>
-    <div class="exemplo-cta" data-revelar>
-      <a class="btn btn-verde btn-grande" href="#planos">Conferir minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 9. PLANOS ================= -->
-<section class="secao planos no-escuro" id="planos">
-  <div class="planos-fundo" aria-hidden="true"></div>
-  <div class="container">
-    <div class="cabeca-secao centro" data-revelar>
-      <h2 class="titulo-secao">Escolha o plano <em>e confira suas notas.</em></h2>
-      <p class="lead">Todos os planos têm todos os recursos e o relatório em CSV, Excel e PDF. A única diferença é o tamanho: quantas notas de venda por mês você pode analisar.</p>
-      <p class="planos-aviso" data-valores-ilustrativos hidden></p>
-      <div class="segmentado ciclo" role="group" aria-label="Período de cobrança" data-ciclo>
-        <button type="button" data-valor="mensal" aria-pressed="true">Mensal</button>
-        <button type="button" data-valor="anual" aria-pressed="false">Anual <span class="tag" data-vantagem-anual></span></button>
-      </div>
-    </div>
-
-    <div class="planos-grade" data-planos>
-      <noscript><p class="planos-sem-js">Ative o JavaScript do navegador para ver os planos e assinar.</p></noscript>
-    </div>
-    <div class="planos-pontos" data-planos-pontos aria-hidden="true"></div>
-
-    <ul class="planos-condicoes" data-condicoes></ul>
-
-    <div class="comparar">
-      <button type="button" class="comparar-botao" aria-expanded="false" aria-controls="tabela-comparativa" data-comparar>
-        Comparar todos os recursos <svg class="i i-sm" aria-hidden="true"><use href="#i-chevron-b"/></svg>
-      </button>
-      <div class="comparar-corpo" id="tabela-comparativa" data-comparar-corpo>
-        <div class="comparar-interno"><div class="tabela-rolagem" data-tabela-comparativa></div></div>
-      </div>
-    </div>
-
-    <div class="contratar" data-revelar>
-      <h3>Como contratar, em 4 passos</h3>
-      <ol>
-        <li><b>Escolha o plano</b><span>Veja qual combina com o tamanho da sua empresa.</span></li>
-        <li><b>Pague na Kiwify</b><span>Cartão, Pix ou boleto, no ambiente seguro da Kiwify.</span></li>
-        <li><b>Receba o acesso por e-mail</b><span>Com o pagamento aprovado, chega um e-mail para você criar sua senha.</span></li>
-        <li><b>Abra o sistema</b><span>Na área do cliente, clique em "Abrir sistema" e envie suas notas.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 10. QUEM ESTÁ POR TRÁS ================= -->
-<section class="secao quem" id="quem-somos">
-  <div class="container">
-    <div class="quem-cartao" data-revelar>
-      <div class="quem-texto">
-        <h2 class="titulo-secao">Por trás da análise, <em>uma pessoa que você pode chamar.</em></h2>
-        <p class="lead">O Conformidade IBS/CBS é um produto da Sabores Estratégicos, consultoria de <span data-responsavel="nome">Nilva Rodrigues</span>.</p>
-        <div class="quem-pessoa">
-          <p data-responsavel="especialidade"></p>
-          <p data-responsavel="experiencia"></p>
-          <p data-responsavel="motivo"></p>
-        </div>
-        <div class="quem-formacao" data-responsavel-formacao hidden>
-          <h3>Formação</h3>
-          <ul></ul>
-        </div>
-        <div class="quem-contatos">
-          <span data-contato="email" data-icone></span>
-          <span data-contato="instagram" data-icone></span>
-          <span data-responsavel-link="linkedin" data-icone></span>
-          <span data-responsavel-link="site" data-icone></span>
-          <span data-responsavel-local data-icone></span>
-          <span data-contato="horario" data-icone data-maiuscula></span>
-        </div>
-        <p class="quem-empresa"><span data-empresa="razaoSocial"></span> · <span data-empresa="cnpj"></span></p>
-      </div>
-      <div class="quem-lado">
-        <div class="quem-foto">
-          <figure class="quem-retrato" data-responsavel-foto>
-            <img src="site/imagens/coruja-positiva-grande.png" alt="" width="408" height="480">
-            <figcaption><span class="a-definir">foto da responsável</span></figcaption>
-          </figure>
-          <p class="quem-destaque" data-responsavel-destaque hidden></p>
-        </div>
-        <blockquote class="quem-citacao" data-responsavel-citacao hidden></blockquote>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 11. FAQ ================= -->
-<section class="secao faq" id="faq">
-  <div class="container faq-grade">
-    <div class="faq-lado" data-revelar>
-      <h2 class="titulo-secao">Tudo o que você precisa <em>saber antes.</em></h2>
-      <div class="faq-suporte">
-        <span class="faq-suporte-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-email"/></svg></span>
-        <div>
-          <b>Ainda com dúvida?</b>
-          <p>Fale com a gente em <span data-contato="horario"></span>:</p>
-          <div class="faq-contatos"><span data-contato="email" data-icone></span><span data-contato="instagram" data-icone></span></div>
-        </div>
-      </div>
-      <a class="btn btn-verde btn-grande btn-bloco faq-cta" href="#planos">Tirou a dúvida? Escolha seu plano <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-    </div>
-    <div class="faq-lista" data-revelar style="--atraso:.08s">
-      <details class="pergunta" open>
-        <summary>Como funciona a análise?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Você envia os arquivos XML das suas notas de venda (NF-e e NFC-e). A análise confere os dois códigos do IBS e da CBS de cada produto e compara com a regra da lei para aquele produto, na data da venda. Você vê o resultado no painel, responde só às perguntas sobre o que o produto é e recebe o relatório do que corrigir no cadastro. Tudo funciona no navegador, sem nada para instalar.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>Preciso conferir todos os meus produtos? E se eu tiver 10 mil cadastrados?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Não, e essa é a ideia. A análise olha só os produtos que aparecem nas notas enviadas, e a pergunta sobre cada um é feita uma vez só, valendo para todas as vendas dele. Se você tem 10 mil produtos cadastrados e mil vendem, são esses mil que aparecem. A análise não lê o cadastro do sistema que emite suas notas, então o produto que não vendeu no período fica de fora. Para incluí-lo, envie notas de um período maior ou use a Consulta por NCM, que funciona sem XML.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>A análise garante que o meu imposto está certo?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Nenhuma ferramenta garante isso sozinha, e a análise não promete. Ela cruza suas notas com as regras da lei, decide só o que a lei deixa claro e separa para você o que depende do produto. Assim você não confere item por item: revisa só o que ficou pendente. Cada resultado mostra o motivo, a regra e se ela já foi conferida com a tabela oficial do governo, para você e o seu contador revisarem. A análise cobre só o IBS e a CBS e não substitui a avaliação de um profissional.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>A economia que aparece é dinheiro que volta para o caixa?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Não. Não é devolução nem crédito. É uma conta refeita: a análise calcula de novo o imposto de cada produto, com as alíquotas do período e o desconto que a lei dá, e mostra quanto saiu a mais (economia) ou a menos (valor a pagar). Em 2026 as alíquotas ainda são de teste (CBS 0,9% e IBS 0,1%), então os valores costumam ser pequenos. A partir de 2027, com a CBS no lugar do PIS e da Cofins, deixam de ser. O que pesa é o código errado, que continua nas próximas notas. Se a alíquota do período ainda não foi publicada, o valor fica em branco.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>Quais notas entram na análise?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Arquivos XML de NF-e (a nota fiscal comum) e de NFC-e (a nota do cupom, no balcão), soltos ou dentro de um .zip, mesmo com pastas dentro. Cabem até 10.000 arquivos por envio (um .zip conta como um arquivo), e você pode fazer vários envios antes de processar. Entram as notas de saída. Ficam de fora, com o motivo na tela: notas de entrada, devoluções, notas que o próprio arquivo mostra como não autorizadas, canceladas (quando o XML do cancelamento vai junto), a mesma nota enviada duas vezes e arquivos que não são nota. Saídas que não são venda, como bonificação e remessa, continuam na análise, com um aviso.</p><p>Notas emitidas antes de 03/08/2026 sem os campos do IBS/CBS aparecem como "Não obrigatório" e não entram na conta, porque esses campos ainda não eram exigidos.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>O que exatamente é conferido?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Os dois códigos do IBS e da CBS de cada produto (o CST e o cClassTrib), pelas regras da lei da Reforma (LC 214/2025): imposto zero, desconto de 60%, desconto de 40% para o que bares e restaurantes preparam e servem no local, e a regra geral, sem desconto. Se a lei não prevê desconto para o NCM do produto, vale a regra geral. Se você informar que a empresa é bar, restaurante ou lanchonete, cada produto recebe antes a pergunta sobre consumo no local.</p><p>Ficam de fora os outros impostos (ICMS, ST, DIFAL, PIS/Cofins, IPI) e os códigos CEST e CSOSN. A análise também não confere o valor de imposto escrito na nota, só os códigos, nem o NCM: se você indicar que ele está errado, o produto vai para a lista de ajuste.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>E se eu não souber responder uma pendência?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Deixe sem resposta. O produto continua pendente e nenhum desconto é aplicado a ele. Cada opção mostra o resultado antes do clique. Quando você responde, a resposta vale para todas as vendas daquele produto com o mesmo NCM, fica salva na análise e pode ser mudada depois. Na dúvida, leve a pergunta ao seu contador.</p></div></div>
-      </details>
-      <details class="pergunta" id="faq-simples">
-        <summary>Funciona para empresa do Simples Nacional?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Fale com a gente antes de contratar. Hoje a análise segue o calendário das empresas fora do Simples, para as quais os campos do IBS/CBS passaram a ser obrigatórios na nota em 03/08/2026, e ela não identifica sozinha que a empresa é do Simples. Para o Simples, essa obrigação só começa em 01/01/2027. Por isso, notas sem esses campos emitidas entre essas duas datas apareceriam como se os campos já fossem obrigatórios, o que não vale para a sua empresa.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>Meus arquivos ficam seguros?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Sim. Os arquivos são lidos dentro do seu próprio navegador e a análise fica salva nele: nada é enviado para um servidor. A página não tem rastreadores nem contadores de visitas, e do site o sistema só baixa as regras da lei e as ferramentas que montam os gráficos, o Excel e o PDF. O outro lado: não existe cópia na nuvem. Limpar os dados do navegador apaga a análise, e outro computador ou navegador começa vazio.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>A análise muda minhas notas ou o cadastro do meu sistema?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Não. A análise só lê os arquivos e diz o que corrigir. Ela não se conecta ao sistema que emite suas notas: as mudanças no cadastro dos produtos são feitas por você ou por quem cuida dele.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>Posso analisar mais de uma empresa?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Sim, uma de cada vez. O navegador guarda uma análise por vez. Termine uma, exporte o relatório e clique em "Nova análise (limpar dados)" para começar a próxima. Atenção: essa opção apaga a análise atual, então exporte antes.</p></div></div>
-      </details>
-      <details class="pergunta">
-        <summary>Como faço para contratar?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Escolha um plano e clique em "Assinar": o pagamento é feito na Kiwify, por cartão, Pix ou boleto. Assim que ele é aprovado, você recebe um e-mail no endereço usado na compra para criar sua senha e já entra na área do cliente. Nas próximas vezes, clique em "Entrar", no topo da página. Na área do cliente, o botão "Abrir sistema" leva direto à análise.</p></div></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 12. CTA FINAL ================= -->
-<section class="cta-final" id="comecar">
-  <div class="container">
-    <div class="cta-cartao no-escuro" data-revelar="zoom">
-      <div class="cta-fundo" aria-hidden="true">
-        <span class="cta-anel um"></span><span class="cta-anel dois"></span><span class="cta-anel tres"></span>
-        <img src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480">
-      </div>
-      <div class="cta-conteudo">
-        <h2 class="titulo-secao">Corrija o cadastro uma vez. <em>Acerte todas as próximas vendas.</em></h2>
-        <p class="lead">Em 2027 a CBS entra no lugar do PIS e da Cofins, e o código errado passa a pesar de verdade. Envie hoje suas notas de venda e descubra quais produtos corrigir, com o motivo de cada um.</p>
-        <div class="cta-botoes">
-          <a class="btn btn-ouro btn-grande" href="#planos">Quero conferir minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <a class="btn btn-fantasma btn-grande" href="entrar.html" data-link-entrar>Já tenho conta</a>
-        </div>
-        <p class="cta-nota">Prefere conversar antes? Escreva para <span data-contato="email"></span></p>
+      <div class="e-contato-canais">
+        <a class="btn btn-ouro btn-grande" href="#" data-link-email>Fale Conosco <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <span data-contato="email" data-icone></span>
+        <span data-contato="instagram" data-icone></span>
       </div>
     </div>
   </div>
@@ -746,8 +198,6 @@
 
 </main>
 
-<!-- @parte rodape-site -->
-
-<a class="cta-movel" href="#planos" data-cta-movel>Conferir minhas notas <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+<!-- @parte rodape-empresa -->
 </body>
 </html>
