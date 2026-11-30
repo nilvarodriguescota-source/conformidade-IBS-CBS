@@ -15,8 +15,9 @@ O site oficial fica na Hostinger. A cada push na branch principal, o GitHub Acti
 
 O Netlify continua servindo de prévia: o `netlify.toml` roda `npm run build` e publica `public/`.
 
-A raiz do site é a página comercial (landing, planos, login, cadastro, checkout e área
-do cliente) e o sistema fica em `/sistema.html`, sem nenhuma mudança. Arquitetura e
+A raiz do site é o site institucional da Sabores Estratégicos (`index.html`, `consultoria.html`);
+a Conformidade IBS/CBS é uma das ferramentas da empresa, com apresentação em `ferramenta-ibs-cbs.html`,
+página de venda (planos) em `ibs-cbs.html` e o sistema em `/sistema.html`, sem nenhuma mudança. Arquitetura e
 pontos de integração (login, pagamento, assinatura, treinamento): `site/README.md`.
 
 Venda e login: a assinatura é vendida pela Kiwify e o login fica no Supabase; o webhook (uma

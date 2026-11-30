@@ -1,0 +1,101 @@
+/* =====================================================================
+   Camada institucional da Sabores Estratégicos (início, consultoria e
+   apresentação das ferramentas). O site é da empresa; a Conformidade
+   IBS/CBS aparece como uma das ferramentas.
+   ===================================================================== */
+@import "./tokens.css";
+@import "./base.css";
+@import "./componentes.css";
+@import "./site.css";
+
+.pagina-empresa{
+  --grao-claro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background:var(--papel)}
+
+/* ---------- Cabeçalho institucional: sempre em verde profundo ---------- */
+.topo-empresa{background:rgba(20,33,25,.94);backdrop-filter:saturate(140%) blur(16px);-webkit-backdrop-filter:saturate(140%) blur(16px)}
+.topo-empresa::after{opacity:1}
+.topo-empresa.rolado{background:rgba(11,20,15,.92)}
+.topo-empresa .topo-faixa{gap:18px}
+.topo-empresa .marca-texto small{letter-spacing:.16em;font-size:9.5px}
+.topo-empresa .topo-nav{gap:2px}
+.topo-empresa .topo-nav a,.menu-suspenso-botao{font-size:14.5px;font-weight:600}
+.topo-empresa .topo-nav a[aria-current="page"],.menu-suspenso-botao.ativo{color:var(--noite-texto)}
+.topo-empresa .topo-nav a[aria-current="page"]::after{transform:translateX(-50%) scale(1)}
+
+/* Menu suspenso "Ferramentas" */
+.menu-suspenso{position:relative}
+.menu-suspenso-botao{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:var(--r-pill);background:none;color:var(--noite-texto-2);white-space:nowrap;transition:color .2s,background-color .2s}
+.menu-suspenso-botao::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--ouro-400);transform:translateX(-50%) scale(0);transition:transform .3s var(--ease)}
+.menu-suspenso-botao.ativo::after{transform:translateX(-50%) scale(1)}
+.menu-suspenso-botao .i{transition:transform .3s var(--ease);color:var(--ouro-400)}
+.menu-suspenso-botao:hover,.menu-suspenso.aberto .menu-suspenso-botao{color:var(--noite-texto);background:rgba(244,238,226,.06)}
+.menu-suspenso.aberto .menu-suspenso-botao .i{transform:rotate(180deg)}
+.menu-suspenso-painel{position:absolute;top:calc(100% + 12px);left:50%;width:min(400px,calc(100vw - 32px));padding:10px;border:1px solid var(--linha);border-radius:var(--r-lg);background:var(--superficie);color:var(--texto);
+  box-shadow:0 30px 60px -24px rgba(11,20,15,.55),0 0 0 1px rgba(201,174,124,.12);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+/* Ponte invisível entre o botão e o painel, para o hover não fechar no caminho */
+.menu-suspenso-painel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.menu-suspenso.aberto .menu-suspenso-painel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (hover:hover) and (min-width:1081px){
+  .menu-suspenso:hover .menu-suspenso-painel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .menu-suspenso:hover .menu-suspenso-botao .i{transform:rotate(180deg)}
+}
+.menu-suspenso-titulo{margin:6px 10px 8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-700)}
+.topo-empresa .topo-nav .ferramenta-item{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--r-md);white-space:normal;color:var(--texto);transition:background-color .2s}
+.topo-empresa .topo-nav .ferramenta-item::after{display:none}
+.topo-empresa .topo-nav .ferramenta-item:hover{background:var(--verde-50);color:var(--texto)}
+.ferramenta-item strong{display:block;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.1;color:var(--verde-900)}
+.ferramenta-item small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--texto-3)}
+.ferramenta-icone{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--verde-50);color:var(--verde-700);border:1px solid var(--verde-100)}
+.ferramenta-seta{margin-left:auto;color:var(--ouro-500);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s var(--ease)}
+.ferramenta-item:hover .ferramenta-seta,.ferramenta-item.destaque .ferramenta-seta{opacity:1;transform:none}
+.topo-empresa .topo-nav .ferramenta-item.destaque{margin-bottom:6px;background:linear-gradient(135deg,var(--ouro-50),var(--superficie));border:1px solid var(--ouro-200)}
+.ferramenta-item.destaque .ferramenta-icone{background:var(--grad-verde);color:var(--ouro-300);border-color:transparent}
+
+/* O menu institucional é mais curto: cabe inteiro até 1081px */
+@media (min-width:1081px) and (max-width:1240px){
+  .topo-empresa .topo-nav{display:flex}
+  .topo-empresa .topo-menu{display:none}
+  .topo-empresa .topo-acoes{margin-left:0}
+  .topo-empresa .topo-nav a,.topo-empresa .menu-suspenso-botao{padding:10px 10px;font-size:14px}
+}
+@media (max-width:1080px){
+  .topo-empresa .topo-nav{display:none}
+  .topo-empresa .topo-menu{display:grid}
+  .topo-empresa .topo-acoes{margin-left:auto}
+}
+@media (max-width:600px){
+  .topo-empresa .topo-cta{display:none}
+  .topo-empresa .marca-texto small{font-size:8px;letter-spacing:.12em}
+}
+
+/* Menu do celular: mesma hierarquia, com as ferramentas dentro de "Ferramentas" */
+.menu-movel-grupo{padding:14px 0 10px;border-bottom:1px solid var(--noite-linha)}
+.menu-movel-grupo>p{display:flex;align-items:baseline;gap:16px;margin:0 0 8px;font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.1;color:var(--noite-texto)}
+.menu-movel-grupo>p span{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ouro-400)}
+.menu-movel nav .menu-movel-grupo a.sub{display:flex;align-items:center;gap:12px;padding:10px 0 10px 34px;border:0;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--noite-texto-2);opacity:1;transform:none}
+.menu-movel nav .menu-movel-grupo a.sub .i{color:var(--ouro-400)}
+.menu-movel nav .menu-movel-grupo a.sub.destaque{color:var(--ouro-300)}
+
+/* ---------- Trilha (Sabores Estratégicos / Ferramentas / ...) ---------- */
+.trilha-pao{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:28px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--texto-3)}
+.trilha-pao a{color:var(--verde-700);text-decoration:underline;text-decoration-color:rgba(172,147,104,.5);text-underline-offset:3px}
+.trilha-pao a:hover{color:var(--verde-900)}
+.trilha-pao span[aria-hidden]{color:var(--ouro-500)}
+.trilha-pao [aria-current]{color:var(--texto)}
+.trilha-pao.clara{color:var(--noite-texto-3)}
+.trilha-pao.clara a{color:var(--noite-texto-2)}
+.trilha-pao.clara a:hover{color:var(--noite-texto)}
+.trilha-pao.clara [aria-current]{color:var(--ouro-300)}
+
+/* ---------- Elementos de fundo compartilhados ---------- */
+.e-brilho{position:absolute;border-radius:50%;pointer-events:none}
+.e-brilho.um{right:-14vw;top:-30vh;width:min(70vw,900px);aspect-ratio:1;background:radial-gradient(circle,rgba(201,174,124,.18),transparent 62%);animation:e-respirar 14s ease-in-out infinite}
+.e-brilho.dois{left:-22vw;bottom:-40vh;width:min(70vw,820px);aspect-ratio:1;background:radial-gradient(circle,rgba(58,85,67,.6),transparent 66%)}
+.e-hero-coruja{position:absolute;left:-60px;bottom:-40px;width:min(34vw,420px);opacity:.04;pointer-events:none}
+@keyframes e-respirar{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.75}}
+
+/* Link "Saiba mais →" */
+.e-saiba{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:var(--verde-700)}
+.e-saiba .i{color:var(--ouro-500);transition:transform .3s var(--ease)}
+a:hover>.e-saiba .i,.e-saiba:hover .i{transform:translateX(3px)}

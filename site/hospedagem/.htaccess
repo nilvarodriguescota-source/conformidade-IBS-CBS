@@ -16,7 +16,10 @@ DirectoryIndex index.html
   # /app (endereço antigo da área do cliente) → /conta
   RewriteRule ^app/?$ /conta.html [R=301,L]
 
-  # /entrar → entrar.html, /conta → conta.html, /sistema → sistema.html...
+  # /ferramentas → apresentação da ferramenta Conformidade IBS/CBS
+  RewriteRule ^ferramentas/?$ /ferramenta-ibs-cbs.html [R=301,L]
+
+  # /entrar → entrar.html, /consultoria → consultoria.html, /ibs-cbs → ibs-cbs.html, /conta → conta.html, /sistema → sistema.html...
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f

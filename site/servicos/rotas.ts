@@ -15,7 +15,8 @@ function comParametros(pagina: string, parametros: Record<string, string | null 
 
 export const rotas = {
   inicio: "index.html",
-  planos: "index.html#planos",
+  planos: "ibs-cbs.html#planos",
+  ferramenta: "ferramenta-ibs-cbs.html",
   conta: "conta.html",
   sistema: produto.enderecoSistema,
   recuperarSenha: "recuperar-senha.html",

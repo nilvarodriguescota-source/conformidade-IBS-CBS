@@ -1,12 +1,19 @@
-# Site comercial e área do cliente
+# Site da Sabores Estratégicos, ferramenta Conformidade IBS/CBS e área do cliente
 
-Página de venda, contratação e área do cliente do Conformidade IBS/CBS. O sistema de
-XML **não foi alterado**: continua sendo gerado por `src/pagina.ts` e passa a ser
-publicado em `sistema.html` (antes era `index.html`). A raiz do site agora é a página
-comercial.
+O site é da **Sabores Estratégicos** (empresa); a Conformidade IBS/CBS é **uma das ferramentas**
+da empresa. O sistema de XML **não foi alterado**: continua sendo gerado por `src/pagina.ts` e
+publicado em `sistema.html`.
 
 ```
-Visitante → index.html (landing) → Planos → "Assinar" → checkout da Kiwify
+index.html (Sabores Estratégicos) → menu Ferramentas → Conformidade IBS/CBS
+  → ferramenta-ibs-cbs.html (apresentação) → "Acessar Ferramenta" → sistema.html
+                                            → "Como funciona e planos" → ibs-cbs.html
+```
+
+Venda da ferramenta:
+
+```
+Visitante → ibs-cbs.html (página da ferramenta) → Planos → "Assinar" → checkout da Kiwify
          → e-mail de convite → definir-senha.html → conta.html (área do cliente) → sistema (sistema.html)
 ```
 
@@ -14,7 +21,10 @@ Visitante → index.html (landing) → Planos → "Assinar" → checkout da Kiwi
 
 | Endereço | Arquivo-fonte | Papel |
 | --- | --- | --- |
-| `/` | `html/index.html` + `paginas/inicio.ts` | Página de venda: problema, risco, solução, demonstração, o que você descobre, diferenciais, público, exemplo de análise, planos, quem está por trás, FAQ |
+| `/` | `html/index.html` + `paginas/empresa.ts` | Site institucional da Sabores Estratégicos: empresa, soluções, ferramentas, conteúdos e contato |
+| `/consultoria` | `html/consultoria.html` + `paginas/empresa.ts` | Soluções de consultoria, na identidade do "cartão com paleta orgânica" (Instrument Serif + Outfit, terracota e creme) |
+| `/ferramenta-ibs-cbs` | `html/ferramenta-ibs-cbs.html` + `paginas/empresa.ts` | Apresentação e acesso da ferramenta ("Acessar Ferramenta" → sistema) |
+| `/ibs-cbs` | `html/ibs-cbs.html` + `paginas/inicio.ts` | Página de venda da ferramenta: problema, risco, solução, demonstração, o que você descobre, diferenciais, público, exemplo de análise, planos, quem está por trás, FAQ |
 | `/entrar` | `html/entrar.html` + `paginas/entrar.ts` | Login (volta para `?voltar=` ou para a área do cliente) |
 | `/cadastro` | `html/cadastro.html` + `paginas/cadastro.ts` | Escolha do plano e criação da conta (em produção, redireciona para o checkout da Kiwify) |
 | `/recuperar-senha` | `html/recuperar-senha.html` + `paginas/recuperar-senha.ts` | Pedido do e-mail de redefinição |
@@ -44,7 +54,8 @@ site/
   hospedagem/      ← .htaccess da Hostinger (copiado para public/)
   paginas/         ← um script por página
   estilos/         ← tokens.css (cores e fontes), base, componentes e um CSS por página
-  html/            ← páginas; html/partes/ tem cabeçalho, rodapé, ícones e painéis comuns
+  html/            ← páginas; html/partes/ tem cabeçalhos (cabecalho-empresa: menu institucional com
+                     o suspenso Ferramentas; cabecalho-site: página da ferramenta), rodapés, ícones e painéis
   imagens/, fontes/
 ```
 
