@@ -93,7 +93,7 @@ A partir de 01/01/2028 as alíquotas dependem da lei prevista no art. 15 da MP. 
 - **Pendências → IMPOSTO SELETIVO:** lista separada da de IBS/CBS, com o mesmo funcionamento.
   - Cada produto do Anexo XVII aguarda validação, com a sugestão do sistema e a pergunta "Este produto tem incidência de Imposto Seletivo nas vendas desta análise?".
   - As opções são:
-    - **incide:** na revenda, o IS é recolhido na etapa anterior e a revenda é tributada integralmente (CBS com a alíquota integral; a alíquota do IS aparece para custo e preço); na venda do próprio fabricante, vale a alíquota da MP;
+    - **incide:** na revenda, o IS é recolhido na etapa anterior e a alíquota de registro é 0%; na venda do próprio fabricante, vale a alíquota da MP;
     - **não incide:** vale a alíquota de IBS/CBS do enquadramento do produto;
     - **necessita de validação fiscal:** o produto continua pendente.
   - A escolha é marcada na hora e gravada em seguida. **Quando a gravação é confirmada, o produto sai da lista** e a contagem é atualizada. Se a gravação falhar, o produto continua na lista com o erro e a marcação volta à escolha anterior.

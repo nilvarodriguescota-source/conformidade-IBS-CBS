@@ -2703,8 +2703,8 @@ function opcoesIS(p){
  const motivo=p.motivos&&p.motivos[0]?p.motivos[0].motivo:'';
  return [
   revendaIS(p)
-   ?{tipo:'INCIDENCIA',resultado:'Incide IS na etapa anterior — revenda TRIBUTADA INTEGRALMENTE (CBS com alíquota integral)'+(p.aliquota&&p.aliquota.aliquota!=null?'; alíquota do IS '+aliquotaIS(p)+' para custo e preço':''),
-     explicacao:(p.categoria?p.categoria.nome+': ':'')+'produto sujeito ao Imposto Seletivo. O IS é recolhido uma única vez pelo fabricante ou importador'+(p.aliquota&&p.aliquota.aliquota!=null?' (alíquota '+aliquotaIS(p)+(alternativasIS(p)?', ou '+alternativasIS(p):'')+')':'')+' e já está incorporado ao custo do produto: considere esse impacto no preço e na margem. O IS não reduz a CBS da revenda.'}
+   ?{tipo:'INCIDENCIA',resultado:'Incide IS na etapa anterior — alíquota de registro 0% (sem nova cobrança na revenda)',
+     explicacao:(p.categoria?p.categoria.nome+': ':'')+'produto sujeito ao Imposto Seletivo. O IS é recolhido uma única vez pelo fabricante ou importador'+(p.aliquota&&p.aliquota.aliquota!=null?' (alíquota '+aliquotaIS(p)+(alternativasIS(p)?', ou '+alternativasIS(p):'')+')':'')+' e integra o custo de aquisição.'}
    :{tipo:'INCIDENCIA',resultado:'Incide IS'+(p.aliquota&&p.aliquota.aliquota!=null?' — alíquota '+aliquotaIS(p):'')+(alternativasIS(p)?' (ou '+alternativasIS(p)+')':''),
      explicacao:(p.categoria?p.categoria.nome+': ':'')+'o estabelecimento é o fabricante ou o importador do produto (primeiro fornecimento).'},
   {tipo:'NAO_INCIDENCIA',resultado:'Não incide IS — vale a alíquota de IBS/CBS do enquadramento do produto',explicacao:'Produto não sujeito ao Imposto Seletivo.'+(p.situacao==='NAO_INCIDENCIA'&&motivo&&!p.categoria?' '+motivo:'')},
@@ -2724,7 +2724,7 @@ function cartaoPendenteIS(p){
   '</div>'+
   '<div class="bloco"><span class="rotulo">Enquadramento no Imposto Seletivo</span>'+
    '<div class="descricao-legal">'+esc(p.categoria?p.categoria.descricaoLegal:'NCM fora do Anexo XVII da LC 214/2025')+'</div>'+
-   '<div class="small">Sugestão do sistema: '+esc(p.categoria&&revendaIS(p)?'Incide IS na etapa anterior (revenda tributada integralmente: CBS com alíquota integral)':ROTULO_IS[p.sugestao])+'.</div></div>'+
+   '<div class="small">Sugestão do sistema: '+esc(p.categoria&&revendaIS(p)?'Incide IS na etapa anterior (alíquota de registro 0% na revenda)':ROTULO_IS[p.sugestao])+'.</div></div>'+
   '<div class="pergunta-multipla">'+
    '<div class="pergunta-validacao"><span class="rotulo">Pergunta</span>Este produto tem incidência de Imposto Seletivo nas vendas desta análise? O resultado de cada opção aparece ao lado.</div>'+
    '<ol class="mc-opcoes">'+opcoesIS(p).map(o=>
@@ -2739,7 +2739,7 @@ function cartaoPendenteIS(p){
   '<details class="nao-imprimir"><summary>Detalhes</summary>'+
    (p.motivos||[]).map(m=>'<p class="small">'+esc(m.motivo)+'</p>').join('')+
    '<p class="small"><strong>Fundamento:</strong> '+esc((p.fundamentos||[]).join('; '))+'</p>'+
-   (p.aliquota?'<p class="small"><strong>Alíquota do IS:</strong> '+esc(aliquotaIS(p))+' — '+esc(p.aliquota.regraCalculo)+' Vigência: a partir de '+esc(p.aliquota.vigenciaInicio.split('-').reverse().join('/'))+'.'+' Norma: '+esc(p.aliquota.dispositivo)+'.'+(alternativasIS(p)?' Outras alíquotas do código: '+esc(alternativasIS(p))+'.':'')+(p.baseNaVigencia===0?' As vendas desta análise são anteriores a essa vigência: a alíquota não é aplicada a elas.':'')+'</p>':'')+
+   (p.aliquota?'<p class="small"><strong>Alíquota de registro IS:</strong> '+esc(aliquotaIS(p))+' — '+esc(p.aliquota.regraCalculo)+' Vigência: a partir de '+esc(p.aliquota.vigenciaInicio.split('-').reverse().join('/'))+'.'+' Norma: '+esc(p.aliquota.dispositivo)+'.'+(alternativasIS(p)?' Outras alíquotas do código: '+esc(alternativasIS(p))+'.':'')+(p.baseNaVigencia===0?' As vendas desta análise são anteriores a essa vigência: a alíquota não é aplicada a elas.':'')+'</p>':'')+
   '</details>'+
  '</div>';
 }
@@ -2852,7 +2852,7 @@ document.addEventListener('click',ev=>{
  escolherIS(b.dataset.chave,b.dataset.is);
 });
 function exportarPendenciasIS(){
- baixar('pendencias-imposto-seletivo.csv',csv([['Produto','cProd','NCM','Base','Itens (vendas)','Enquadramento (Anexo XVII)','Sugestão do sistema','Motivo','Alíquota do IS','Resposta nesta análise']].concat(
+ baixar('pendencias-imposto-seletivo.csv',csv([['Produto','cProd','NCM','Base','Itens (vendas)','Enquadramento (Anexo XVII)','Sugestão do sistema','Motivo','Alíquota de registro IS','Resposta nesta análise']].concat(
   filtradasIS().map(p=>[p.produto,p.cProd,p.ncm,p.base,p.itens,p.categoria?p.categoria.nome:'',ROTULO_IS[p.sugestao],(p.motivos||[]).map(m=>m.motivo).join(' | '),aliquotaIS(p),p.escolha?ROTULO_IS[p.escolha.escolha]:'']))));
 }
 
