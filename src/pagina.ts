@@ -689,7 +689,8 @@ details>summary:hover{color:var(--verde-900)}
 <th>NCM</th>
 <th>cClassTrib a utilizar</th>
 <th>CST a utilizar</th>
-<th>Alíquota de registro IBS/CBS</th>
+<th>Redução de Alíquota IBS/CBS</th>
+<th>Alíquota nominal IBS/CBS</th>
 <th>Instrução</th>
 </tr>
 </thead>
@@ -750,7 +751,11 @@ let resultadosFiltrados=[];
 let regrasUI={};
 let modoRelatorioFinal='com';
 let linhasRelatorioFinal=[];
-const COLUNAS_RELATORIO_FINAL=['Código produto','Descrição','NCM','cClassTrib a utilizar','CST a utilizar','Alíquota de registro IBS/CBS','Instrução'];
+const COLUNAS_RELATORIO_FINAL=['Código produto','Descrição','NCM','cClassTrib a utilizar','CST a utilizar','Redução de Alíquota IBS/CBS','Alíquota nominal IBS/CBS','Instrução'];
+/** Alíquotas nominais de IBS/CBS informadas nos relatórios (as mesmas para todos os produtos; a redução fica na coluna própria). */
+const ALIQUOTA_NOMINAL={CBS:0.104,IBS:0.001};
+const pctNominal=x=>(x*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:3})+'%';
+const TEXTO_ALIQUOTA_NOMINAL='CBS '+pctNominal(ALIQUOTA_NOMINAL.CBS)+' | IBS '+pctNominal(ALIQUOTA_NOMINAL.IBS);
 const COLUNAS_RELATORIO_RISCO=['cProd','Descrição','NCM informado','NCM adequado / possível enquadramento','CST atual','CST esperado','cClassTrib atual','cClassTrib esperado','Redução IBS','Redução CBS','Alíquota aplicável','Alíquota atualmente considerada','Diferença (R$)','Motivo do INCORRETO — risco','Fundamento legal','Fonte','Instrução'];
 /** Recálculo e Corretos: as colunas do relatório final mais o resultado e o impacto do recálculo. */
 const COLUNAS_RELATORIO_IMPACTO=COLUNAS_RELATORIO_FINAL.concat(['Resultado','Economia (R$)','Valor a pagar (R$)']);
@@ -926,6 +931,8 @@ async function carregarRelatorioFinal(){
 
  const renderizar=(linhas,vazio)=>{
    if(modo!==modoRelatorioFinal) return;
+   // Alíquota nominal IBS/CBS logo após a coluna de redução (relatórios de IBS/CBS; o do IS tem colunas próprias)
+   if(modo!=='is') linhas=linhas.map(l=>l.slice(0,6).concat([TEXTO_ALIQUOTA_NOMINAL],l.slice(6)));
    linhasRelatorioFinal=linhas;
    console.info('[relatorio] '+modo+': '+linhas.length+' produto(s) em '+(Date.now()-t0)+' ms');
    corpo.innerHTML=linhas.length
@@ -1074,7 +1081,7 @@ function exportarRelatorioFinal(formato){
 
  if(formato==='excel'){
    if(typeof gerarXlsx!=='function'){ alert('Não foi possível carregar o gerador de Excel. Recarregue a página.'); return; }
-   baixarArquivo(nome+'.xlsx',gerarXlsx(tabela,{aba:TITULO_RELATORIO[modoRelatorioFinal].slice(0,31),larguras:modoRelatorioFinal==='is'?[16,40,12,30,26,34,30,100]:impacto?[16,45,12,16,12,22,70,26,14,16]:[16,45,12,16,12,22,70]}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+   baixarArquivo(nome+'.xlsx',gerarXlsx(tabela,{aba:TITULO_RELATORIO[modoRelatorioFinal].slice(0,31),larguras:modoRelatorioFinal==='is'?[16,40,12,30,26,34,30,100]:impacto?[16,45,12,16,12,22,24,70,26,14,16]:[16,45,12,16,12,22,24,70]}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
    return;
  }
 
@@ -1097,7 +1104,7 @@ function exportarRelatorioFinal(formato){
      styles:{fontSize:7,cellPadding:3,overflow:'linebreak'},
      headStyles:{fillColor:[44,66,51],textColor:[251,248,241]},
      alternateRowStyles:{fillColor:[250,248,243]},
-     columnStyles:modoRelatorioFinal==='is'?{1:{cellWidth:100},4:{cellWidth:70},7:{cellWidth:260}}:impacto?{1:{cellWidth:120},6:{cellWidth:170}}:{1:{cellWidth:150},6:{cellWidth:220}},
+     columnStyles:modoRelatorioFinal==='is'?{1:{cellWidth:100},4:{cellWidth:70},7:{cellWidth:260}}:impacto?{1:{cellWidth:110},7:{cellWidth:160}}:{1:{cellWidth:140},7:{cellWidth:200}},
      ...(impacto?{styles:{fontSize:7,cellPadding:3,overflow:'linebreak'}}:{})
    };
    window.jspdf.autoTable?window.jspdf.autoTable(doc,opcoesTabela):doc.autoTable(opcoesTabela);
@@ -2752,20 +2759,15 @@ function reducaoDoEnquadramento(v){
  if(r){ const vals=[...new Set((r.opcoes||[]).filter(o=>o&&o.valor!=null&&o.evidencia!=='nao_determinada').map(o=>o.valor))]; if(vals.length===1) return vals[0]; }
  return null;
 }
-const pctAliquota=x=>(x*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+'%';
-/** Alíquota vigente de um tributo (CBS ou IBS) nas vendas do produto, a mesma usada pelo motor. */
-const aliquotaDoTributo=(v,tributo)=>{ const a=v&&(v.aliquotaUsada||[]).find(x=>x.tributo===tributo); return a?a.aliquota:null; };
-/** CBS ou IBS a registrar conforme o enquadramento de IBS/CBS do produto (alíquota vigente com a redução). */
+/** CBS ou IBS a registrar conforme o enquadramento de IBS/CBS do produto (alíquota nominal com a redução). */
 function tributoDoEnquadramento(v,tributo){
- const a=aliquotaDoTributo(v,tributo), red=reducaoDoEnquadramento(v);
- if(a==null) return tributo+': alíquota não determinada';
- if(red==null) return tributo+': depende do enquadramento ('+reducaoRelatorioFinal(v)+')';
- return tributo+' '+pctAliquota(a*(1-red))+(red===0?' — integral':' (redução de '+pct(red)+')');
+ const a=ALIQUOTA_NOMINAL[tributo], red=reducaoDoEnquadramento(v);
+ if(red==null) return tributo+' '+pctNominal(a)+': redução depende do enquadramento ('+reducaoRelatorioFinal(v)+')';
+ return tributo+' '+pctNominal(a*(1-red))+(red===0?' — integral':' (redução de '+pct(red)+' sobre '+pctNominal(a)+')');
 }
 /** CBS da revenda de produto sujeito ao IS: sempre a alíquota integral (o IS não reduz, abate nem compensa a CBS). */
 function cbsIntegralRevenda(v){
- const a=aliquotaDoTributo(v,'CBS');
- return a==null?'CBS integral (alíquota vigente não determinada)':'CBS '+pctAliquota(a)+' — integral (sem redução pelo IS)';
+ return 'CBS '+pctNominal(ALIQUOTA_NOMINAL.CBS)+' — integral (sem redução pelo IS)';
 }
 /** Alíquota do IS para custo e preço: a da MP, as alternativas do código e a vigência quando as vendas são anteriores a ela. */
 function aliquotaISInformativa(p){
