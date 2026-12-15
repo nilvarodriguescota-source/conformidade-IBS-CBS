@@ -186,28 +186,40 @@ test("bar sem a natureza do item cadastrada vai para validação humana, não um
   assert.ok(v.dadosFaltantes.some((d) => /natureza/.test(d)));
 });
 
-test("sem alíquota publicada para o período, não há número inventado", () => {
-  const v = classificarItem(doc("2027-03-10T10:00:00-03:00"), item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }), {
+test("sem alíquota cadastrada para o período, não há número inventado", () => {
+  const v = classificarItem(doc("2025-03-10T10:00:00-03:00"), item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }), {
     base,
     empresa: padaria,
     agora: AGORA,
   });
   assert.equal(v.exposicao, null);
   assert.ok(v.dadosFaltantes.some((d) => /alíquota de referência de CBS/.test(d)));
-
-  const comProjecao = classificarItem(
-    doc("2027-03-10T10:00:00-03:00"),
-    item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }),
-    { base, empresa: padaria, aceitarProjecao: true, agora: AGORA },
-  );
-  assert.ok(comProjecao.aliquotaUsada.some((a) => a.tipo === "projecao"));
 });
 
-test("alíquota é a vigente na data do documento, e o histórico não muda", () => {
-  const p2026 = aliquotaVigente("CBS", "2026-09-01", false)!;
-  assert.equal(p2026.aliquota, 0.009);
-  assert.equal(aliquotaVigente("CBS", "2027-01-05", false), null);
-  assert.equal(aliquotaVigente("CBS", "2027-01-05", true)!.tipo, "projecao");
+test("alíquota é a vigente na data do documento: teste em 2026, implantação a partir de 01/01/2027", () => {
+  assert.equal(aliquotaVigente("CBS", "2026-09-01", false)!.aliquota, 0.009);
+  assert.equal(aliquotaVigente("IBS", "2026-09-01", false)!.aliquota, 0.001);
+  assert.equal(aliquotaVigente("CBS", "2026-12-31", false)!.aliquota, 0.009);
+  assert.equal(aliquotaVigente("CBS", "2027-01-01", false)!.aliquota, 0.104);
+  assert.equal(aliquotaVigente("IBS", "2027-01-01", false)!.aliquota, 0.001);
+  assert.equal(aliquotaVigente("CBS", "2028-06-01", false)!.aliquota, 0.104);
+  assert.equal(aliquotaVigente("CBS", "2025-12-31", false), null);
+});
+
+test("2027: economia pela alíquota de implantação — 1.000 × (10,40% + 0,10%) × redução de 60% = 63", () => {
+  const regra = base.regras.find((r) => r.ncm === "19059010")!;
+  const v = classificarItem(doc("2027-03-10T10:00:00-03:00"), item({ ncm: "19059010", cst: "000", cClassTrib: "000001" }), {
+    base,
+    empresa: padaria,
+    validacoes: [
+      { ncm: "19059010", cProd: "P1", regraId: regra.id, resposta: "SIM", autor: "clara", data: "2027-03-20" },
+    ],
+    agora: "2027-04-01T00:00:00Z",
+  });
+  assert.equal(v.estado, "INCORRETO_ECONOMIA");
+  assert.equal(v.aliquotaUsada.find((a) => a.tributo === "CBS")?.aliquota, 0.104);
+  assert.equal(v.aliquotaUsada.find((a) => a.tributo === "IBS")?.aliquota, 0.001);
+  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 63);
 });
 
 test("item sem NCM ou sem data não recebe classificação presumida", () => {

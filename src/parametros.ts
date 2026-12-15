@@ -22,15 +22,22 @@ export const ALIQUOTAS: ParametroAliquota[] = [
     tipo: "vigente",
     fonte: "LC 214/2025, período de teste de 2026: IBS de 0,1%",
   },
-  // 2027: alíquota de referência da CBS ainda não fixada. O Senado tem até
-  // 15/12/2026 para publicá-la. Enquanto não houver ato, fica só a projeção.
+  // A partir de 01/01/2027: alíquotas de implantação adotadas no sistema (CBS 10,40% e IBS 0,10%).
   {
     tributo: "CBS",
     inicio: "2027-01-01",
     fim: null,
-    aliquota: 0.0943,
-    tipo: "projecao",
-    fonte: "Estimativa divulgada durante os trabalhos RFB/TCU (set/2026). Não é alíquota oficial.",
+    aliquota: 0.104,
+    tipo: "vigente",
+    fonte: "Alíquota de implantação da CBS a partir de 01/01/2027 adotada no sistema: 10,40%",
+  },
+  {
+    tributo: "IBS",
+    inicio: "2027-01-01",
+    fim: null,
+    aliquota: 0.001,
+    tipo: "vigente",
+    fonte: "Alíquota de implantação do IBS a partir de 01/01/2027 adotada no sistema: 0,10%",
   },
 ];
 

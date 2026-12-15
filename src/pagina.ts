@@ -528,13 +528,13 @@ details>summary:hover{color:var(--verde-900)}
 <h3>Alíquotas utilizadas</h3>
 <div class="aliquota-item">
 <strong>CBS</strong>
-<div class="aliquota-percentual">0,90%</div>
-<div class="aliquota-descricao">LC 214/2025, período de teste de 2026: CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias.</div>
+<div class="aliquota-percentual">10,40%</div>
+<div class="aliquota-descricao">A partir de 01/01/2027: alíquota de implantação da CBS de 10,40%. Notas de 2026 (período de teste da LC 214/2025): CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias.</div>
 </div>
 <div class="aliquota-item">
 <strong>IBS</strong>
 <div class="aliquota-percentual">0,10%</div>
-<div class="aliquota-descricao">LC 214/2025, período de teste de 2026: IBS de 0,1%.</div>
+<div class="aliquota-descricao">A partir de 01/01/2027: alíquota de implantação do IBS de 0,10%. Notas de 2026 (período de teste da LC 214/2025): IBS de 0,1%.</div>
 </div>
 </div>
 <div class="card aliquotas-analise" id="beneficioAtividade">

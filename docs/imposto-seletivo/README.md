@@ -115,7 +115,7 @@ O relatório separa duas funções do IS:
 
 Na revenda, se o enquadramento de IBS/CBS apurado para o produto indicar redução, a instrução avisa para confirmar o enquadramento em Pendências (produto com IBS/CBS reduzido não se sujeita ao IS, art. 413, III). A CBS do relatório continua integral.
 
-A CBS e o IBS do relatório vêm das alíquotas de referência vigentes na data das vendas, as mesmas do motor. Para 2027, a alíquota de referência da CBS ainda não foi fixada: a coluna mostra "alíquota não determinada" até ela ser cadastrada em `src/parametros.ts`.
+A CBS e o IBS do relatório vêm das alíquotas de referência vigentes na data das vendas, as mesmas do motor. Em 2026 (teste): CBS 0,9% e IBS 0,1%. A partir de 01/01/2027 (implantação): CBS 10,40% e IBS 0,10%, cadastradas em `src/parametros.ts`.
 
 O motor de IBS/CBS não usa o IS: o teste `test/imposto-seletivo.test.ts` confirma que, na revenda (CFOP 5102) de uma bebida sujeita ao IS, o veredito de IBS/CBS (CST, cClassTrib e alíquota da CBS) é o mesmo com e sem o grupo IS na nota, e igual ao do fabricante.
 
