@@ -359,6 +359,20 @@ table.relatorio-centralizado td{white-space:pre-line;line-height:1.45}
 table.relatorio-centralizado td:nth-child(2){font-weight:600}
 table.relatorio-centralizado td:last-child{min-width:320px;max-width:460px}
 table.relatorio-centralizado tbody tr:nth-child(even) td{background:var(--superficie)}
+/* Relatório Final: espaçamento compacto, cabeçalho e código do produto fixos durante a rolagem */
+.relatorio-final-wrap{max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:contain}
+.relatorio-final-wrap table,.relatorio-final-wrap table:has(th:nth-child(8)){min-width:0;width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.relatorio-final-wrap table th,.relatorio-final-wrap table td{padding:7px 9px;line-height:1.4}
+.relatorio-final-wrap table th,.relatorio-final-wrap table:has(th:nth-child(8)) th{position:sticky;top:0;z-index:2;white-space:normal;min-width:70px;vertical-align:bottom;font-size:10.5px;letter-spacing:.03em;background:var(--papel-2);border-bottom:0;box-shadow:inset 0 -1.5px 0 var(--ouro-300)}
+.relatorio-final-wrap table td{white-space:pre-line}
+.relatorio-final-wrap table th:first-child,.relatorio-final-wrap table td:first-child{position:sticky;left:0;z-index:1;min-width:84px;max-width:120px;background:var(--superficie);box-shadow:inset -1px 0 0 var(--linha)}
+.relatorio-final-wrap table th:first-child{z-index:3;background:var(--papel-2);box-shadow:inset -1px 0 0 var(--linha),inset 0 -1.5px 0 var(--ouro-300)}
+.relatorio-final-wrap tbody tr:nth-child(even) td:first-child{background:#FCFAF6}
+.relatorio-final-wrap tbody tr:hover td:first-child{background:var(--ouro-50)}
+.relatorio-final-wrap table td:nth-child(2){min-width:170px;max-width:240px;width:auto}
+.relatorio-final-wrap table:not(.relatorio-is) td:nth-child(7){white-space:nowrap}
+.relatorio-final-wrap table td:nth-child(8){min-width:280px;max-width:420px}
+.relatorio-final-wrap table.relatorio-centralizado th,.relatorio-final-wrap table.relatorio-centralizado td{padding:7px 9px}
 .mc-opcoes{margin:8px 0 6px;padding-left:22px}
 .mc-opcao{margin:0 0 10px}
 .mc-opcao button{text-align:left;white-space:normal}
@@ -680,7 +694,7 @@ details>summary:hover{color:var(--verde-900)}
 
 <div id="explicacaoRelatorioFinal" class="aviso"></div>
 
-<div class="tabela-wrap">
+<div class="tabela-wrap relatorio-final-wrap">
 <table>
 <thead id="cabecalhoRelatorioFinal">
 <tr>
@@ -872,6 +886,12 @@ function reducaoRelatorioFinal(v){
  return 'Não determinada';
 }
 
+/** Trecho da instrução com a redução de IBS/CBS: "— redução de 40% IBS/CBS"; 0% é tributação integral. */
+function textoReducaoInstrucao(reducao){
+ if(!reducao||reducao==='Não determinada') return '';
+ if(/^0%/.test(reducao)) return ' (tributação integral, sem redução de IBS/CBS)';
+ return ' — redução de '+reducao+' IBS/CBS';
+}
 function instrucaoRelatorioFinal(cst,cClassTrib,reducao,validado){
  if(!cst||!cClassTrib){
    return validado
@@ -879,9 +899,7 @@ function instrucaoRelatorioFinal(cst,cClassTrib,reducao,validado){
      : 'Validar o enquadramento antes de alterar o cadastro do produto.';
  }
 
- const red=reducao&&reducao!=='Não determinada'
-   ? ' — '+reducao+' IBS/CBS'
-   : '';
+ const red=textoReducaoInstrucao(reducao);
 
  return 'Alterar o cadastro do produto para o CST '+cst+' e cClassTrib '+cClassTrib+red+'.';
 }
@@ -908,7 +926,7 @@ async function carregarRelatorioFinal(){
  linhasRelatorioFinal=[];
  const cab=document.getElementById('cabecalhoRelatorioFinal');
  const tabelaRel=corpo.closest('table');
- if(tabelaRel) tabelaRel.classList.toggle('relatorio-centralizado',modo==='com'||modo==='recal');
+ if(tabelaRel){ tabelaRel.classList.toggle('relatorio-centralizado',modo==='com'||modo==='recal'); tabelaRel.classList.toggle('relatorio-is',modo==='is'); }
  if(cab) cab.innerHTML='<tr>'+colunasRelatorio().map(c=>'<th>'+escaparRelatorio(c)+'</th>').join('')+'</tr>';
  corpo.innerHTML='<tr><td colspan="'+ncol+'">Carregando relatório...</td></tr>';
  // A contagem do relatório anterior não fica na tela enquanto este carrega
@@ -1024,7 +1042,7 @@ async function carregarRelatorioFinal(){
          : 'Não determinada';
 
      const determinado=csts.length===1&&classes.length===1;
-     const red=reducao&&reducao!=='Não determinada'?' — '+reducao+' IBS/CBS':'';
+     const red=textoReducaoInstrucao(reducao);
      const instrucao=!regras.length
        ? (rejeitadas.size
          ? 'Validar em Pendências antes de alterar o cadastro: a regra encontrada pelo NCM não se aplica à descrição do produto.'
@@ -1102,6 +1120,7 @@ function exportarRelatorioFinal(formato){
      body:linhasRelatorioFinal.map(l=>l.map(latin1)),
      startY:70,
      styles:{fontSize:7,cellPadding:3,overflow:'linebreak'},
+     margin:{left:24,right:24},
      headStyles:{fillColor:[44,66,51],textColor:[251,248,241]},
      alternateRowStyles:{fillColor:[250,248,243]},
      columnStyles:modoRelatorioFinal==='is'?{1:{cellWidth:100},4:{cellWidth:70},7:{cellWidth:260}}:impacto?{1:{cellWidth:110},7:{cellWidth:160}}:{1:{cellWidth:140},7:{cellWidth:200}},
