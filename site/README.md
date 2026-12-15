@@ -161,8 +161,8 @@ qualquer mudança nele:
 - **Bares e restaurantes** (cartão de restaurantes e FAQ "O que exatamente é conferido?"): a
   pergunta sobre consumo no local vale para todo produto quando a empresa é declarada bar ou
   restaurante na análise (`POST /api/atividade`, `src/analise-atual.ts`).
-- **Alíquotas de teste de 2026** (seção do risco e FAQ da economia potencial): CBS 0,9% e
-  IBS 0,1%, de `src/parametros.ts`.
+- **Alíquotas de teste de 2026** (seção do risco da página de vendas): o texto cita CBS 0,9% e
+  IBS 0,1%. O sistema calcula com CBS 10,40% e IBS 0,10% (`src/parametros.ts`).
 
 ## Fontes
 

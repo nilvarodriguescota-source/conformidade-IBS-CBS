@@ -1,7 +1,7 @@
 /**
  * Consulta Tributária por NCM (aba nova). A consulta só monta a entrada: o resultado tem de ser o do motor
  * (classificarItem) e do explicador existentes, sem regra criada, aproximada ou copiada de outro NCM.
- * Data fixa: 28/09/2026 (grupo IBS/CBS já exigido; alíquotas de teste CBS 0,9% + IBS 0,1%).
+ * Data fixa: 28/09/2026 (grupo IBS/CBS já exigido; alíquotas de cálculo CBS 10,40% + IBS 0,10%).
  */
 import test from "node:test";
 import assert from "node:assert/strict";

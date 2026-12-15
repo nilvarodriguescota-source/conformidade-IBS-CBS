@@ -1,7 +1,7 @@
 /**
  * Etapa 11: análise dos NCMs importados. Os dez casos pedidos na auditoria, com a razão legal de cada um.
  * Documento: NFC-e de 01/09/2026 (grupo IBS/CBS já obrigatório: Ato Conjunto RFB/CGIBS nº 4/2026);
- * alíquotas de teste de 2026: CBS 0,9% + IBS 0,1% = 1%. Base de cálculo 1.000.
+ * alíquotas de cálculo do sistema: CBS 10,40% + IBS 0,10% = 10,5%. Base de cálculo 1.000.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -40,7 +40,7 @@ test("1. NCM 2106.90.90 (outras preparações): não assume a regra geral; depen
   assert.equal(v.esperado, null);
   assert.ok(v.regrasCandidatas.includes("21069090-200003-I-4") && v.regrasCandidatas.includes("21069090-200033-VI-39"));
   assert.equal(v.economiaPotencial, null, "nada confirmado sem a resposta");
-  assert.equal(reais(v.economiaSujeitaValidacao), 6, "estimativa: 1.000 × 1% × 60% (menor redução entre as candidatas)");
+  assert.equal(reais(v.economiaSujeitaValidacao), 63, "estimativa: 1.000 × 10,5% × 60% (menor redução entre as candidatas)");
   // Mesmo produto sem o grupo IBS/CBS: o esperado depende da validação, então fica PRECISA VALIDAR
   const r = classificar(item({ ncm: "21069090", xProd: "BUFFET ALMOÇO" }));
   assert.equal(r.estado, "REQUER_VALIDACAO");
@@ -74,9 +74,9 @@ test("4. Produto com redução (validado): economia de 60% confirmada", () => {
   const v = classificar(item({ ncm: "19022000", xProd: "MINI PASTEL CARNE", cst: "000", cClassTrib: "000001" }), [sim("19022000", "19022000-200034-VII-9")]);
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
   assert.deepEqual(v.esperado, { cst: "200", cClassTrib: "200034" });
-  assert.equal(reais(v.valorPago), 10);
-  assert.equal(reais(v.economiaPotencial), 6);
-  assert.equal(reais(v.valorCorreto), 4);
+  assert.equal(reais(v.valorPago), 105);
+  assert.equal(reais(v.economiaPotencial), 63);
+  assert.equal(reais(v.valorCorreto), 42);
   assert.equal(v.economiaSujeitaValidacao, null);
 });
 
@@ -87,7 +87,7 @@ test("5. Produto vedado ao benefício: regra bloqueada, benefício usado vira re
   assert.ok(v.economiaPotencial! < 0, "valor a pagar entra negativo na economia potencial");
   assert.ok(v.regrasBloqueadas?.includes("02074300-200003-I-19"));
   assert.deepEqual(v.esperado, { cst: "000", cClassTrib: "000001" });
-  assert.equal(reais(v.exposicao), 10);
+  assert.equal(reais(v.exposicao), 105);
 });
 
 test("6. Classificação que deve permanecer: água mineral pela regra geral", () => {
@@ -101,10 +101,10 @@ test("6. Classificação que deve permanecer: água mineral pela regra geral", (
 test("7. Grupo ausente com enquadramento determinado: CORRETOS C/ RECAL IMPOSTOS, com valor a pagar", () => {
   const v = classificar(item({ ncm: "22011000", xProd: "AGUA MINERAL SEM GAS 510 ML" }));
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
-  assert.equal(reais(v.economiaPotencial), -10, "valor a pagar descontado da economia potencial");
+  assert.equal(reais(v.economiaPotencial), -105, "valor a pagar descontado da economia potencial");
   assert.deepEqual(v.esperado, { cst: "000", cClassTrib: "000001" });
   assert.match(v.motivo, /Grupo IBS\/CBS exigido e não informado no documento\. Enquadramento esperado: 000\/000001 \(regra geral, sem benefício aplicável\)/);
-  assert.equal(reais(v.exposicao), 10, "1.000 × 1%, sem destaque no documento");
+  assert.equal(reais(v.exposicao), 105, "1.000 × 10,5%, sem destaque no documento");
 });
 
 test("8. Pendência SIM/NÃO: produtos pendentes e riscos pendentes entram na fila; os determinados, não", () => {
@@ -116,9 +116,9 @@ test("8. Pendência SIM/NÃO: produtos pendentes e riscos pendentes entram na fi
   assert.ok(fila.every((f) => f.regras.includes("21069090-200033-VI-39")));
   const ind = calcularIndicadores([pendente, riscoPendente, riscoDeterminado]);
   // a estimativa não se mistura com a economia confirmada; o valor a pagar do item determinado (10) é descontado
-  assert.equal(ind.economiaPotencial, -10);
-  assert.equal(ind.economiaSujeitaValidacao, 6);
-  assert.equal(ind.exposicao, 10);
+  assert.equal(ind.economiaPotencial, -105);
+  assert.equal(ind.economiaSujeitaValidacao, 63);
+  assert.equal(ind.exposicao, 105);
 });
 
 test("9. Produto já validado: SIM aplicado ao fluxo; o documento que já usa o código fica CORRETO", () => {
@@ -128,9 +128,9 @@ test("9. Produto já validado: SIM aplicado ao fluxo; o documento que já usa o 
   // Grupo ausente validado: o esperado passa a ser o benefício confirmado e o imposto é recalculado
   const r = classificar(item({ ncm: "19022000", xProd: "MINI PASTEL CARNE" }), [sim("19022000", "19022000-200034-VII-9")]);
   assert.equal(r.estado, "INCORRETO_ECONOMIA");
-  assert.equal(reais(r.economiaPotencial), -4, "valor a pagar 4 descontado");
+  assert.equal(reais(r.economiaPotencial), -42, "valor a pagar 42 descontado");
   assert.deepEqual(r.esperado, { cst: "200", cClassTrib: "200034" });
-  assert.equal(reais(r.exposicao), 4, "1.000 × 1% × (1 − 60%)");
+  assert.equal(reais(r.exposicao), 42, "1.000 × 10,5% × (1 − 60%)");
 });
 
 test("10. XML processado que não gera documento de venda: evento de cancelamento", () => {

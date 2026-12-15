@@ -74,8 +74,8 @@ test("validação SIM aplica o benefício e calcula a economia pela alíquota vi
   });
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
   assert.deepEqual(v.esperado, { cst: "200", cClassTrib: "200034" });
-  // base 1000 x (0,9% CBS + 0,1% IBS) x redução de 60%
-  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 6.0);
+  // base 1000 x (10,40% CBS + 0,10% IBS) x redução de 60%
+  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 63.0);
   assert.ok(v.aliquotaUsada.every((a) => a.tipo === "vigente"));
 });
 
@@ -114,8 +114,8 @@ test("benefício usado sem regra que o ampare: recálculo com valor a pagar (neg
     agora: AGORA,
   });
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
-  assert.equal(Number(v.exposicao!.toFixed(2)), 10.0); // 1000 x 1%
-  assert.equal(Number(v.economiaPotencial!.toFixed(2)), -10);
+  assert.equal(Number(v.exposicao!.toFixed(2)), 105.0); // 1000 x 10,5%
+  assert.equal(Number(v.economiaPotencial!.toFixed(2)), -105);
 });
 
 test("bar: prato preparado no local usa o regime específico, não o anexo do NCM", () => {
@@ -136,9 +136,9 @@ test("bar: prato preparado no local usa o regime específico, não o anexo do NC
   );
   // 200038 reduz 60%; o regime do art. 275 reduz 40%: o documento recolhe a menos (valor a pagar)
   assert.equal(errado.estado, "INCORRETO_ECONOMIA");
-  assert.equal(Number(errado.economiaPotencial!.toFixed(2)), -2);
+  assert.equal(Number(errado.economiaPotencial!.toFixed(2)), -21);
   assert.deepEqual(errado.esperado, { cst: "200", cClassTrib: "200047" });
-  assert.equal(Number(errado.exposicao!.toFixed(2)), 2, "1.000 × 1% × (60% − 40%)");
+  assert.equal(Number(errado.exposicao!.toFixed(2)), 21, "1.000 × 10,5% × (60% − 40%)");
 });
 
 test("bar: prato com tributação integral no lugar do regime específico é economia de 40%", () => {
@@ -148,9 +148,9 @@ test("bar: prato com tributação integral no lugar do regime específico é eco
   });
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
   assert.deepEqual(v.esperado, { cst: "200", cClassTrib: "200047" });
-  assert.equal(Number(v.valorPago!.toFixed(2)), 10, "1.000 × (0,9% + 0,1%)");
-  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 4, "40% de 10");
-  assert.equal(Number(v.valorCorreto!.toFixed(2)), 6);
+  assert.equal(Number(v.valorPago!.toFixed(2)), 105, "1.000 × (10,40% + 0,10%)");
+  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 42, "40% de 105");
+  assert.equal(Number(v.valorCorreto!.toFixed(2)), 63);
 });
 
 test("bar: prato sem o grupo IBS/CBS, quando já exigido, é recalculado (como no fluxo geral)", () => {
@@ -186,28 +186,22 @@ test("bar sem a natureza do item cadastrada vai para validação humana, não um
   assert.ok(v.dadosFaltantes.some((d) => /natureza/.test(d)));
 });
 
-test("sem alíquota publicada para o período, não há número inventado", () => {
-  const v = classificarItem(doc("2027-03-10T10:00:00-03:00"), item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }), {
+test("sem alíquota cadastrada para o período, não há número inventado", () => {
+  const v = classificarItem(doc("2025-03-10T10:00:00-03:00"), item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }), {
     base,
     empresa: padaria,
     agora: AGORA,
   });
   assert.equal(v.exposicao, null);
   assert.ok(v.dadosFaltantes.some((d) => /alíquota de referência de CBS/.test(d)));
-
-  const comProjecao = classificarItem(
-    doc("2027-03-10T10:00:00-03:00"),
-    item({ ncm: "22030000", cst: "200", cClassTrib: "200034" }),
-    { base, empresa: padaria, aceitarProjecao: true, agora: AGORA },
-  );
-  assert.ok(comProjecao.aliquotaUsada.some((a) => a.tipo === "projecao"));
 });
 
-test("alíquota é a vigente na data do documento, e o histórico não muda", () => {
-  const p2026 = aliquotaVigente("CBS", "2026-09-01", false)!;
-  assert.equal(p2026.aliquota, 0.009);
-  assert.equal(aliquotaVigente("CBS", "2027-01-05", false), null);
-  assert.equal(aliquotaVigente("CBS", "2027-01-05", true)!.tipo, "projecao");
+test("alíquotas de cálculo do sistema: CBS 10,40% e IBS 0,10% em todos os períodos", () => {
+  assert.equal(aliquotaVigente("CBS", "2026-09-01", false)!.aliquota, 0.104);
+  assert.equal(aliquotaVigente("IBS", "2026-09-01", false)!.aliquota, 0.001);
+  assert.equal(aliquotaVigente("CBS", "2027-01-05", false)!.aliquota, 0.104);
+  assert.equal(aliquotaVigente("IBS", "2027-01-05", false)!.aliquota, 0.001);
+  assert.equal(aliquotaVigente("CBS", "2025-12-31", false), null);
 });
 
 test("item sem NCM ou sem data não recebe classificação presumida", () => {

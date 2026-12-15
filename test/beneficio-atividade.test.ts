@@ -28,8 +28,8 @@ test("2. Percentual: o do motor (art. 275) confere com o texto da lei; nada é i
   const r = avaliar(true, [{ cnae: "5611201", xmls: 3 }]);
   assert.equal(r.beneficio!.percentualReducao, BARES_RESTAURANTES.reducao);
   assert.equal(r.beneficio!.percentualNaLei, 0.4);
-  assert.equal(r.beneficio!.aliquotaGeral, 0.01, "CBS 0,9% + IBS 0,1% em 2026");
-  assert.equal(r.beneficio!.aliquotaAposReducao, 0.006);
+  assert.equal(r.beneficio!.aliquotaGeral, 0.105, "CBS 10,40% + IBS 0,10%");
+  assert.equal(r.beneficio!.aliquotaAposReducao, 0.063);
   assert.match(r.beneficio!.fundamentoLegal, /arts\. 273 a 276/);
 });
 
