@@ -241,11 +241,11 @@ test("IBS/CBS não mudam com o grupo IS no XML (tributos separados)", () => {
   const revenda = vereditos(true, "5102");
   assert.deepEqual(revenda, vereditos(false, "5102"));
   assert.equal(revenda[0]!.esperado?.cClassTrib, "000001");
-  // CBS integral de 10,40% (alíquota de cálculo do sistema), igual com ou sem IS e igual à do fabricante
+  // Com alíquota de referência vigente (2026): CBS integral de 0,9%, igual com ou sem IS e igual à do fabricante
   const revenda2026 = vereditos(true, "5102", "2026-09");
   assert.deepEqual(revenda2026, vereditos(false, "5102", "2026-09"));
   assert.equal(revenda2026[0]!.esperado?.cClassTrib, "000001");
-  assert.equal(revenda2026[0]!.aliquotaUsada.find((a) => a.tributo === "CBS")?.aliquota, 0.104);
+  assert.equal(revenda2026[0]!.aliquotaUsada.find((a) => a.tributo === "CBS")?.aliquota, 0.009);
   assert.deepEqual(revenda2026[0]!.aliquotaUsada, vereditos(true, "5101", "2026-09")[0]!.aliquotaUsada);
   const lido = selecionarVendas([lerXml(xml(true), "a.xml")]).documentos[0]!.itens[0]!;
   assert.deepEqual(lido.impostoSeletivo, { cst: "000", cClassTrib: "000001", base: 10, aliquota: 2.6, valor: 0.26 });

@@ -55,7 +55,7 @@ test("bar: 'preparado e servido no local' aplica o regime do art. 275 ao produto
   const v = classificarItem(doc(), item(), { base, empresa: bar, validacoes: [escolha("CONSUMO_NO_LOCAL")], agora: AGORA });
   assert.equal(v.estado, "INCORRETO_ECONOMIA");
   assert.deepEqual(v.esperado, { cst: "200", cClassTrib: "200047" });
-  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 42, "1.000 × 10,5% × 40%");
+  assert.equal(Number(v.economiaPotencial!.toFixed(2)), 4, "1.000 × 1% × 40%");
 });
 
 test("bar: 'mercadoria' resolve a pendência pela regra geral (antes a resposta não tinha efeito)", () => {

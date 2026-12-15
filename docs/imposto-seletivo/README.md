@@ -109,13 +109,13 @@ O relatório separa duas funções do IS:
 
 | Situação do produto | Imposto Seletivo | Alíquota IS | CBS | Instrução |
 |---|---|---|---|---|
-| Sujeito ao IS, vendido em **revenda** (CFOP de mercadoria de terceiros) | Sujeito ao IS — recolhido na etapa anterior | alíquota da MP (ex.: 8%), para custo e preço | **alíquota integral** (ex.: "CBS 10,4% — integral (sem redução pelo IS)") | **REVENDA — TRIBUTADA INTEGRALMENTE**: CBS integral; o IS foi recolhido na etapa anterior, está no custo do produto e precisa entrar na formação do preço; identificar o IS não reduz a CBS |
+| Sujeito ao IS, vendido em **revenda** (CFOP de mercadoria de terceiros) | Sujeito ao IS — recolhido na etapa anterior | alíquota da MP (ex.: 8%), para custo e preço | **alíquota integral** (ex.: "CBS 0,9% — integral (sem redução pelo IS)") | **REVENDA — TRIBUTADA INTEGRALMENTE**: CBS integral; o IS foi recolhido na etapa anterior, está no custo do produto e precisa entrar na formação do preço; identificar o IS não reduz a CBS |
 | Sujeito ao IS, vendido pelo **próprio fabricante** (CFOP de produção própria) | Incide — destacar na saída | alíquota da MP (ex.: 2,6%) | do enquadramento de IBS/CBS | destacar o IS no grupo IS da NF-e/NFC-e |
 | Sem IS | Não incide | Não se aplica | do enquadramento de IBS/CBS | vale a tributação de IBS/CBS do enquadramento |
 
 Na revenda, se o enquadramento de IBS/CBS apurado para o produto indicar redução, a instrução avisa para confirmar o enquadramento em Pendências (produto com IBS/CBS reduzido não se sujeita ao IS, art. 413, III). A CBS do relatório continua integral.
 
-A CBS e o IBS do relatório vêm das alíquotas de cálculo do sistema (CBS 10,40% e IBS 0,10%, em `src/parametros.ts`), as mesmas do motor.
+A CBS e o IBS do relatório vêm das alíquotas de referência vigentes na data das vendas, as mesmas do motor. Em 2026 (teste): CBS 0,9% e IBS 0,1%. A partir de 01/01/2027 (implantação): CBS 10,40% e IBS 0,10%, cadastradas em `src/parametros.ts`.
 
 O motor de IBS/CBS não usa o IS: o teste `test/imposto-seletivo.test.ts` confirma que, na revenda (CFOP 5102) de uma bebida sujeita ao IS, o veredito de IBS/CBS (CST, cClassTrib e alíquota da CBS) é o mesmo com e sem o grupo IS na nota, e igual ao do fabricante.
 

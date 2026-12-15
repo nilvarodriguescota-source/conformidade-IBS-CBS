@@ -6,23 +6,38 @@
 import type { ParametroAliquota, Regime } from "./tipos.js";
 
 export const ALIQUOTAS: ParametroAliquota[] = [
-  // Alíquotas de cálculo adotadas no sistema: CBS 10,40% e IBS 0,10%. Valem para todos os
-  // períodos e são a base dos impostos validados, da economia potencial e dos relatórios.
   {
     tributo: "CBS",
     inicio: "2026-01-01",
-    fim: null,
-    aliquota: 0.104,
+    fim: "2026-12-31",
+    aliquota: 0.009,
     tipo: "vigente",
-    fonte: "Alíquota de cálculo da CBS adotada no sistema: 10,40%",
+    fonte: "LC 214/2025, período de teste de 2026: CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias",
   },
   {
     tributo: "IBS",
     inicio: "2026-01-01",
+    fim: "2026-12-31",
+    aliquota: 0.001,
+    tipo: "vigente",
+    fonte: "LC 214/2025, período de teste de 2026: IBS de 0,1%",
+  },
+  // A partir de 01/01/2027: alíquotas de implantação adotadas no sistema (CBS 10,40% e IBS 0,10%).
+  {
+    tributo: "CBS",
+    inicio: "2027-01-01",
+    fim: null,
+    aliquota: 0.104,
+    tipo: "vigente",
+    fonte: "Alíquota de implantação da CBS a partir de 01/01/2027 adotada no sistema: 10,40%",
+  },
+  {
+    tributo: "IBS",
+    inicio: "2027-01-01",
     fim: null,
     aliquota: 0.001,
     tipo: "vigente",
-    fonte: "Alíquota de cálculo do IBS adotada no sistema: 0,10%",
+    fonte: "Alíquota de implantação do IBS a partir de 01/01/2027 adotada no sistema: 0,10%",
   },
 ];
 

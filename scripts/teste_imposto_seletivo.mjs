@@ -254,12 +254,12 @@ try {
   ok(colunasIS.join("|") === "Código produto|Descrição|NCM|Imposto Seletivo|Alíquota IS|CBS (alíquota de registro)|IBS (alíquota de registro)|Instrução" && !colunasIS.some((c) => /Valor/i.test(c)),
     "relatório IMPOSTO SELETIVO: colunas Imposto Seletivo e Alíquota IS mantidas, CBS e IBS separadas, sem a coluna \"Valor do IS\"");
   ok(relIS.linhas.length === 2 && relIS.linhas.every((l) => l.length === 8), "relatório IMPOSTO SELETIVO: só os 2 produtos validados, em 8 colunas");
-  ok(lin(coca.cProd)[3] === "Não incide" && lin(coca.cProd)[4] === "Não se aplica" && lin(coca.cProd)[5] === "CBS 10,4% — integral" && lin(coca.cProd)[6] === "IBS 0,1% — integral" && /tributação de IBS\/CBS do enquadramento/.test(lin(coca.cProd)[7]),
+  ok(lin(coca.cProd)[3] === "Não incide" && lin(coca.cProd)[4] === "Não se aplica" && lin(coca.cProd)[5] === "CBS 0,9% — integral" && lin(coca.cProd)[6] === "IBS 0,1% — integral" && /tributação de IBS\/CBS do enquadramento/.test(lin(coca.cProd)[7]),
     `sem IS: CBS e IBS do enquadramento: "${lin(coca.cProd).slice(3, 7).join(" | ")}"`);
   const lv = lin(vinho.cProd);
   ok(lv[3] === "Sujeito ao IS — recolhido na etapa anterior" && /^8%/.test(lv[4]),
     `revenda: produto identificado como sujeito ao IS e alíquota do IS visível: "${lv.slice(3, 5).join(" | ")}"`);
-  ok(lv[5] === "CBS 10,4% — integral (sem redução pelo IS)" && lv[5] === "CBS " + "10,4%" + " — integral (sem redução pelo IS)" && lv[6] === "IBS 0,1% — integral",
+  ok(lv[5] === "CBS 0,9% — integral (sem redução pelo IS)" && lv[5] === "CBS " + "0,9%" + " — integral (sem redução pelo IS)" && lv[6] === "IBS 0,1% — integral",
     `revenda: CBS com a alíquota integral, a mesma de um produto sem IS (o IS não reduz a CBS): "${lv.slice(5, 7).join(" | ")}"`);
   ok(/^REVENDA — TRIBUTADA INTEGRALMENTE\./.test(lv[7]) && /não reduz, não abate, não compensa e não modifica a alíquota nem o valor da CBS/.test(lv[7])
     && /recolhido na etapa anterior da cadeia/.test(lv[7]) && /incorporado ao custo do produto/.test(lv[7]) && /comprometer a margem/.test(lv[7])
