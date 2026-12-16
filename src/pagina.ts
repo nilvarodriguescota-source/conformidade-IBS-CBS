@@ -1194,6 +1194,8 @@ async function carregarAnalise(){
      ?d.aguardando+' XML(s) carregado(s) aguardando processamento: '+(d.processada?'os dados abaixo ainda não os incluem.':'ainda não há resultados.')+' Use "Processar análise" na tela Análise.'
      :'';
    ['avisoDashboard','avisoResultados','avisoPendencias'].forEach(id=>{const el=document.getElementById(id);el.textContent=aviso;el.hidden=!aviso;});
+   // Valores dos cards (pago, correto, economia): os mesmos do Dashboard e do relatório Corretos
+   if(d.processada){ try{ d.indicadores=Object.assign({},d.indicadores||{},await totaisRecalculoDashboard()); }catch(e){ console.error('[analise] recálculo dos valores',e); } }
    document.getElementById('resumoProcessamento').innerHTML=d.processada?renderResumo(d):'';
    if(!atualizacaoResultados) marcarResultadosDesatualizados(!!d.resultadosDesatualizados);
  }catch(e){
