@@ -165,6 +165,8 @@ function classificarItemBase(
     regraAplicada: null,
     regrasCandidatas: [],
     baseCalculo: item.baseCalculo ?? item.valorProduto - item.desconto,
+    valorOperacao: Number((item.valorProduto - item.desconto).toFixed(2)),
+    valorICMS: item.valorICMS ?? null,
     valorIBSInformado: item.valorIBSInformado ?? null,
     valorCBSInformado: item.valorCBSInformado ?? null,
     valorInformadoTotal: item.valorIBSInformado == null && item.valorCBSInformado == null ? null : Number(((item.valorIBSInformado ?? 0) + (item.valorCBSInformado ?? 0)).toFixed(2)),

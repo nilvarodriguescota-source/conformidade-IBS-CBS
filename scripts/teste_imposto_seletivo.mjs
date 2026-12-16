@@ -274,6 +274,25 @@ try {
   ok(colunas.final === 8 && colunas.impacto === 11 && relCorr.linhas.every((l) => l.length === 11) && relSem.linhas.every((l) => l.length === 8), "demais relatórios: 8 colunas (Corretos com 11), sem coluna de IS");
   ok(cab.red === "Redução de Alíquota IBS/CBS" && cab.nom === "Alíquota nominal IBS/CBS" && [...relCorr.linhas, ...relSem.linhas].every((l) => l[6] === "CBS 10,40% | IBS 0,10%"),
     `coluna "Redução de Alíquota IBS/CBS" e coluna nominal "CBS 10,40% | IBS 0,10%": "${(relCorr.linhas[0] || []).slice(5, 7).join(" | ")}"`);
+  // Recálculo de CBS e IBS nos relatórios: (vProd − vDesc − ICMS do XML) × 10,50% × (1 − redução)
+  const confRecal = await pagina.evaluate(async () => {
+    const rs = await buscarResultados();
+    const v = rs.find((x) => x.estado === "CORRETO" && x.valorICMS > 0);
+    const itens = rs.filter((x) => x.cProd === v.cProd && (x.estado === "CORRETO" || ehRecalculo(x)));
+    const esperado = itens.reduce((s, x) => s + Math.max(0, x.valorOperacao - (x.valorICMS || 0)) * 0.105 * (1 - reducaoDoEnquadramento(x)), 0);
+    return { cProd: v.cProd, esperado: esperado.toFixed(2).replace(".", ",") };
+  });
+  const linhaConf = relCorr.linhas.find((l) => l[0] === confRecal.cProd);
+  ok(linhaConf && linhaConf[10] === confRecal.esperado && linhaConf[9] === "0,00",
+    `Corretos: valor a pagar = (venda − ICMS do XML) × 10,50%, sem economia no produto já correto: ${linhaConf && linhaConf.slice(8, 11).join(" | ")} (esperado ${confRecal.esperado})`);
+  const relRecal = await relatorio("recal");
+  ok(relRecal.linhas.length > 0 && relRecal.linhas.every((l) => l.length === 11 && /^(CORRETO|VALIDADO — RECALCULADO)$/.test(l[8])),
+    `Corretos c/ recal impostos: só produtos corretos no XML ou validados (${relRecal.linhas.length}), com economia e valor a pagar`);
+  const col = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+  for (const m of ["com", "sem", "recal", "corretos", "is"]) {
+    const rr = await relatorio(m);
+    ok(rr.linhas.every((l, i, a) => i === 0 || col.compare(a[i - 1][1].trim(), l[1].trim()) <= 0), `relatório ${m}: descrições em ordem alfabética (${rr.linhas.length} produtos)`);
+  }
   tabela.push({ cenario: "A. 2.783 XMLs reais", processar: seg(tProc), "pendências IS": seg(tAba), "relatório IS": seg(relIS.ms), produtos: ps.length, "Anexo XVII": anexo.length });
 
   // ---------- B. Fabricante em 2027 ----------
