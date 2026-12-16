@@ -991,6 +991,9 @@ async function carregarRelatorioFinal(){
    if(modo!==modoRelatorioFinal) return;
    // Alíquota nominal IBS/CBS logo após a coluna de redução (relatórios de IBS/CBS; o do IS tem colunas próprias)
    if(modo!=='is') linhas=linhas.map(l=>l.slice(0,6).concat([TEXTO_ALIQUOTA_NOMINAL],l.slice(6)));
+   // Todos os relatórios em ordem alfabética da descrição do produto (coluna 2); empate pelo código do produto
+   const ordem=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
+   linhas=linhas.slice().sort((x,y)=>ordem.compare(String(x[1]||'').trim(),String(y[1]||'').trim())||ordem.compare(String(x[0]||''),String(y[0]||'')));
    linhasRelatorioFinal=linhas;
    console.info('[relatorio] '+modo+': '+linhas.length+' produto(s) em '+(Date.now()-t0)+' ms');
    corpo.innerHTML=linhas.length

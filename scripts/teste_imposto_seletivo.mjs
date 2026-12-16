@@ -288,6 +288,11 @@ try {
   const relRecal = await relatorio("recal");
   ok(relRecal.linhas.length > 0 && relRecal.linhas.every((l) => l.length === 11 && /^(CORRETO|VALIDADO — RECALCULADO)$/.test(l[8])),
     `Corretos c/ recal impostos: só produtos corretos no XML ou validados (${relRecal.linhas.length}), com economia e valor a pagar`);
+  const col = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+  for (const m of ["com", "sem", "recal", "corretos", "is"]) {
+    const rr = await relatorio(m);
+    ok(rr.linhas.every((l, i, a) => i === 0 || col.compare(a[i - 1][1].trim(), l[1].trim()) <= 0), `relatório ${m}: descrições em ordem alfabética (${rr.linhas.length} produtos)`);
+  }
   tabela.push({ cenario: "A. 2.783 XMLs reais", processar: seg(tProc), "pendências IS": seg(tAba), "relatório IS": seg(relIS.ms), produtos: ps.length, "Anexo XVII": anexo.length });
 
   // ---------- B. Fabricante em 2027 ----------
