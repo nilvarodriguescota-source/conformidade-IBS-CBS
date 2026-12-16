@@ -29,6 +29,8 @@ export interface ItemDocumento {
   desconto: number;
   /** Base de cálculo de IBS/CBS informada no XML (vBC do grupo IBSCBS). */
   baseCalculo: number | null;
+  /** ICMS do item informado no XML (vICMS do grupo ICMS); null quando o XML não traz o valor. */
+  valorICMS?: number | null;
   /** Valores de IBS e CBS efetivamente informados no XML, quando presentes. */
   valorIBSInformado?: number | null;
   valorCBSInformado?: number | null;
@@ -136,6 +138,9 @@ export interface Veredito {
   regraAplicada: string | null;
   regrasCandidatas: string[];
   baseCalculo: number;
+  /** Valor da operação do item no XML (vProd − vDesc) e ICMS informado nele: base do recálculo dos relatórios. */
+  valorOperacao?: number;
+  valorICMS?: number | null;
   valorIBSInformado: number | null;
   valorCBSInformado: number | null;
   valorInformadoTotal: number | null;

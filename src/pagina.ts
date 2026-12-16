@@ -374,6 +374,8 @@ table.relatorio-centralizado tbody tr:nth-child(even) td{background:var(--superf
 .relatorio-final-wrap table:not(.relatorio-is) td:nth-child(7){white-space:nowrap}
 .relatorio-final-wrap table td:nth-child(8){min-width:280px;max-width:420px}
 .relatorio-final-wrap table.relatorio-centralizado th,.relatorio-final-wrap table.relatorio-centralizado td{padding:7px 9px}
+.relatorio-final-wrap table.relatorio-centralizado:has(th:nth-child(9)) td:last-child{min-width:0;max-width:none}
+.relatorio-final-wrap table:has(th:nth-child(11)) td:nth-child(n+10){white-space:nowrap}
 .mc-opcoes{margin:8px 0 6px;padding-left:22px}
 .mc-opcao{margin:0 0 10px}
 .mc-opcao button{text-align:left;white-space:normal}
@@ -797,7 +799,7 @@ const COLUNAS_RELATORIO_IMPACTO=COLUNAS_RELATORIO_FINAL.concat(['Resultado','Eco
  * revenda a CBS é registrada com a alíquota integral: o IS nunca reduz a CBS. Não há coluna de valor do IS.
  */
 const COLUNAS_RELATORIO_IS=['Código produto','Descrição','NCM','Imposto Seletivo','Alíquota IS','CBS (alíquota de registro)','IBS (alíquota de registro)','Instrução'];
-const colunasRelatorio=()=>modoRelatorioFinal==='is'?COLUNAS_RELATORIO_IS:modoRelatorioFinal==='corretos'?COLUNAS_RELATORIO_IMPACTO:COLUNAS_RELATORIO_FINAL;
+const colunasRelatorio=()=>modoRelatorioFinal==='is'?COLUNAS_RELATORIO_IS:modoRelatorioFinal==='corretos'||modoRelatorioFinal==='recal'?COLUNAS_RELATORIO_IMPACTO:COLUNAS_RELATORIO_FINAL;
 /** Norma que define o enquadramento (e a alíquota) a utilizar: regra aplicada, regime do art. 275 ou regra geral. */
 function normaDoEnquadramento(v){
  if(v.regraAplicada&&/art\\. 275/.test(v.regraAplicada)) return 'LC 214/2025, art. 275 (regime específico de bares e restaurantes: redução de 40%)';
@@ -823,17 +825,37 @@ function linhaCorretoComNorma(itens){
 const TITULO_RELATORIO={com:'CORRETOS VALIDADOS',sem:'SEM VALIDAÇÃO',recal:'CORRETOS C/ RECAL IMPOSTOS',corretos:'CORRETOS',is:'IMPOSTO SELETIVO'};
 /** Corretos com recálculo: enquadramento determinado e imposto recalculado (economia ou valor a pagar). */
 const ehRecalculo=v=>(v.estado==='INCORRETO_ECONOMIA'||v.estado==='INCORRETO_RISCO')&&!!v.esperado;
+/**
+ * Recálculo de CBS e IBS do item para os relatórios Corretos e Corretos c/ recal impostos:
+ * base = valor da operação no XML (vProd − vDesc) − ICMS informado no XML; alíquota nominal de implantação
+ * (CBS 10,40% + IBS 0,10%) com a redução do enquadramento. "antes" é o cálculo sem a validação (tributação integral).
+ */
+function recalculoItem(v){
+ const operacao=v.valorOperacao!=null?v.valorOperacao:v.baseCalculo;
+ const base=Math.max(0,(operacao||0)-(v.valorICMS||0));
+ const aliq=ALIQUOTA_NOMINAL.CBS+ALIQUOTA_NOMINAL.IBS;
+ const red=reducaoDoEnquadramento(v);
+ const antes=base*aliq;
+ const devido=red==null?null:base*aliq*(1-red);
+ return {base,antes,devido,economia:devido==null?null:antes-devido};
+}
+/** Imposto informado no XML original (vIBS + vCBS); 0 quando o XML não traz o grupo IBS/CBS. */
+const impostoInformadoXml=v=>v.valorInformadoTotal||0;
+/** Houve recálculo: o imposto devido (nova alíquota e enquadramento) difere do informado no XML original. */
+const teveRecalculo=v=>{ const c=recalculoItem(v); return c.devido!=null&&Math.abs(c.devido-impostoInformadoXml(v))>=0.005; };
 /** Uma linha por produto: enquadramento a utilizar, instrução, resultado e impacto somado dos itens. */
-function linhaRelatorioImpacto(itens){
+function linhaRelatorioImpacto(itens,comNorma,validado){
  const v=itens[0], cst=v.esperado?.cst||'', cClassTrib=v.esperado?.cClassTrib||'';
  const reducao=reducaoRelatorioFinal(v);
  const recal=ehRecalculo(v);
- const instrucao=recal?instrucaoRelatorioFinal(cst,cClassTrib,reducao,true):'Cadastro correto: manter o CST '+cst+' e o cClassTrib '+cClassTrib+'.';
- // Recálculo: economia positiva = imposto pago a mais; negativa = valor a pagar
- const economia=itens.reduce((s,x)=>s+Math.max(0,x.economiaPotencial||0),0);
- const aPagar=itens.reduce((s,x)=>s+Math.max(0,-(x.economiaPotencial||0)),0);
- const num=n=>n?n.toFixed(2).replace('.',','):'0,00';
- return [v.cProd,v.produto,v.ncm||'',cClassTrib,cst,reducao,instrucao,recal?'CORRETO C/ RECAL IMPOSTOS':'CORRETO',num(economia),num(aPagar)];
+ const instrucao=comNorma?linhaCorretoComNorma(itens)[6]
+  :recal?instrucaoRelatorioFinal(cst,cClassTrib,reducao,true):'Cadastro correto: manter o CST '+cst+' e o cClassTrib '+cClassTrib+'.';
+ // Economia: cálculo com o enquadramento correto frente ao cálculo antes da validação (integral). Valor a pagar: CBS + IBS devidos.
+ const calc=itens.map(recalculoItem);
+ const soma=k=>calc.some(c=>c[k]==null)?null:calc.reduce((s,c)=>s+c[k],0);
+ const num=n=>n==null?'Não determinado':n.toFixed(2).replace('.',',');
+ const resultado=validado?'VALIDADO — RECALCULADO':recal?'CORRETO C/ RECAL IMPOSTOS':'CORRETO';
+ return [v.cProd,v.produto,v.ncm||'',cClassTrib,cst,reducao,instrucao,resultado,num(soma('economia')),num(soma('devido'))];
 }
 /** Alíquota IBS + CBS vigente no item (as mesmas usadas pelo motor), com a redução. */
 function aliquotaComReducao(v,red){
@@ -992,18 +1014,21 @@ async function carregarRelatorioFinal(){
      if(!Object.keys(regrasUI).length){ try{ regrasUI=await (await fetch('/api/regras')).json(); }catch(e){ regrasUI={}; } }
      const resultadosApi=await buscarResultados();
      let respostas=[];
-     if(modo==='com'){
+     if(modo==='com'||modo==='recal'){
        const rr=await fetch('/api/respostas');
        respostas=await rr.json();
        if(!rr.ok) throw new Error(respostas.detalhe||respostas.erro||'as respostas de validação não puderam ser lidas');
      }
      const validado=new Set((Array.isArray(respostas)?respostas:[]).map(r=>r.ncm+'|'+r.cProd));
+     const foiValidado=v=>validado.has(v.ncm+'|'+v.cProd)||validado.has(v.ncm+'|'+v.produto);
      const incluir=v=>{
-       if(modo==='recal') return ehRecalculo(v);
+       // Corretos c/ recal impostos: só produtos já corretos no XML original ou validados em Pendências,
+       // com enquadramento determinado e imposto recalculado (pela validação ou pela nova alíquota)
+       if(modo==='recal') return !!v.esperado&&(v.estado==='CORRETO'||foiValidado(v))&&teveRecalculo(v);
        const correto=v.estado==='CORRETO'||ehRecalculo(v);
        if(modo==='corretos') return correto;
        // Corretos validados: produto com resposta de validação que, após o reprocessamento, voltou como correto
-       return correto&&(validado.has(v.ncm+'|'+v.cProd)||validado.has(v.ncm+'|'+v.produto));
+       return correto&&foiValidado(v);
      };
      const porProduto=new Map();
      resultadosApi.filter(incluir).forEach(v=>{
@@ -1016,10 +1041,11 @@ async function carregarRelatorioFinal(){
        renderizar([...porProduto.values()].map(linhaCorretoComNorma),'Nenhum produto validado retornou como correto.');
        return;
      }
-     explicacao.textContent=modo==='recal'
-       ?'Corretos c/ recal impostos: produtos com enquadramento determinado cujo imposto foi recalculado. A instrução traz o cadastro a utilizar e a norma que define a alíquota.'
-       :'Corretos: todos os produtos corretos, somando os que já estavam corretos e os corretos com recálculo de impostos.';
-     renderizar([...porProduto.values()].map(modo==='recal'?linhaCorretoComNorma:linhaRelatorioImpacto),modo==='recal'?'Nenhum produto correto com recálculo de impostos.':'Nenhum produto correto.');
+     const calculo=' Cálculo de CBS e IBS: base = valor da venda no XML (produto − desconto) − ICMS informado no XML; alíquota nominal de implantação CBS '+pctNominal(ALIQUOTA_NOMINAL.CBS)+' + IBS '+pctNominal(ALIQUOTA_NOMINAL.IBS)+', com a redução do enquadramento quando houver. Valor a pagar = CBS + IBS devidos. Economia = imposto calculado antes da validação (sem redução) − imposto com o enquadramento correto.';
+     explicacao.textContent=(modo==='recal'
+       ?'Corretos c/ recal impostos: só produtos que já estavam corretos no XML original ou que foram validados em Pendências, e cujo imposto foi recalculado (pela validação ou pela nova alíquota). A instrução traz o cadastro a utilizar e a norma que define a alíquota.'
+       :'Corretos: todos os produtos corretos, somando os que já estavam corretos e os corretos com recálculo de impostos.')+calculo;
+     renderizar([...porProduto.values()].map(itens=>linhaRelatorioImpacto(itens,modo==='recal',modo==='recal'&&foiValidado(itens[0]))),modo==='recal'?'Nenhum produto correto ou validado com recálculo de impostos.':'Nenhum produto correto.');
      return;
    }
 

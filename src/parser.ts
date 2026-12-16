@@ -59,6 +59,12 @@ function descendente(no: unknown, nome: string): any {
   return undefined;
 }
 
+/** ICMS próprio do item (vICMS do grupo ICMS, em qualquer CST); null quando o XML não informa o valor. */
+function valorIcms(imposto: unknown): number | null {
+  const icms = imposto && typeof imposto === "object" ? (imposto as No)["ICMS"] : undefined;
+  return icms === undefined ? null : numero(descendente(icms, "vICMS"));
+}
+
 export interface ResultadoLeitura {
   documentos: Documento[];
   /** Chaves canceladas por evento (tpEvento 110111). */
@@ -126,6 +132,7 @@ export function lerXml(conteudo: string, arquivo: string): ResultadoLeitura {
       valorProduto: numero(prod["vProd"]) ?? 0,
       desconto: numero(prod["vDesc"]) ?? 0,
       baseCalculo: gIbsCbs ? numero(descendente(gIbsCbs, "vBC")) : null,
+      valorICMS: valorIcms(det["imposto"]),
       valorIBSInformado: gIbsCbs ? numero(descendente(gIbsCbs, "vIBS")) : null,
       valorCBSInformado: gCbs ? numero(descendente(gCbs, "vCBS")) : null,
       cst: ibscbs ? codigo(descendente(ibscbs, "CST"), 3) : null,

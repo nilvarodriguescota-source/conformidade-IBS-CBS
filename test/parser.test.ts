@@ -131,3 +131,17 @@ test("códigos preservam zeros à esquerda", () => {
   assert.equal(codigo("1", 6), "000001");
   assert.equal(codigo("", 3), null);
 });
+
+test("ICMS do item (vICMS) é lido do XML para o recálculo dos relatórios; ausente fica null", () => {
+  const xml = (icms: string) => `<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe${CHAVE}" versao="4.00">
+<ide><mod>65</mod><serie>1</serie><nNF>1</nNF><dhEmi>2026-09-01T12:00:00-03:00</dhEmi><tpNF>1</tpNF><finNFe>1</finNFe></ide>
+<emit><CNPJ>00000000000000</CNPJ><CRT>3</CRT><enderEmit><UF>SC</UF></enderEmit></emit>
+<det nItem="1"><prod><cProd>P1</cProd><xProd>PAO</xProd><NCM>19059090</NCM><CFOP>5101</CFOP><qCom>1</qCom><vProd>9.00</vProd><vDesc>1.00</vDesc></prod>
+<imposto><ICMS>${icms}</ICMS></imposto></det>
+</infNFe></NFe><protNFe><infProt><chNFe>${CHAVE}</chNFe><cStat>100</cStat></infProt></protNFe></nfeProc>`;
+  const com = selecionarVendas([lerXml(xml("<ICMS00><orig>0</orig><CST>00</CST><vBC>8.00</vBC><pICMS>17.00</pICMS><vICMS>1.36</vICMS></ICMS00>"), "a.xml")]).documentos[0]!.itens[0]!;
+  assert.equal(com.valorICMS, 1.36);
+  const st = selecionarVendas([lerXml(xml("<ICMS60><orig>0</orig><CST>60</CST></ICMS60>"), "b.xml")]).documentos[0]!.itens[0]!;
+  assert.equal(st.valorICMS, null);
+});
