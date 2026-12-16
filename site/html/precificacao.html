@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precificação · Ferramentas · Sabores Estratégicos</title>
+<meta name="description" content="Precificação, uma ferramenta da Sabores Estratégicos: descubra a margem de contribuição do seu preço de venda ou calcule o preço a partir da margem desejada, já com a CBS da Reforma Tributária.">
+<meta name="theme-color" content="#0B140F">
+<link rel="icon" type="image/png" href="marca/icone.png">
+<link rel="preload" href="site/fontes/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/css/precificacao.css">
+<script type="module" src="site/js/precificacao.js"></script>
+</head>
+<body class="pagina-empresa pagina-precificacao" data-pagina="ferramentas">
+<!-- @parte icones -->
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<!-- @parte cabecalho-empresa -->
+
+<main id="conteudo">
+
+<section class="p-hero no-escuro">
+  <div class="p-hero-fundo" aria-hidden="true">
+    <span class="p-grade"></span>
+    <img class="p-hero-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480">
+  </div>
+  <div class="container">
+    <nav class="trilha-pao clara" aria-label="Você está em" data-revelar>
+      <a href="index.html">Sabores Estratégicos</a><span aria-hidden="true">/</span>
+      <a href="index.html#ferramentas">Ferramentas</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Precificação</span>
+    </nav>
+    <div class="p-assinatura" data-revelar>
+      <span class="p-assinatura-marca">Sabores Estratégicos</span>
+      <span class="p-assinatura-sub">Ferramentas</span>
+    </div>
+    <h1 data-revelar style="--atraso:.06s">Precificação</h1>
+    <p class="p-subtitulo" data-revelar style="--atraso:.1s">Formação de preços · Lucro Presumido com nota fiscal</p>
+    <p class="p-texto" data-revelar style="--atraso:.16s">Descubra quanto sobra de cada venda ou calcule o preço certo a partir da margem que você quer ter, já com a CBS da Reforma Tributária destacada por fora do preço.</p>
+  </div>
+</section>
+
+<section class="p-calculadora" id="calculadora">
+  <div class="container">
+    <div class="p-abas" role="tablist" aria-label="Forma de precificar" data-revelar>
+      <button class="p-aba" type="button" role="tab" id="aba-preco" aria-controls="painel-calculo" aria-selected="true" data-modo="preco">
+        <span class="p-aba-n">1</span>
+        <span><strong>Encontrar a margem atual</strong><small>Parto do preço de venda</small></span>
+      </button>
+      <button class="p-aba" type="button" role="tab" id="aba-margem" aria-controls="painel-calculo" aria-selected="false" data-modo="margem" tabindex="-1">
+        <span class="p-aba-n">2</span>
+        <span><strong>Precificar pela margem</strong><small>Parto da margem desejada</small></span>
+      </button>
+    </div>
+
+    <div class="p-painel" id="painel-calculo" role="tabpanel" aria-labelledby="aba-preco" data-modo-atual="preco">
+      <form class="p-entradas" data-formulario novalidate>
+        <fieldset class="p-bloco">
+          <legend><svg class="i" aria-hidden="true"><use href="#i-pao"/></svg>Dados do produto</legend>
+          <div class="campo">
+            <label for="nome">Nome do produto <span class="opcional">(opcional)</span></label>
+            <input id="nome" name="nome" type="text" autocomplete="off" placeholder="Ex.: Molho de tomate 340 g">
+          </div>
+          <div class="grade-campos">
+            <div class="campo so-preco">
+              <label for="precoVenda">Preço de venda</label>
+              <div class="p-entrada" data-unidade="R$"><input id="precoVenda" name="precoVenda" inputmode="decimal" autocomplete="off" value="15,50"></div>
+            </div>
+            <div class="campo so-margem">
+              <label for="margemDesejada">Margem de contribuição desejada</label>
+              <div class="p-entrada sufixo" data-unidade="%"><input id="margemDesejada" name="margemDesejada" inputmode="decimal" autocomplete="off" value="27,80"></div>
+            </div>
+            <div class="campo">
+              <label for="custo">Custo da mercadoria <span class="opcional">(com IPI)</span></label>
+              <div class="p-entrada" data-unidade="R$"><input id="custo" name="custo" inputmode="decimal" autocomplete="off" value="10,00"></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="p-bloco">
+          <legend><svg class="i" aria-hidden="true"><use href="#i-calculadora"/></svg>Alíquotas</legend>
+          <div class="p-aliquotas">
+            <div class="campo"><label for="creditoIcms">Crédito de ICMS</label><div class="p-entrada sufixo" data-unidade="%"><input id="creditoIcms" name="creditoIcms" inputmode="decimal" autocomplete="off" value="18"></div></div>
+            <div class="campo"><label for="debitoIcms">Débito de ICMS</label><div class="p-entrada sufixo" data-unidade="%"><input id="debitoIcms" name="debitoIcms" inputmode="decimal" autocomplete="off" value="18"></div></div>
+            <div class="campo"><label for="cbs">CBS</label><div class="p-entrada sufixo" data-unidade="%"><input id="cbs" name="cbs" inputmode="decimal" autocomplete="off" value="8,8"></div></div>
+            <div class="campo"><label for="pis">PIS</label><div class="p-entrada sufixo" data-unidade="%"><input id="pis" name="pis" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="cofins">COFINS</label><div class="p-entrada sufixo" data-unidade="%"><input id="cofins" name="cofins" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="irpj">IRPJ</label><div class="p-entrada sufixo" data-unidade="%"><input id="irpj" name="irpj" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="csll">CSLL</label><div class="p-entrada sufixo" data-unidade="%"><input id="csll" name="csll" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="comissao">Comissão</label><div class="p-entrada sufixo" data-unidade="%"><input id="comissao" name="comissao" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="frete">Frete de venda</label><div class="p-entrada sufixo" data-unidade="%"><input id="frete" name="frete" inputmode="decimal" autocomplete="off" value="0"></div></div>
+            <div class="campo campo-inteiro"><label for="outros">Outros custos variáveis</label><div class="p-entrada sufixo" data-unidade="%"><input id="outros" name="outros" inputmode="decimal" autocomplete="off" value="0"></div></div>
+          </div>
+          <p class="p-dica"><svg class="i i-sm" aria-hidden="true"><use href="#i-info"/></svg>Percentuais sobre o preço de venda. PIS, COFINS e CBS incidem sobre o preço sem o ICMS.</p>
+        </fieldset>
+
+        <details class="p-bloco p-financeiro">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-relogio"/></svg>Custo financeiro e prazos <span class="opcional">(opcional)</span><svg class="i i-sm p-abrir" aria-hidden="true"><use href="#i-chevron-b"/></svg></summary>
+          <div class="grade-campos">
+            <div class="campo campo-inteiro"><label for="custoMensal">Custo financeiro mensal</label><div class="p-entrada sufixo" data-unidade="% a.m."><input id="custoMensal" name="custoMensal" inputmode="decimal" autocomplete="off" value="1,14"></div><span class="ajuda">Fator diário: <b data-saida="fatorDiario">—</b></span></div>
+            <div class="campo"><label for="prazoRecebimento">Prazo de recebimento</label><div class="p-entrada sufixo" data-unidade="dias"><input id="prazoRecebimento" name="prazoRecebimento" inputmode="numeric" autocomplete="off" value="0"></div></div>
+            <div class="campo"><label for="prazoPagamento">Prazo de pagamento</label><div class="p-entrada sufixo" data-unidade="dias"><input id="prazoPagamento" name="prazoPagamento" inputmode="numeric" autocomplete="off" value="0"></div></div>
+          </div>
+          <p class="p-dica"><svg class="i i-sm" aria-hidden="true"><use href="#i-info"/></svg>Com prazos, o preço e o custo são trazidos a valor presente. Deixe zero para ignorar.</p>
+        </details>
+
+        <div class="p-acoes-form">
+          <button class="btn btn-contorno btn-pequeno" type="button" data-restaurar><svg class="i i-sm" aria-hidden="true"><use href="#i-historico"/></svg>Restaurar exemplo</button>
+        </div>
+      </form>
+
+      <div class="p-resultados" aria-live="polite">
+        <p class="p-produto" data-saida="produto" hidden></p>
+        <div class="p-destaques">
+          <article class="p-destaque principal">
+            <span class="p-destaque-rotulo so-preco">Preço de venda</span>
+            <span class="p-destaque-rotulo so-margem">Preço de venda calculado</span>
+            <strong data-saida="precoVenda">—</strong>
+          </article>
+          <article class="p-destaque">
+            <span class="p-destaque-rotulo">Margem de contribuição</span>
+            <strong data-saida="margem">—</strong>
+          </article>
+          <article class="p-destaque">
+            <span class="p-destaque-rotulo so-preco">Margem de contribuição (%)</span>
+            <span class="p-destaque-rotulo so-margem">Margem objetivada (%)</span>
+            <strong data-saida="margemPct">—</strong>
+          </article>
+        </div>
+
+        <div class="p-erro" data-erro hidden role="alert"></div>
+
+        <div class="p-nota-fiscal">
+          <div><span>Preço na nota fiscal</span><strong data-saida="precoNotaFiscal">—</strong></div>
+          <div><span>CBS por fora</span><strong data-saida="cbs">—</strong></div>
+          <div><span>Markup</span><strong data-saida="markup">—</strong></div>
+        </div>
+
+        <div class="p-composicao" data-composicao>
+          <p class="p-composicao-titulo">Para onde vai o preço de venda</p>
+          <div class="p-barra" data-barra role="img" aria-label="Composição do preço de venda"></div>
+          <ul class="p-legenda" data-legenda></ul>
+        </div>
+
+        <div class="p-formacao">
+          <div class="p-formacao-cab">
+            <h2>Formação de preços</h2>
+            <span>Nominal</span>
+          </div>
+          <table>
+            <caption class="visualmente-oculto">Formação de preços: valores que somam a margem de contribuição</caption>
+            <tbody data-linhas></tbody>
+            <tfoot>
+              <tr class="total"><th scope="row">Margem de contribuição</th><td data-saida="margemTabela">—</td></tr>
+              <tr><th scope="row">% margem de contribuição</th><td data-saida="margemPctTabela">—</td></tr>
+              <tr class="por-fora"><th scope="row">CBS (por fora, não entra na margem)</th><td data-saida="cbsTabela">—</td></tr>
+              <tr class="por-fora"><th scope="row">Preço na nota fiscal</th><td data-saida="precoNotaTabela">—</td></tr>
+            </tfoot>
+          </table>
+          <button class="btn-link p-usar" type="button" data-usar hidden></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao p-explica">
+  <div class="container">
+    <div class="cabeca-secao centro" data-revelar>
+      <p class="eyebrow">Como ler os resultados</p>
+      <h2 class="titulo-secao">Margem de contribuição <em>é o que sobra de cada venda</em></h2>
+      <p class="lead">A margem de contribuição mede quanto de lucro bruto a sua venda foi capaz de gerar: é o que fica depois do custo da mercadoria e de todos os custos e tributos que variam com a venda, para pagar as despesas fixas e formar o lucro.</p>
+    </div>
+    <div class="p-cartoes">
+      <article class="p-cartao" data-revelar>
+        <span class="p-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-tendencia"/></svg></span>
+        <h3>1 · Encontrar a margem atual</h3>
+        <p>Informe o preço que você pratica e o custo da mercadoria. A ferramenta monta a formação de preços e mostra a margem em reais e em percentual.</p>
+      </article>
+      <article class="p-cartao" data-revelar style="--atraso:.08s">
+        <span class="p-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-alvo"/></svg></span>
+        <h3>2 · Precificar pela margem</h3>
+        <p>Informe o custo e a margem que você quer alcançar. A ferramenta calcula o preço de venda que entrega exatamente essa margem.</p>
+      </article>
+      <article class="p-cartao" data-revelar style="--atraso:.16s">
+        <span class="p-cartao-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-escudo"/></svg></span>
+        <h3>CBS por fora do preço</h3>
+        <p>Na Reforma Tributária a CBS é destacada à parte: não entra na margem, mas soma-se ao preço na nota fiscal. O ICMS que incide sobre ela aparece como débito complementar.</p>
+      </article>
+    </div>
+    <p class="p-aviso" data-revelar><svg class="i i-sm" aria-hidden="true"><use href="#i-alerta"/></svg>Simulação para apoio à decisão, no regime do Lucro Presumido com nota fiscal. Confira as alíquotas do seu produto e do seu estado com a sua contabilidade.</p>
+  </div>
+</section>
+
+<section class="secao p-cta">
+  <div class="container">
+    <div class="p-cta-caixa no-escuro" data-revelar="zoom">
+      <div>
+        <p class="eyebrow">Consultoria Sabores Estratégicos</p>
+        <h2 class="titulo-secao">Quer revisar os preços <em>de todo o cardápio?</em></h2>
+        <p class="lead">A gente analisa custos, margens e tributos produto a produto e monta com você uma política de preços para a transição da Reforma Tributária.</p>
+      </div>
+      <div class="p-cta-acoes">
+        <a class="btn btn-ouro btn-grande btn-bloco" href="index.html#contato">Fale Conosco <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="btn btn-fantasma btn-grande btn-bloco" href="consultoria.html#financeira">Gestão Financeira e Controladoria</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @parte rodape-empresa -->
+</body>
+</html>
