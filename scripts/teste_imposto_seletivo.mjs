@@ -285,6 +285,12 @@ try {
   const linhaConf = relCorr.linhas.find((l) => l[0] === confRecal.cProd);
   ok(linhaConf && linhaConf[10] === confRecal.esperado && linhaConf[9] === "0,00",
     `Corretos: valor a pagar = (venda − ICMS do XML) × 10,50%, sem economia no produto já correto: ${linhaConf && linhaConf.slice(8, 11).join(" | ")} (esperado ${confRecal.esperado})`);
+  // Dashboard: cards de valores = totais do relatório Corretos (mesmo recálculo)
+  const totDash = await pagina.evaluate(() => totaisRecalculoDashboard());
+  const somaCol = (k) => relCorr.linhas.reduce((s, l) => s + (parseFloat(String(l[k]).replace(",", ".")) || 0), 0);
+  ok(Math.abs(totDash.valorCorretoTotal - somaCol(10)) < 0.02 && Math.abs(totDash.economiaPotencial - somaCol(9)) < 0.02
+    && Math.abs(totDash.valorPagoTotal - totDash.valorCorretoTotal - totDash.economiaPotencial) < 0.05,
+    `Dashboard: pago ${totDash.valorPagoTotal} − correto ${totDash.valorCorretoTotal} = economia ${totDash.economiaPotencial}; relatório Corretos: a pagar ${somaCol(10).toFixed(2)}, economia ${somaCol(9).toFixed(2)}`);
   const relRecal = await relatorio("recal");
   ok(relRecal.linhas.length > 0 && relRecal.linhas.every((l) => l.length === 11 && /^(CORRETO|VALIDADO — RECALCULADO)$/.test(l[8])),
     `Corretos c/ recal impostos: só produtos corretos no XML ou validados (${relRecal.linhas.length}), com economia e valor a pagar`);
