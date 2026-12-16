@@ -365,6 +365,7 @@ table.relatorio-centralizado tbody tr:nth-child(even) td{background:var(--superf
 .relatorio-final-wrap table th,.relatorio-final-wrap table td{padding:7px 9px;line-height:1.4}
 .relatorio-final-wrap table th,.relatorio-final-wrap table:has(th:nth-child(8)) th{position:sticky;top:0;z-index:2;white-space:normal;min-width:70px;vertical-align:bottom;font-size:10.5px;letter-spacing:.03em;background:var(--papel-2);border-bottom:0;box-shadow:inset 0 -1.5px 0 var(--ouro-300)}
 .relatorio-final-wrap table td{white-space:pre-line}
+.relatorio-final-wrap table thead th{text-align:center;vertical-align:middle}
 .relatorio-final-wrap table th:first-child,.relatorio-final-wrap table td:first-child{position:sticky;left:0;z-index:1;min-width:84px;max-width:120px;background:var(--superficie);box-shadow:inset -1px 0 0 var(--linha)}
 .relatorio-final-wrap table th:first-child{z-index:3;background:var(--papel-2);box-shadow:inset -1px 0 0 var(--linha),inset 0 -1.5px 0 var(--ouro-300)}
 .relatorio-final-wrap tbody tr:nth-child(even) td:first-child{background:#FCFAF6}
@@ -411,6 +412,23 @@ details>summary:hover{color:var(--verde-900)}
 #consultaNcmResultado .regra-cand>div{margin-bottom:4px}
 #consultaNcmResultado .pend-topo strong{font-family:var(--serif);font-size:22px;letter-spacing:.01em}
 .consulta-ncm-filtros{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.5fr) auto}
+/* Resposta tributária da consulta: o enquadramento e a alíquota em destaque, antes da legislação */
+.resposta-ncm{margin:4px 0 6px;padding:16px 18px;border:1.5px solid var(--ok-borda);border-radius:14px;background:var(--ok-fundo)}
+.resposta-ncm.condicionada,.resposta-ncm.possibilidades{border-color:var(--pendente-borda);background:var(--pendente-fundo)}
+.resposta-ncm.sem-resposta{border-color:var(--neutro-borda);background:var(--neutro-fundo)}
+.resposta-ncm>.rotulo{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-700)}
+.resposta-ncm>h3{margin:2px 0 4px;font-family:var(--serif);font-size:24px;color:var(--verde-900)}
+.resposta-ncm>p{margin:0 0 10px;font-size:13.5px;color:var(--texto-2)}
+.opcao-ncm{padding:12px 14px;border:1px solid var(--linha);border-radius:12px;background:var(--superficie);margin-top:10px}
+.opcao-ncm.alternativa{background:transparent;border-style:dashed}
+.opcao-ncm .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px}
+.opcao-ncm .numeros .rotulo{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2)}
+.opcao-ncm .numeros .grande{display:block;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;color:var(--verde-800)}
+.opcao-ncm .numeros .sub{display:block;font-size:12px;color:var(--texto-2)}
+.opcao-ncm .cond{margin-top:8px;font-size:13px}
+.opcao-ncm .cond strong{color:var(--verde-900)}
+.opcao-ncm .fund{margin-top:2px;font-size:12px;color:var(--texto-2)}
+@media(max-width:700px){.opcao-ncm .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- Dashboard ---------- */
 .dashboard-resumo,.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
@@ -3193,6 +3211,33 @@ const ROTULO_STATUS_NORMATIVO={NORMA_CONFIRMADA:'NORMA_CONFIRMADA — a regra co
 function secaoNcm(n,titulo,corpo){ return '<div class="bloco"><span class="rotulo">'+n+'. '+esc(titulo)+'</span>'+corpo+'</div>'; }
 function linhaNcm(rotulo,valor){ return '<div><span class="rotulo">'+esc(rotulo)+'</span><span class="valor">'+esc(valor==null||valor===''?'—':valor)+'</span></div>'; }
 function pctNcm(x){ return x==null?'—':(x*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+'%'; }
+/** Percentual com 2 casas (10,40%), para as alíquotas da resposta tributária. */
+function pct2Ncm(x){ return x==null?'—':(x*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:3})+'%'; }
+const dataBrNcm=d=>d?d.slice(0,10).split('-').reverse().join('/'):'';
+/** Uma opção de tributação: CST, cClassTrib, redução e alíquota final em destaque; descrição legal e norma abaixo. */
+function opcaoNcmHtml(o,classe,rotuloCond){
+ const red=o.reducao==null?'Não determinada':o.reducao===0?'Sem redução':pct2Ncm(o.reducao).replace(',00%','%');
+ return '<div class="opcao-ncm '+(classe||'')+'">'+
+  '<div class="numeros">'+
+   '<div><span class="rotulo">CST</span><span class="grande">'+esc(o.cst)+'</span></div>'+
+   '<div><span class="rotulo">cClassTrib</span><span class="grande">'+esc(o.cClassTrib)+'</span></div>'+
+   '<div><span class="rotulo">Redução de alíquota</span><span class="grande">'+esc(red)+'</span></div>'+
+   '<div><span class="rotulo">Alíquota final IBS/CBS</span><span class="grande">'+esc(pct2Ncm(o.total))+'</span><span class="sub">CBS '+esc(pct2Ncm(o.cbs))+' + IBS '+esc(pct2Ncm(o.ibs))+'</span></div>'+
+  '</div>'+
+  '<div class="cond"><strong>'+esc(rotuloCond||'Vale para')+':</strong> '+esc(o.condicao)+'</div>'+
+  '<div class="fund">'+esc(o.fundamento)+'</div>'+
+ '</div>';
+}
+function respostaNcmHtml(r){
+ const t=r.resposta; if(!t) return '';
+ const cls={DETERMINADA:'',REGRA_GERAL:'',CONDICIONADA:'condicionada',POSSIBILIDADES:'possibilidades',SEM_RESPOSTA:'sem-resposta'}[t.tipo]||'';
+ const nominal=r.aliquotas.length===2?r.aliquotas.map(a=>a.tributo+' '+pct2Ncm(a.aliquota)).join(' + ')+' = '+pct2Ncm(r.aliquotas.reduce((s,a)=>s+a.aliquota,0)):'';
+ return '<div class="resposta-ncm '+cls+'"><span class="rotulo">Resposta tributária · NCM '+esc(r.ncm)+'</span>'+
+  '<h3>'+esc(t.titulo)+'</h3><p>'+esc(t.texto)+(nominal?' Alíquota nominal'+(r.dataAliquotas>r.parametros.data?' de implantação (a partir de '+dataBrNcm(r.dataAliquotas)+')':'')+': '+nominal+'.':'')+'</p>'+
+  t.opcoes.map((o,i)=>opcaoNcmHtml(o,'',t.tipo==='POSSIBILIDADES'?'Opção '+(i+1)+' — vale para':t.tipo==='CONDICIONADA'?'Vale se o produto for':t.tipo==='DETERMINADA'||t.tipo==='REGRA_GERAL'?'Enquadramento':'Vale para')).join('')+
+  (t.alternativa?opcaoNcmHtml(t.alternativa,'alternativa','Se não atender'):'')+
+ '</div>';
+}
 function fatoNcm(f){
  return '<li><span class="small"><strong>FONTE_DIZ</strong> · '+esc(textoFato(f))+'</span>'+
   '<div class="small">Arquivo '+esc(f.arquivo||'')+(f.versao?' · versão '+esc(f.versao):'')+(f.dataConsulta?' · consultado em '+esc(f.dataConsulta):'')+(f.sha256?' · snapshot '+esc(curto(f.sha256)):'')+'</div></li>';
@@ -3288,7 +3333,7 @@ function dadosTributariosRegraNcm(g,e,r){
   linhaNcm('Redução da alíquota (base normativa)',pctNcm(g.reducaoAliquota))+
   (f2?linhaNcm('Redução no SVRS','IBS '+pctInteiro(f2.percRedIbs)+' · CBS '+pctInteiro(f2.percRedCbs)):'')+
   (red?linhaNcm('Evidência da redução',ROTULO_EVIDENCIA_REDUCAO[red.evidencia]||red.evidencia):'')+
-  linhaNcm('Alíquota IBS + CBS com a redução, na data da consulta',g.aliquotaEfetiva==null?'sem alíquota vigente':pctNcm(g.aliquotaEfetiva))+
+  linhaNcm('Alíquota IBS + CBS com a redução',g.aliquotaEfetiva==null?'sem alíquota cadastrada':pct2Ncm(g.aliquotaEfetiva))+
  '</div>';
 }
 function resultadoConsultaNcmHtml(r){
@@ -3309,17 +3354,19 @@ function resultadoConsultaNcmHtml(r){
  const semRegra=!regras.length
   ?'<div class="small">Nenhuma regra de benefício na base para este NCM.'+(r.encontradoNaBase?'':' O NCM não consta da base normativa: nenhuma regra de outro NCM foi usada e nada foi aproximado.')+'</div>'
   :'';
- const aliq=(v.aliquotaUsada||[]).length?v.aliquotaUsada:r.aliquotas;
- const aliqTxt=aliq.length?aliq.map(a=>a.tributo+' '+pctNcm(a.aliquota)).join(' + ')+(aliq.length===2?' = '+pctNcm(aliq.reduce((s,a)=>s+a.aliquota,0)):''):'nenhuma alíquota vigente na data';
+ const aliq=r.aliquotas;
+ const aliqTxt=aliq.length?aliq.map(a=>a.tributo+' '+pct2Ncm(a.aliquota)).join(' + ')+(aliq.length===2?' = '+pct2Ncm(aliq.reduce((s,a)=>s+a.aliquota,0)):''):'nenhuma alíquota cadastrada';
+ const rotuloAliq=r.dataAliquotas>p.data?'Alíquotas de implantação (a partir de '+dataBrNcm(r.dataAliquotas)+')':'Alíquotas vigentes na data da consulta ('+p.data+')';
  const comDados=regras.filter(g=>g.situacao==='aplicada'||g.situacao==='candidata');
  return '<div class="pendente">'+
   '<div class="pend-topo"><div><span class="rotulo">Resultado da consulta</span><strong>'+esc(ROTULO_CONCLUSAO_NCM[r.conclusao.tipo]||r.conclusao.tipo)+'</strong><div class="small">'+esc(r.conclusao.texto)+'</div></div>'+
   '<div class="pend-ncm"><span class="rotulo">NCM</span><span class="valor">'+esc(r.ncm)+'</span></div></div>'+
+  respostaNcmHtml(r)+
   secaoNcm(1,'Identificação do NCM',linhaNcm('NCM consultado',r.ncm)+linhaNcm('Informado como',p.entrada)+
    linhaNcm('Descrição do NCM',r.descricaoNcm.length?r.descricaoNcm.join(' | '):'não disponível na base normativa (a base não contém a TIPI completa)'))+
   secaoNcm(2,'Regras aplicadas e candidatas',doMotor+semRegra+regras.map(g=>regraNcmHtml(g,porId[g.id],r)).join('')+
    listaNcm('Lacunas da fonte',lacunas)+alertaLacunas(x.lacunasDeCobertura))+
-  secaoNcm(3,'Dados tributários',linhaNcm('Alíquotas vigentes na data da consulta ('+p.data+')',aliqTxt)+
+  secaoNcm(3,'Dados tributários',linhaNcm(rotuloAliq,aliqTxt)+
    (regime&&regimeRed?linhaNcm('Redução do regime específico ('+regimeRed.fundamento+')',pctNcm(regimeRed.valor)):'')+
    comDados.map(g=>dadosTributariosRegraNcm(g,porId[g.id],r)).join(''))+
  '</div>';

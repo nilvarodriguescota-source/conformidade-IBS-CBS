@@ -1,7 +1,8 @@
 /**
  * Consulta Tributária por NCM (aba nova). A consulta só monta a entrada: o resultado tem de ser o do motor
  * (classificarItem) e do explicador existentes, sem regra criada, aproximada ou copiada de outro NCM.
- * Data fixa: 28/09/2026 (grupo IBS/CBS já exigido; alíquotas de teste CBS 0,9% + IBS 0,1%).
+ * Data fixa: 28/09/2026 (grupo IBS/CBS já exigido). As alíquotas da consulta são as de implantação
+ * (CBS 10,40% + IBS 0,10%, a partir de 01/01/2027).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -154,4 +155,54 @@ test("12. Natureza informada usa o regime do motor (bares e restaurantes, art. 2
 test("13. A consulta não altera a base normativa", () => {
   consultar("21069090");
   assert.equal(shaBase(), shaAntes);
+});
+
+test("13. Pão de forma (1905.90.10): descrição legal abrange o código inteiro — CST 200, cClassTrib 200034, redução de 60%", () => {
+  const r = consultar("1905.90.10");
+  assert.equal(r.conclusao.tipo, "ENQUADRAMENTO_DETERMINADO");
+  assert.equal(r.resposta.tipo, "DETERMINADA");
+  const [o] = r.resposta.opcoes;
+  assert.equal(o!.cst, "200");
+  assert.equal(o!.cClassTrib, "200034");
+  assert.equal(o!.reducao, 0.6);
+  assert.equal(o!.cbs, 0.0416);
+  assert.equal(o!.ibs, 0.0004);
+  assert.equal(o!.total, 0.042, "10,50% × (1 − 60%) = 4,20%");
+  assert.match(o!.condicao, /Pão de Forma do código 1905\.90\.10/);
+  assert.equal(r.resposta.alternativa, null);
+  assert.equal(r.regras.find((g) => g.id === "19059010-200034-VII-12")!.situacao, "aplicada");
+  // O motor da análise (com produto) não muda: continua pedindo a validação
+  assert.equal(r.veredito.esperado, null);
+});
+
+test("14. Alíquotas da consulta: implantação a partir de 01/01/2027 — CBS 10,40% + IBS 0,10% = 10,50%", () => {
+  const r = consultar("22021000");
+  assert.equal(r.dataAliquotas, "2027-01-01");
+  assert.deepEqual(r.aliquotas.map((a) => [a.tributo, a.aliquota]), [["CBS", 0.104], ["IBS", 0.001]]);
+  assert.equal(r.resposta.tipo, "REGRA_GERAL");
+  assert.equal(r.resposta.opcoes[0]!.total, 0.105);
+  const em2027 = consultar("22021000", {}, { ...ctx, agora: "2027-05-10T12:00:00Z" });
+  assert.equal(em2027.dataAliquotas, "2027-05-10");
+});
+
+test("15. Candidata com condição na descrição: resposta condicionada, com a alternativa de tributação integral", () => {
+  const r = consultar("19012090");
+  assert.equal(r.resposta.tipo, "CONDICIONADA");
+  assert.equal(r.resposta.opcoes[0]!.cClassTrib, "200003");
+  assert.equal(r.resposta.opcoes[0]!.total, 0);
+  assert.equal(r.resposta.alternativa!.cClassTrib, "000001");
+  assert.equal(r.resposta.alternativa!.total, 0.105);
+});
+
+test("16. Conflito entre fontes nunca vira enquadramento determinado na consulta", () => {
+  const r = consultar("17025000");
+  assert.notEqual(r.resposta.tipo, "DETERMINADA");
+  assert.match(r.resposta.texto, /fontes oficiais divergem/);
+});
+
+test("17. Várias regras possíveis: todas aparecem como opções, cada uma com a sua descrição legal", () => {
+  const r = consultar("11041900");
+  assert.equal(r.resposta.tipo, "POSSIBILIDADES");
+  assert.ok(r.resposta.opcoes.length >= 2);
+  assert.ok(r.resposta.opcoes.every((o) => o.condicao.length > 0 && o.total !== null));
 });
