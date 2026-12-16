@@ -291,6 +291,16 @@ try {
   ok(Math.abs(totDash.valorCorretoTotal - somaCol(10)) < 0.02 && Math.abs(totDash.economiaPotencial - somaCol(9)) < 0.02
     && Math.abs(totDash.valorPagoTotal - totDash.valorCorretoTotal - totDash.economiaPotencial) < 0.05,
     `Dashboard: pago ${totDash.valorPagoTotal} − correto ${totDash.valorCorretoTotal} = economia ${totDash.economiaPotencial}; relatório Corretos: a pagar ${somaCol(10).toFixed(2)}, economia ${somaCol(9).toFixed(2)}`);
+  // Tela Análise: cards de valores iguais aos do Dashboard
+  const cardsAnalise = await pagina.evaluate(async () => {
+    await carregarAnalise();
+    const t = await totaisRecalculoDashboard();
+    const valor = (rotulo) => [...document.querySelectorAll("#resumoProcessamento .metric")].find((m) => m.querySelector(".label").textContent === rotulo)?.querySelector(".numero").textContent ?? "";
+    return { pago: valor("Valor calculado como pago"), correto: valor("Valor correto"), economia: valor("Economia potencial"),
+      esperado: { pago: formatarNumero(t.valorPagoTotal), correto: formatarNumero(t.valorCorretoTotal), economia: formatarNumero(t.economiaPotencial) } };
+  });
+  ok(cardsAnalise.pago.startsWith(cardsAnalise.esperado.pago) && cardsAnalise.correto.startsWith(cardsAnalise.esperado.correto) && cardsAnalise.economia.startsWith(cardsAnalise.esperado.economia),
+    `Análise: cards iguais ao Dashboard (pago ${cardsAnalise.pago.slice(0, 14)}, correto ${cardsAnalise.correto.slice(0, 14)}, economia ${cardsAnalise.economia.slice(0, 14)})`);
   const relRecal = await relatorio("recal");
   ok(relRecal.linhas.length > 0 && relRecal.linhas.every((l) => l.length === 11 && /^(CORRETO|VALIDADO — RECALCULADO)$/.test(l[8])),
     `Corretos c/ recal impostos: só produtos corretos no XML ou validados (${relRecal.linhas.length}), com economia e valor a pagar`);
