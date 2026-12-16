@@ -1,0 +1,150 @@
+/* Ferramenta Precificação (precificacao.html): formação de preços em duas abas,
+   na identidade da Sabores Estratégicos (verde, dourado e papel). */
+@import "../empresa-comum.css";
+
+.visualmente-oculto{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Abertura ---------- */
+.p-hero{position:relative;overflow:hidden;padding:calc(var(--altura-topo) + clamp(28px,5vh,56px)) 0 clamp(120px,13vw,170px);background:var(--grao-claro),var(--grad-noite)}
+.p-hero-fundo{position:absolute;inset:0;pointer-events:none}
+.p-grade{position:absolute;inset:0;background-image:linear-gradient(rgba(201,174,124,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,174,124,.07) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 80% at 80% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 60% 80% at 80% 40%,#000 15%,transparent 75%)}
+.p-hero-coruja{position:absolute;right:max(2vw,calc(50% - 620px));bottom:-60px;width:clamp(200px,24vw,330px);height:auto;opacity:.08}
+.p-assinatura{display:inline-flex;flex-direction:column;gap:4px;padding-left:16px;border-left:2px solid var(--ouro-500)}
+.p-assinatura-marca{font-size:12.5px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--noite-texto)}
+.p-assinatura-sub{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro-400)}
+.p-hero h1{margin-top:22px;font-size:clamp(46px,6vw,84px);font-weight:600;line-height:.96;letter-spacing:-.02em;background:var(--grad-ouro-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-subtitulo{margin:14px 0 0;font-family:var(--serif);font-size:clamp(20px,2vw,28px);font-style:italic;font-weight:500;color:var(--ouro-300)}
+.p-texto{max-width:620px;margin:18px 0 0;font-size:clamp(16px,1.35vw,18.5px);line-height:1.7;color:var(--noite-texto-2)}
+
+/* ---------- Calculadora ---------- */
+.p-calculadora{position:relative;z-index:1;margin-top:clamp(-96px,-8vw,-72px);padding-bottom:clamp(40px,6vw,72px)}
+
+.p-abas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin-bottom:16px;padding:8px;border:1px solid var(--noite-linha-2);border-radius:calc(var(--r-lg) + 6px);background:rgba(11,20,15,.82);backdrop-filter:blur(10px);box-shadow:var(--sombra-noite)}
+.p-aba{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid transparent;border-radius:var(--r-lg);background:none;color:var(--noite-texto-2);text-align:left;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.p-aba strong{display:block;font-size:15.5px;font-weight:700;color:inherit}
+.p-aba small{display:block;margin-top:3px;font-size:12.5px;color:var(--noite-texto-3)}
+.p-aba-n{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid var(--noite-linha-2);border-radius:50%;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ouro-400)}
+.p-aba:hover{color:var(--noite-texto);background:rgba(244,238,226,.05)}
+.p-aba[aria-selected="true"]{background:var(--grad-ouro);color:var(--verde-950)}
+.p-aba[aria-selected="true"] small{color:rgba(14,23,18,.7)}
+.p-aba[aria-selected="true"] .p-aba-n{border-color:rgba(14,23,18,.25);background:rgba(255,255,255,.3);color:var(--verde-900)}
+.p-aba:focus-visible{outline:2px solid var(--ouro-300);outline-offset:2px}
+
+.p-painel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2.4vw,28px);align-items:start}
+.p-painel[data-modo-atual="preco"] .so-margem,.p-painel[data-modo-atual="margem"] .so-preco{display:none}
+
+/* Entradas */
+.p-entradas{display:grid;gap:16px}
+.p-bloco{margin:0;padding:24px 24px 8px;border:1px solid var(--linha);border-radius:var(--r-xl);background:var(--superficie);box-shadow:var(--sombra-2);min-width:0}
+.p-bloco legend,.p-financeiro summary{display:flex;align-items:center;gap:10px;float:left;width:100%;margin-bottom:18px;padding:0;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--verde-900)}
+.p-bloco legend+*{clear:both}
+.p-bloco legend .i,.p-financeiro summary .i{color:var(--ouro-600)}
+.p-bloco .campo{margin-bottom:16px}
+.p-bloco .campo>label{font-size:13px}
+.p-aliquotas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+.p-aliquotas .campo-inteiro{grid-column:1/-1}
+.p-entrada{position:relative}
+.p-entrada::before{content:attr(data-unidade);position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13.5px;font-weight:650;color:var(--texto-3);pointer-events:none}
+.p-entrada input{padding-left:42px;font-variant-numeric:tabular-nums}
+.p-entrada.sufixo::before{left:auto;right:14px}
+.p-entrada.sufixo input{padding-left:15px;padding-right:58px;text-align:right}
+.campo input{min-height:46px}
+.p-dica{display:flex;gap:8px;margin:0 0 16px;font-size:12.5px;line-height:1.5;color:var(--texto-3)}
+.p-dica .i{flex:none;margin-top:1px;color:var(--ouro-600)}
+
+.p-financeiro{padding-bottom:0}
+.p-financeiro summary{float:none;margin:0;padding-bottom:22px;font-size:21px;cursor:pointer;list-style:none}
+.p-financeiro summary::-webkit-details-marker{display:none}
+.p-financeiro summary .opcional{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--texto-3)}
+.p-financeiro .p-abrir{margin-left:auto;transition:transform .25s var(--ease)}
+.p-financeiro[open] .p-abrir{transform:rotate(180deg)}
+.p-financeiro[open]{padding-bottom:6px}
+.p-financeiro .ajuda b{color:var(--verde-800);font-variant-numeric:tabular-nums}
+.p-acoes-form{display:flex;justify-content:flex-end}
+
+/* Resultados */
+.p-resultados{position:sticky;top:calc(var(--altura-topo) + 16px);display:grid;gap:16px;padding:clamp(20px,2.4vw,28px);border-radius:var(--r-xl);background:var(--grao-claro),var(--grad-noite);box-shadow:var(--sombra-noite);color:var(--noite-texto)}
+.p-produto{margin:0;font-family:var(--serif);font-size:24px;font-weight:600;font-style:italic;color:var(--ouro-300)}
+.p-destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p-destaque{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0;padding:16px;border:1px solid var(--noite-linha-2);border-radius:var(--r-lg);background:rgba(244,238,226,.04)}
+.p-destaque-rotulo{font-size:11.5px;font-weight:700;letter-spacing:.08em;line-height:1.35;text-transform:uppercase;color:var(--noite-texto-3)}
+.p-destaque strong{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--noite-texto);overflow-wrap:anywhere}
+.p-destaque.principal{border-color:rgba(201,174,124,.55);background:linear-gradient(160deg,rgba(201,174,124,.18),rgba(201,174,124,.04))}
+.p-destaque.principal strong{background:var(--grad-ouro-texto);-webkit-background-clip:text;background-clip:text;color:transparent}
+.margem-negativa .p-destaque:not(.principal) strong{color:#F0A79C}
+
+.p-erro{padding:14px 16px;border:1px solid rgba(240,167,156,.4);border-radius:var(--r-md);background:rgba(156,47,37,.18);font-size:14px;line-height:1.55;color:#F7D3CD}
+.p-erro b{color:#fff}
+
+.p-nota-fiscal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--noite-linha);border-radius:var(--r-lg);overflow:hidden}
+.p-nota-fiscal div{display:grid;gap:4px;padding:12px 14px}
+.p-nota-fiscal div+div{border-left:1px solid var(--noite-linha)}
+.p-nota-fiscal span{font-size:12px;color:var(--noite-texto-3)}
+.p-nota-fiscal strong{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.p-composicao-titulo{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-400)}
+.p-barra{display:flex;gap:3px;height:14px;border-radius:var(--r-pill);overflow:hidden;background:rgba(244,238,226,.06)}
+.p-barra span{flex-basis:0;min-width:3px;transition:flex-grow .4s var(--ease)}
+.p-legenda{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:12px 0 0;padding:0;list-style:none}
+.p-legenda li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;font-size:13px;color:var(--noite-texto-2)}
+.p-legenda i{width:10px;height:10px;border-radius:3px}
+.p-legenda b{font-variant-numeric:tabular-nums;color:var(--noite-texto)}
+.p-legenda small{grid-column:2/-1;font-size:12px;color:var(--noite-texto-3);font-variant-numeric:tabular-nums}
+
+.p-formacao{padding:18px;border-radius:var(--r-lg);background:var(--superficie);color:var(--texto)}
+.p-formacao-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;padding-bottom:10px;border-bottom:2px solid var(--verde-700)}
+.p-formacao-cab h2{font-size:24px;color:var(--verde-900)}
+.p-formacao-cab span{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-700)}
+.p-formacao table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.p-formacao th{padding:8px 0;font-weight:500;text-align:left;color:var(--texto-2)}
+.p-formacao td{padding:8px 0 8px 12px;text-align:right;white-space:nowrap;font-weight:600}
+.p-formacao tbody tr+tr{border-top:1px dashed var(--linha)}
+.p-formacao tr.saida td{color:var(--risco)}
+.p-formacao tr.entrada td{color:var(--verde-800)}
+.p-formacao tfoot tr{border-top:1px solid var(--linha)}
+.p-formacao tfoot tr.total{border-top:2px solid var(--verde-700);background:var(--verde-50)}
+.p-formacao tfoot tr.total th,.p-formacao tfoot tr.total td{padding-top:11px;padding-bottom:11px;font-weight:800;color:var(--verde-900)}
+.p-formacao tfoot tr.total th{padding-left:10px}
+.p-formacao tfoot tr.total td{padding-right:10px}
+.p-formacao tfoot tr.por-fora th,.p-formacao tfoot tr.por-fora td{color:var(--ouro-800)}
+.margem-negativa .p-formacao tfoot tr.total{background:var(--risco-fundo)}
+.margem-negativa .p-formacao tfoot tr.total td{color:var(--risco)}
+.p-usar{margin-top:14px;font-size:14px}
+
+/* ---------- Explicação ---------- */
+.p-explica{padding-top:clamp(48px,7vw,88px)}
+.p-cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.p-cartao{position:relative;padding:32px 28px;border:1px solid var(--linha);border-radius:var(--r-xl);background:var(--superficie);box-shadow:var(--sombra-2);overflow:hidden}
+.p-cartao::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:52% 48% 38% 62% / 44% 56% 44% 56%;background:radial-gradient(circle,var(--ouro-100),transparent 70%)}
+.p-cartao-icone{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;margin-bottom:22px;border-radius:16px;background:var(--grad-verde);color:var(--ouro-300);box-shadow:0 14px 30px -16px rgba(27,43,33,.8)}
+.p-cartao h3{position:relative;z-index:1;font-size:26px;line-height:1.1}
+.p-cartao p{position:relative;z-index:1;margin:12px 0 0;font-size:15.5px;line-height:1.65;color:var(--texto-2)}
+.p-aviso{display:flex;justify-content:center;gap:8px;max-width:760px;margin:36px auto 0;font-size:13.5px;line-height:1.55;text-align:center;color:var(--texto-3)}
+.p-aviso .i{flex:none;margin-top:2px;color:var(--ouro-600)}
+
+/* ---------- Chamada para a consultoria ---------- */
+.p-cta{padding-top:0}
+.p-cta-caixa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,72px);border-radius:var(--r-xl);background:var(--grao-claro),var(--grad-noite);box-shadow:var(--sombra-noite)}
+.p-cta-acoes{display:grid;gap:12px}
+.p-cta-acoes .btn{white-space:normal;text-align:center}
+
+@media (max-width:1080px){
+  .p-painel{grid-template-columns:1fr}
+  .p-resultados{position:static}
+}
+@media (max-width:980px){
+  .p-cartoes,.p-cta-caixa{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .p-abas{grid-template-columns:1fr}
+  .p-aliquotas{grid-template-columns:1fr 1fr}
+  .p-destaques{grid-template-columns:1fr}
+  .p-destaque{flex-direction:row;align-items:center}
+  .p-destaque strong{white-space:nowrap;overflow-wrap:normal}
+  .p-nota-fiscal{grid-template-columns:1fr}
+  .p-nota-fiscal div+div{border-left:0;border-top:1px solid var(--noite-linha)}
+  .p-nota-fiscal div{grid-template-columns:1fr auto;align-items:center}
+  .p-legenda{grid-template-columns:1fr}
+  .p-bloco{padding:20px 18px 6px}
+}
