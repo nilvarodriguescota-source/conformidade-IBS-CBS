@@ -1356,7 +1356,9 @@ async function carregarDashboard(){
     const r=await fetch('/api/dashboard');
     const d=await r.json();
 
-    const i=d.indicadores||{};
+    let i=d.indicadores||{};
+    // Valores dos cards: o mesmo recálculo dos relatórios Corretos (venda − ICMS do XML; CBS 10,40% + IBS 0,10%; redução do enquadramento)
+    try{ i=Object.assign({},i,await totaisRecalculoDashboard()); }catch(e){ console.error('[dashboard] recálculo dos valores',e); }
     const vereditos=Array.isArray(d.vereditos)?d.vereditos:[];
     const explicacoes=d.explicacoes||{};
 
@@ -1412,7 +1414,7 @@ if(situacao){
         '<div style="font-family:var(--serif);font-size:48px;font-weight:700;line-height:1;color:var(--ouro-700)">'+
         formatarNumero(economia)+
         '</div>'+
-        '<p>economia potencial identificada na análise (confirmada: itens validados ou com regra aplicável).</p>'+
+        '<p>economia potencial identificada na análise: valor calculado como pago '+formatarNumero(i.valorPagoTotal??0)+' − valor correto '+formatarNumero(i.valorCorretoTotal??0)+' (produtos corretos e validados; venda − ICMS do XML; CBS 10,40% + IBS 0,10%).</p>'+
         (Number(i.economiaSujeitaValidacao||0)>0
           ? '<p class="small" title="Estimativa dos itens pendentes que usam tributação integral, com a menor redução entre as regras candidatas. Não está somada ao valor acima.">+ '+formatarNumero(i.economiaSujeitaValidacao)+' sujeita à validação (respostas SIM/NÃO pendentes).</p>'
           : '');
@@ -1933,6 +1935,33 @@ if(situacao){
     }
   }
 }
+/**
+ * Totais dos cards de valores, sobre os produtos com enquadramento determinado (os mesmos do relatório Corretos):
+ * pago = cálculo antes da validação (sem redução); correto = com a redução do enquadramento; economia = pago − correto.
+ */
+async function totaisRecalculoDashboard(){
+ const rs=await buscarResultados();
+ // Soma por produto, arredondada a centavos como no relatório Corretos, para os totais baterem com ele
+ const porProduto=new Map(); let semReducao=0, sujeita=0;
+ for(const v of rs){
+   // Pendente de validação: estimativa com a menor redução entre as candidatas (a mesma fração do motor), na mesma base e alíquota
+   if(v.estado==='REQUER_VALIDACAO'&&(v.economiaSujeitaValidacao||0)>0&&(v.valorPago||0)>0){
+     sujeita+=recalculoItem(Object.assign({},v,{esperado:{cst:'000',cClassTrib:'000001'}})).antes*(v.economiaSujeitaValidacao/v.valorPago);
+     continue;
+   }
+   if(!v.esperado||!(v.estado==='CORRETO'||ehRecalculo(v))) continue;
+   const c=recalculoItem(v);
+   if(c.devido==null){ semReducao++; continue; }
+   const k=v.cProd||v.ncm+'|'+v.produto;
+   const t=porProduto.get(k)||{pago:0,correto:0};
+   t.pago+=c.antes; t.correto+=c.devido; porProduto.set(k,t);
+ }
+ const cent=x=>Number(x.toFixed(2));
+ let pago=0, correto=0, economia=0;
+ for(const t of porProduto.values()){ pago+=cent(t.pago); correto+=cent(t.correto); economia+=cent(t.pago-t.correto); }
+ const n=x=>Number(x.toFixed(2));
+ return {valorPagoTotal:n(pago),valorCorretoTotal:n(correto),economiaPotencial:n(economia),economiaRecalculo:n(economia),valorAPagarRecalculo:0,economiaSujeitaValidacao:n(sujeita),produtosRecalculados:porProduto.size,itensSemReducaoDeterminada:semReducao};
+}
 function cardsIndicadores(i){
  return [
     ['XMLs processados',i.xmls??'-'],
@@ -1943,8 +1972,8 @@ function cardsIndicadores(i){
     ['Códigos corretos c/ recal impostos',i.codigosRecalculo??0],
     ['Códigos com NCM a ajustar',i.codigosNcmAjustar??0],
     ['Códigos pendentes',i.codigosPendentes??0],
-    ['Valor calculado como pago',formatarNumero(i.valorPagoTotal??0)],
-    ['Valor correto',formatarNumero(i.valorCorretoTotal??0)],
+    ['Valor calculado como pago',formatarNumero(i.valorPagoTotal??0)+'<div class="small">(venda − ICMS do XML) × 10,50%, sem redução</div>'],
+    ['Valor correto',formatarNumero(i.valorCorretoTotal??0)+'<div class="small">com a redução do enquadramento</div>'],
     ['Economia potencial',formatarNumero(i.economiaPotencial??0)+(Number(i.valorAPagarRecalculo||0)>0?'<div class="small">economia '+formatarNumero(i.economiaRecalculo??0)+' − valor a pagar '+formatarNumero(i.valorAPagarRecalculo)+'</div>':'')+(Number(i.economiaSujeitaValidacao||0)>0?'<div class="small">+ '+formatarNumero(i.economiaSujeitaValidacao)+' sujeita à validação</div>':'')],
     ['Conformidade',formatarPercentual(i.percentualConformidade??0)]];
 }
