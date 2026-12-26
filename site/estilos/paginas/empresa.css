@@ -62,7 +62,10 @@
 
 /* =========================== SOLUÇÕES =========================== */
 .e-solucoes{background:linear-gradient(180deg,transparent,var(--papel-2) 30%,var(--papel-2) 70%,transparent)}
-.e-cartoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+/* 3 cards de consultoria na primeira linha e as ferramentas, mais largas, na segunda */
+.e-cartoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.e-cartoes>.e-cartao{grid-column:span 2}
+.e-cartoes>.e-cartao-ferramenta{grid-column:span 3}
 .e-cartao{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border:1px solid var(--linha);border-radius:var(--r-xl);background:var(--superficie);box-shadow:var(--sombra-2);
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
 .e-cartao:hover{transform:translateY(-4px);box-shadow:var(--sombra-3);border-color:var(--ouro-300)}
@@ -112,6 +115,8 @@
 /* =========================== RESPONSIVO =========================== */
 @media (max-width:1180px){
   .e-cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .e-cartoes>.e-cartao,.e-cartoes>.e-cartao-ferramenta{grid-column:auto}
+  .e-cartoes>.e-cartao:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (max-width:980px){
   .e-hero-grade,.e-empresa-grade,.e-ferramentas-grade,.e-contato-caixa{grid-template-columns:1fr}
@@ -121,6 +126,7 @@
 }
 @media (max-width:640px){
   .e-cartoes,.e-valores{grid-template-columns:1fr}
+  .e-cartoes>.e-cartao:last-child:nth-child(odd){grid-column:auto}
   .e-hero-ctas .btn{width:100%}
   .e-hero-visual{min-height:360px}
   .e-flutuante{padding:9px 12px 9px 9px}
