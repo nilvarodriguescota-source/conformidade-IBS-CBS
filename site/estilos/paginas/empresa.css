@@ -84,6 +84,7 @@
 .e-ferramentas{background:var(--grao-claro),var(--grad-noite);border-radius:clamp(28px,4vw,56px);margin:0 clamp(8px,1.5vw,20px)}
 .e-ferramentas-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}
 .e-ferramentas .lead{margin-bottom:34px}
+.e-ferramentas-acoes{display:flex;flex-wrap:wrap;gap:12px}
 .e-trilha{position:relative;display:grid;gap:14px;counter-reset:t}
 .e-trilha::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:1px;background:linear-gradient(var(--ouro-500),rgba(201,174,124,.15))}
 .e-trilha li{position:relative;display:flex;align-items:center;gap:18px;padding:14px 18px 14px 12px;border:1px solid var(--noite-linha);border-radius:var(--r-lg);background:rgba(244,238,226,.03)}

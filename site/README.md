@@ -24,6 +24,7 @@ Visitante → ibs-cbs.html (página da ferramenta) → Planos → "Assinar" → 
 | `/` | `html/index.html` + `paginas/empresa.ts` | Site institucional da Sabores Estratégicos: empresa, soluções, ferramentas, conteúdos e contato |
 | `/consultoria` | `html/consultoria.html` + `paginas/empresa.ts` | Soluções de consultoria, na identidade do "cartão com paleta orgânica" (Instrument Serif + Outfit, terracota e creme) |
 | `/ferramenta-ibs-cbs` | `html/ferramenta-ibs-cbs.html` + `paginas/empresa.ts` | Apresentação e acesso da ferramenta ("Acessar Ferramenta" → sistema) |
+| `/precificacao` | `html/precificacao.html` + `paginas/precificacao.ts` (cálculos em `servicos/precificacao.ts`) | Ferramenta Precificação (menu Ferramentas), aberta a todos: aba 1 parte do preço de venda e mostra a margem de contribuição; aba 2 parte da margem desejada e calcula o preço. Mesmas fórmulas da planilha "Formação de Preços – RTC" (CBS por fora, ICMS sobre a CBS) |
 | `/ibs-cbs` | `html/ibs-cbs.html` + `paginas/inicio.ts` | Página de venda da ferramenta: problema, risco, solução, demonstração, o que você descobre, diferenciais, público, exemplo de análise, planos, quem está por trás, FAQ |
 | `/entrar` | `html/entrar.html` + `paginas/entrar.ts` | Login (volta para `?voltar=` ou para a área do cliente) |
 | `/cadastro` | `html/cadastro.html` + `paginas/cadastro.ts` | Escolha do plano e criação da conta (em produção, redireciona para o checkout da Kiwify) |
