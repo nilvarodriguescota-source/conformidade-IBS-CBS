@@ -196,16 +196,12 @@ test("sem alíquota cadastrada para o período, não há número inventado", () 
   assert.ok(v.dadosFaltantes.some((d) => /alíquota de referência de CBS/.test(d)));
 });
 
-test("alíquota é a vigente na data do documento: teste até 28/02/2027, implantação a partir de 01/03/2027", () => {
+test("alíquota é a vigente na data do documento: teste em 2026, implantação a partir de 01/01/2027", () => {
   assert.equal(aliquotaVigente("CBS", "2026-09-01", false)!.aliquota, 0.009);
   assert.equal(aliquotaVigente("IBS", "2026-09-01", false)!.aliquota, 0.001);
   assert.equal(aliquotaVigente("CBS", "2026-12-31", false)!.aliquota, 0.009);
-  for (const dia of ["2027-01-01", "2027-02-28"]) {
-    assert.equal(aliquotaVigente("CBS", dia, false)!.aliquota, 0.009);
-    assert.equal(aliquotaVigente("IBS", dia, false)!.aliquota, 0.001);
-  }
-  assert.equal(aliquotaVigente("CBS", "2027-03-01", false)!.aliquota, 0.104);
-  assert.equal(aliquotaVigente("IBS", "2027-03-01", false)!.aliquota, 0.001);
+  assert.equal(aliquotaVigente("CBS", "2027-01-01", false)!.aliquota, 0.104);
+  assert.equal(aliquotaVigente("IBS", "2027-01-01", false)!.aliquota, 0.001);
   assert.equal(aliquotaVigente("CBS", "2028-06-01", false)!.aliquota, 0.104);
   assert.equal(aliquotaVigente("CBS", "2025-12-31", false), null);
 });

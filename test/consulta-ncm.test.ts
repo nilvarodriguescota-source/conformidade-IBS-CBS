@@ -2,7 +2,7 @@
  * Consulta Tributária por NCM (aba nova). A consulta só monta a entrada: o resultado tem de ser o do motor
  * (classificarItem) e do explicador existentes, sem regra criada, aproximada ou copiada de outro NCM.
  * Data fixa: 28/09/2026 (grupo IBS/CBS já exigido). As alíquotas da consulta são as de implantação
- * (CBS 10,40% + IBS 0,10%, a partir de 01/03/2027).
+ * (CBS 10,40% + IBS 0,10%, a partir de 01/01/2027).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -175,9 +175,9 @@ test("13. Pão de forma (1905.90.10): descrição legal abrange o código inteir
   assert.equal(r.veredito.esperado, null);
 });
 
-test("14. Alíquotas da consulta: implantação a partir de 01/03/2027 — CBS 10,40% + IBS 0,10% = 10,50%", () => {
+test("14. Alíquotas da consulta: implantação a partir de 01/01/2027 — CBS 10,40% + IBS 0,10% = 10,50%", () => {
   const r = consultar("22021000");
-  assert.equal(r.dataAliquotas, "2027-03-01");
+  assert.equal(r.dataAliquotas, "2027-01-01");
   assert.deepEqual(r.aliquotas.map((a) => [a.tributo, a.aliquota]), [["CBS", 0.104], ["IBS", 0.001]]);
   assert.equal(r.resposta.tipo, "REGRA_GERAL");
   assert.equal(r.resposta.opcoes[0]!.total, 0.105);
