@@ -46,6 +46,39 @@ function marcarPaginaAtual(): void {
   }
 }
 
+/** Na página de uma ferramenta, o destaque do menu fica nela (nas demais, na primeira da lista). */
+function destacarFerramentaAtual(): void {
+  const pagina = location.pathname.replace(/\/$/, "").split("/").pop()!.replace(/\.html$/, "");
+  if (!pagina) return;
+  for (const seletor of [".menu-suspenso-painel .ferramenta-item", ".menu-movel-grupo a.sub"]) {
+    const itens = $$<HTMLAnchorElement>(seletor);
+    const atual = itens.find((a) => a.getAttribute("href") === `${pagina}.html`);
+    if (atual) for (const a of itens) a.classList.toggle("destaque", a === atual);
+  }
+}
+
+/**
+ * O site abre sempre no começo da página inicial, com "A Empresa" marcada no menu, mesmo ao recarregar
+ * no meio da página. O topo já apresenta a empresa: enquanto ele está na tela, a marca fica em "A Empresa".
+ */
+function abrirEmAEmpresa(): void {
+  const inicio = document.getElementById("inicio");
+  if (document.body.dataset.pagina !== "inicio" || !inicio) return;
+  const [navegacao] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  if (navegacao?.type === "reload" && !location.hash) {
+    history.scrollRestoration = "manual";
+    scrollTo({ top: 0, behavior: "instant" });
+    addEventListener("load", () => setTimeout(() => (history.scrollRestoration = "auto")), { once: true });
+  }
+  new IntersectionObserver(
+    ([e]) => {
+      if (!e?.isIntersecting) return;
+      for (const a of $$(".topo-nav a[data-menu]")) a.classList.toggle("ativo", a.dataset.menu === "empresa");
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  ).observe(inicio);
+}
+
 function preencherLinksDeContato(): void {
   const { instagram, emailSuporte } = produto.contato;
   for (const a of $$<HTMLAnchorElement>("[data-link-instagram]")) {
@@ -74,5 +107,7 @@ iniciarPagina();
 iniciarTopo();
 iniciarMenuSuspenso();
 marcarPaginaAtual();
+destacarFerramentaAtual();
+abrirEmAEmpresa();
 preencherLinksDeContato();
 fecharMenuMovelNoDesktop();

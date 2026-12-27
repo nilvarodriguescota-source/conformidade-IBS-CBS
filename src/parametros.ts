@@ -9,35 +9,37 @@ export const ALIQUOTAS: ParametroAliquota[] = [
   {
     tributo: "CBS",
     inicio: "2026-01-01",
-    fim: "2026-12-31",
+    fim: "2027-02-28",
     aliquota: 0.009,
     tipo: "vigente",
-    fonte: "LC 214/2025, período de teste de 2026: CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias",
+    fonte: "LC 214/2025, período de teste (2026, estendido até 28/02/2027): CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias",
   },
   {
     tributo: "IBS",
     inicio: "2026-01-01",
-    fim: "2026-12-31",
+    fim: "2027-02-28",
     aliquota: 0.001,
     tipo: "vigente",
-    fonte: "LC 214/2025, período de teste de 2026: IBS de 0,1%",
+    fonte: "LC 214/2025, período de teste (2026, estendido até 28/02/2027): IBS de 0,1%",
   },
-  // A partir de 01/01/2027: alíquotas de implantação adotadas no sistema (CBS 10,40% e IBS 0,10%).
+  // A partir de 01/03/2027: alíquotas de implantação adotadas no sistema (CBS 10,40% e IBS 0,10%).
+  // O início passou de 01/01 para 01/03/2027 (acordo homologado pelo STF em 21/12/2026, ADIs 8.053 e 8.071,
+  // sujeito a referendo do Plenário); em janeiro e fevereiro de 2027 seguem as alíquotas de teste.
   {
     tributo: "CBS",
-    inicio: "2027-01-01",
+    inicio: "2027-03-01",
     fim: null,
     aliquota: 0.104,
     tipo: "vigente",
-    fonte: "Alíquota de implantação da CBS a partir de 01/01/2027 adotada no sistema: 10,40%",
+    fonte: "Alíquota de implantação da CBS a partir de 01/03/2027 adotada no sistema: 10,40%",
   },
   {
     tributo: "IBS",
-    inicio: "2027-01-01",
+    inicio: "2027-03-01",
     fim: null,
     aliquota: 0.001,
     tipo: "vigente",
-    fonte: "Alíquota de implantação do IBS a partir de 01/01/2027 adotada no sistema: 0,10%",
+    fonte: "Alíquota de implantação do IBS a partir de 01/03/2027 adotada no sistema: 0,10%",
   },
 ];
 

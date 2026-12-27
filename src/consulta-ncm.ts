@@ -89,7 +89,7 @@ export type ResultadoConsultaNcm =
       veredito: VereditoExplicado;
       alertas: Alerta[];
       aliquotas: { tributo: string; aliquota: number; fonte: string; tipo: string }[];
-      /** Data de referência das alíquotas: a da consulta ou, antes de 2027, a da implantação (01/01/2027). */
+      /** Data de referência das alíquotas: a da consulta ou, antes dela, a da implantação (01/03/2027). */
       dataAliquotas: string;
       /** Resposta tributária direta: o enquadramento a usar ou as possibilidades, com redução e alíquota final. */
       resposta: RespostaTributaria;
@@ -120,7 +120,7 @@ export interface RespostaTributaria {
 }
 
 /** Data a partir da qual valem as alíquotas de implantação (CBS 10,40% e IBS 0,10%). */
-export const INICIO_IMPLANTACAO = "2027-01-01";
+export const INICIO_IMPLANTACAO = "2027-03-01";
 
 const normalizar = (t: string | null | undefined) =>
   String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^[\s\-–—]+/, "").replace(/[.\s]+$/, "").replace(/\s+/g, " ").trim();

@@ -56,6 +56,9 @@ header.topo{position:relative;display:flex;align-items:center;gap:28px;padding:1
 .topo-titulo{min-width:0;padding-left:28px;border-left:1px solid rgba(201,174,124,.45)}
 header.topo h1{margin:0;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:.01em;color:#FBF7EE}
 header.topo p{margin:5px 0 0;font-size:13.5px;color:rgba(244,238,226,.74)}
+.voltar-site{flex:none;margin-left:auto;padding:10px 0 10px 12px;font-size:13.5px;color:#DCC9A3;text-decoration:none}
+.voltar-site:hover{color:#FBF7EE;text-decoration:underline}
+.voltar-site:focus-visible{outline:2px solid var(--ouro-400);outline-offset:2px;border-radius:6px}
 .cabecalho-impressao{display:none}
 
 /* ---------- Navegação ---------- */
@@ -462,6 +465,7 @@ details>summary:hover{color:var(--verde-900)}
  header.topo{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 20px}
  .topo-titulo{padding-left:0;border-left:0}
  header.topo h1{font-size:25px}
+ .voltar-site{order:-1;margin-left:0;padding:2px 0}
  nav{padding:0 8px}
  main{padding:20px 14px 32px}
  .card{padding:20px 18px}
@@ -513,6 +517,7 @@ details>summary:hover{color:var(--verde-900)}
 <h1>Conformidade IBS/CBS</h1>
 <p>Análise tributária, validação e acompanhamento de conformidade</p>
 </div>
+${cabecalhoExtra ? '<a class="voltar-site" href="index.html" target="_top">Voltar ao site</a>' : ""}
 </header>
 <div class="cabecalho-impressao" aria-hidden="true">
 <img id="marcaPositiva" src="marca/marca-positiva.png" alt="" width="545" height="168">
@@ -563,12 +568,12 @@ details>summary:hover{color:var(--verde-900)}
 <div class="aliquota-item">
 <strong>CBS</strong>
 <div class="aliquota-percentual">10,40%</div>
-<div class="aliquota-descricao">A partir de 01/01/2027: alíquota de implantação da CBS de 10,40%. Notas de 2026 (período de teste da LC 214/2025): CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias.</div>
+<div class="aliquota-descricao">A partir de 01/03/2027: alíquota de implantação da CBS de 10,40%. Notas até 28/02/2027 (período de teste da LC 214/2025): CBS de 0,9%, compensável com PIS/Cofins; recolhimento dispensado nos termos do art. 348, § 1º, se cumpridas as obrigações acessórias.</div>
 </div>
 <div class="aliquota-item">
 <strong>IBS</strong>
 <div class="aliquota-percentual">0,10%</div>
-<div class="aliquota-descricao">A partir de 01/01/2027: alíquota de implantação do IBS de 0,10%. Notas de 2026 (período de teste da LC 214/2025): IBS de 0,1%.</div>
+<div class="aliquota-descricao">A partir de 01/03/2027: alíquota de implantação do IBS de 0,10%. Notas até 28/02/2027 (período de teste da LC 214/2025): IBS de 0,1%.</div>
 </div>
 </div>
 <div class="card aliquotas-analise" id="beneficioAtividade">
