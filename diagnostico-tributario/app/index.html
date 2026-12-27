@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Tributário · Sabores Estratégicos</title>
+<link rel="icon" href="/*@icone*/">
+<style>/*@estilo*/</style>
+</head>
+<body>
+<div id="sistema">
+  <header class="topo">
+    <div class="marca"><img src="/*@coruja*/" alt=""><div><strong>Diagnóstico Tributário</strong><small>Sabores Estratégicos</small></div></div>
+    <div class="acoes">
+      <a class="voltar" href="/">Voltar ao site</a>
+      <button type="button" data-acao="relatorios">Meus relatórios</button>
+      <button type="button" class="ouro" data-acao="relatorio">Gerar relatório</button>
+    </div>
+  </header>
+  <nav class="etapas" id="etapas" aria-label="Etapas"></nav>
+  <main id="principal"><form id="formulario" autocomplete="off"></form><aside id="painel" aria-live="polite"></aside></main>
+</div>
+<div id="relatorio" hidden>
+  <div class="barra"><button type="button" data-acao="fechar">Voltar aos dados</button><span>Na janela de impressão, escolha <b>Salvar como PDF</b>.</span><button type="button" class="ouro" data-acao="pdf">Salvar em PDF</button></div>
+  <div id="paginas"></div>
+</div>
+<dialog id="lista"></dialog>
+<div id="dica" hidden></div>
+<div id="aviso" role="status" hidden></div>
+<script>/*@codigo*/</script>
+</body>
+</html>
