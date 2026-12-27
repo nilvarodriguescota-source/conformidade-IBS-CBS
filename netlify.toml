@@ -43,6 +43,11 @@
   status = 200
 
 [[redirects]]
+  from = "/diagnostico"
+  to = "/diagnostico.html"
+  status = 200
+
+[[redirects]]
   from = "/ferramenta-ibs-cbs"
   to = "/ferramenta-ibs-cbs.html"
   status = 200

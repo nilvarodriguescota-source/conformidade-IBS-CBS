@@ -82,6 +82,10 @@
 .o-cartao-link{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--o-mel);transition:color .3s,gap .3s}
 .o-cartao-link span{font-family:var(--o-serif);font-size:17px;letter-spacing:0}
 .o-cartao-link:hover{color:var(--o-creme);gap:14px}
+.o-cartao-botao{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:13px 20px 12px;border:1px solid var(--o-mel);border-radius:2px;background:var(--o-mel);
+  font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--o-escuro);transition:background .3s,border-color .3s}
+.o-cartao-botao span{font-family:var(--o-serif);font-size:17px;line-height:1;letter-spacing:0}
+.o-cartao-botao:hover{background:var(--o-creme);border-color:var(--o-creme)}
 
 /* ---------- Método ---------- */
 .o-metodo{position:relative;padding:clamp(56px,8vw,100px) 0 clamp(64px,9vw,120px);background:var(--o-escuro-2);color:#F2E8DB}
