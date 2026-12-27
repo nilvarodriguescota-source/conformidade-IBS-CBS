@@ -10,7 +10,8 @@
     "site": "npm run build && node scripts/servir-site.mjs",
     "test": "tsc -p tsconfig.json && node --test \"dist/test/*.test.js\"",
     "site:tipos": "tsc -p site/tsconfig.json",
-    "cli": "tsc -p tsconfig.json && node dist/src/cli.js"
+    "cli": "tsc -p tsconfig.json && node dist/src/cli.js",
+    "diagnostico": "tsc -p diagnostico-tributario/tsconfig.json && node scripts/build-diagnostico.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
