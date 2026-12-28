@@ -4,6 +4,7 @@ import path from "path";
 
 export default defineConfig({
   plugins: [react()],
+  assetsInclude: ["**/*.xlsx"], // planilha-modelo
   test: {
     environment: "jsdom",
     globals: true,

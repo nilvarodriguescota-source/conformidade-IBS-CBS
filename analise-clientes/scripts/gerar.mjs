@@ -1,5 +1,5 @@
 // Gera site/html/analise-clientes.html (página /analise-clientes do site): a ferramenta em um
-// único arquivo, com estilo e código embutidos. O build do site só copia esse arquivo.
+// único arquivo, com estilo, código e planilha-modelo embutidos. O build do site só copia esse arquivo.
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,7 +7,7 @@ import { build } from "vite";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(raiz); // o Tailwind procura as classes a partir da pasta atual
-const { output } = await build({ root: raiz, logLevel: "warn", build: { write: false, chunkSizeWarningLimit: 2000 } });
+const { output } = await build({ root: raiz, logLevel: "warn", build: { write: false, chunkSizeWarningLimit: 2000, assetsInlineLimit: 1024 * 1024 } });
 
 const scripts = output.filter((a) => a.type === "chunk");
 const estilos = output.filter((a) => a.fileName.endsWith(".css"));
