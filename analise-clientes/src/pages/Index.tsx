@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { FileUpload } from "@/components/FileUpload";
 import { AnalysisResults } from "@/components/AnalysisResults";
+import { BaixarModelo } from "@/components/BaixarModelo";
+import { BaixarRelatorio } from "@/components/BaixarRelatorio";
 import { analyzeWorkbook, type AnalysisResult } from "@/lib/excel-analyzer";
 import { ArrowLeft, BarChart3, AlertCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -58,10 +60,16 @@ const Index = () => {
           </Card>
         )}
 
-        {result && <AnalysisResults result={result} />}
+        {result && (
+          <>
+            <BaixarRelatorio result={result} />
+            <AnalysisResults result={result} />
+          </>
+        )}
 
-        {!result && !error && (
-          <div className="py-16 text-center">
+        {/* Also shown after an error: the model is what fixes a file that was not read */}
+        {!result && (
+          <div className="py-8 text-center">
             <p className="text-lg text-muted-foreground">
               Carregue uma planilha Excel (.xls ou .xlsx) com pelo menos duas abas para começar a análise.
             </p>
@@ -71,6 +79,7 @@ const Index = () => {
             <p className="mt-1 text-sm text-muted-foreground">
               Os clientes devem estar separados por linhas de cabeçalho no formato "Cliente: CÓDIGO - NOME - ..."
             </p>
+            <BaixarModelo />
           </div>
         )}
       </main>

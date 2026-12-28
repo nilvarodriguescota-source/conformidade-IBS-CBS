@@ -7,3 +7,6 @@ dist/
 *.xls
 *.csv
 *.pdf
+
+# Planilha-modelo publicada no site (só dados fictícios)
+!src/assets/modelo-planilha-vendas.xlsx

@@ -203,8 +203,15 @@ const RE_CLIENTE = [
   /^clientes?\s*:?\s*()(.+)$/i,
 ];
 
-/** Splits on a dash that has spaces around it — "A - B", never "AB-10". */
-const RE_SEPARADOR = new RegExp(`\\s+[${TRACOS}]\\s+`);
+/**
+ * Splits on a dash that has spaces around it — "A - B", never "AB-10". Right
+ * before a field the analysis knows, the spaces may be missing: sheets filled in
+ * by hand carry "PADARIA X- Data da última compra: 05/11/2026".
+ */
+const RE_SEPARADOR = new RegExp(
+  `\\s+[${TRACOS}]\\s+|\\s*[${TRACOS}]\\s*(?=(?:(?:data\\s+(?:da\\s+)?)?[uú]ltima\\s+compra|telefone|fone|tel|celular|cel|whatsapp|whats)\\s*:)`,
+  "i",
+);
 
 /** A trailing segment shaped like "Rótulo: valor". */
 const RE_CAMPO = /^([^:]{2,40}?)\s*:\s*(.*)$/;
