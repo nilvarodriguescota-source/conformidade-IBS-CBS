@@ -323,6 +323,96 @@ export function lerCabecalhoCliente(row: SheetRows[number]): CabecalhoCliente | 
 }
 
 // ---------------------------------------------------------------------------
+// Second layout: the client in columns of its own
+// ---------------------------------------------------------------------------
+
+/**
+ * Second model offered for download. Instead of a "Cliente: CÓDIGO - NOME" line,
+ * the client takes a row of the table, in columns of its own:
+ *
+ *   Código      | cliente | última compra | Descrição | UN | Qtd. venda | …
+ *   59414260248 | BRASA   | 07/10/2026    |           |    |            |
+ *   5475        |         |               | PÃO       | CX | 2          | …
+ */
+export interface ColunasCliente {
+  /** Same column as the product code: the row says which of the two it is */
+  codigo: number;
+  nome: number;
+  ultimaCompra: number;
+  descricao: number;
+  /** The workbook counts its dates from 1904 (old Excel for Mac) */
+  data1904: boolean;
+}
+
+/**
+ * Columns of the second layout, or null when the tab does not use it. A single
+ * "Cliente:" line is enough to keep the tab in the first layout, so nothing that
+ * was already read changes its way of being read.
+ */
+export function detectarColunasCliente(rows: SheetRows, data1904 = false): ColunasCliente | null {
+  if (rows.some((row) => lerCabecalhoCliente(row))) return null;
+
+  for (const row of rows) {
+    const produtos = lerCabecalhoProdutos(row);
+    if (!produtos) continue;
+    const titulos = Array.from(row, normalizarTexto);
+    const nome = titulos.findIndex((t) => /^(nome( d[oe])? )?cliente$/.test(t));
+    if (nome === -1) continue;
+    return {
+      codigo: produtos.codigo,
+      nome,
+      ultimaCompra: titulos.findIndex((t) => /ultima compra/.test(t)),
+      descricao: produtos.descricao,
+      data1904,
+    };
+  }
+  return null;
+}
+
+/** A date cell as the report prints it: "07/10/2026". Text is kept as typed. */
+function lerData(valor: unknown, data1904: boolean): string | undefined {
+  if (typeof valor === "number") {
+    const d = XLSX.SSF.parse_date_code(valor, { date1904: data1904 });
+    if (!d) return undefined;
+    return `${String(d.d).padStart(2, "0")}/${String(d.m).padStart(2, "0")}/${d.y}`;
+  }
+  return String(valor ?? "").trim() || undefined;
+}
+
+/** The client a row of the second layout names, if any. */
+export function lerClienteEmColuna(
+  row: SheetRows[number],
+  colunas: ColunasCliente,
+): (CabecalhoCliente & { temProduto: boolean }) | null {
+  const texto = (col: number) => String(row[col] ?? "").trim();
+
+  // "BRASA -": the dash is what was left of "BRASA - Data da última compra: …"
+  const nomeLido = texto(colunas.nome).replace(new RegExp(`\\s*[${TRACOS}]+$`), "");
+  const dataUltimaCompra =
+    colunas.ultimaCompra === COLUNA_AUSENTE
+      ? undefined
+      : lerData(row[colunas.ultimaCompra], colunas.data1904);
+  const temProduto = texto(colunas.descricao) !== "";
+  // On a row that also sells a product, the code is the product's.
+  const codigo = temProduto ? "" : texto(colunas.codigo);
+
+  // A client without a name still starts a new block: its code stands in for the
+  // name, or its products would go to the client above.
+  const nome = nomeLido || (codigo && dataUltimaCompra ? codigo : "");
+  if (!nome) return null;
+
+  return {
+    codigo,
+    nome,
+    funcionario: ehFuncionario(codigo, nome),
+    campos: {},
+    dataUltimaCompra,
+    coluna: colunas.nome,
+    temProduto,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Period detection (name and content)
 // ---------------------------------------------------------------------------
 
@@ -510,6 +600,8 @@ export interface AbaDescoberta {
   rows: SheetRows;
   /** Column layout detected for this tab */
   colunas: ColumnMap;
+  /** Set only when the tab uses the second layout (client in its own columns) */
+  colunasCliente: ColunasCliente | null;
   mes?: number;
   ano?: number;
   /** Where the period came from */
@@ -630,7 +722,12 @@ export function descobrirAbas(wb: XLSX.WorkBook): DescobertaPlanilha {
     }
 
     const doNome = lerPeriodoDoNome(sheetName);
-    const doConteudo = doNome.mes === undefined ? lerPeriodoDoConteudo(rows) : {};
+    const colunasCliente = detectarColunasCliente(rows, !!wb.Workbook?.WBProps?.date1904);
+    // The last purchase is the client's history, not the month the tab covers.
+    const linhasDoPeriodo = colunasCliente
+      ? rows.map((r) => r?.filter((_, col) => col !== colunasCliente.ultimaCompra))
+      : rows;
+    const doConteudo = doNome.mes === undefined ? lerPeriodoDoConteudo(linhasDoPeriodo) : {};
     const periodo = doNome.mes !== undefined ? doNome : doConteudo;
 
     const origemPeriodo: AbaDescoberta["origemPeriodo"] =
@@ -650,6 +747,7 @@ export function descobrirAbas(wb: XLSX.WorkBook): DescobertaPlanilha {
       nome,
       rows,
       colunas: detectarColunas(rows),
+      colunasCliente,
       mes: periodo.mes,
       ano: periodo.ano,
       origemPeriodo,

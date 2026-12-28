@@ -85,7 +85,8 @@ describe("planilha-modelo", () => {
 
   it("fica disponível para baixar na tela inicial", () => {
     render(<Index />);
-    expect(screen.getByRole("link", { name: "Baixar planilha-modelo" })).toHaveAttribute("download", "modelo-planilha-vendas.xlsx");
+    expect(screen.getByRole("link", { name: /Opção 1/ })).toHaveAttribute("download", "modelo-planilha-vendas.xlsx");
+    expect(screen.getByRole("link", { name: /Opção 2/ })).toHaveAttribute("download", "modelo-planilha-vendas-opcao-2.xlsx");
     expect(screen.queryByRole("button", { name: "Baixar relatório" })).toBeNull();
   });
 });
