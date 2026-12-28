@@ -487,7 +487,7 @@ export function gerarRelatorio(r: AnalysisResult): ArrayBuffer {
 }
 
 /** "relatorio-analise-clientes-maio-a-outubro.xlsx" */
-export function nomeDoRelatorio(r: AnalysisResult): string {
+export function nomeDoRelatorio(r: AnalysisResult, extensao: "xlsx" | "pdf" = "xlsx"): string {
   const { primeiro, ultimo } = r.evolucaoConsolidada;
   const periodo = `${primeiro} a ${ultimo}`
     .normalize("NFD")
@@ -495,5 +495,5 @@ export function nomeDoRelatorio(r: AnalysisResult): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  return `relatorio-analise-clientes-${periodo}.xlsx`;
+  return `relatorio-analise-clientes-${periodo}.${extensao}`;
 }

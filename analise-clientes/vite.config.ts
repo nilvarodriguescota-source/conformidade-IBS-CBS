@@ -7,7 +7,13 @@ export default defineConfig({
   plugins: [react()],
   assetsInclude: ["**/*.xlsx"], // planilha-modelo
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      // Optional parts of jsPDF (HTML and SVG to PDF), not used here
+      html2canvas: path.resolve(__dirname, "./src/lib/vazio.ts"),
+      canvg: path.resolve(__dirname, "./src/lib/vazio.ts"),
+      dompurify: path.resolve(__dirname, "./src/lib/vazio.ts"),
+    },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"],
   },
 });

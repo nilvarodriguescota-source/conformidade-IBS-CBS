@@ -73,7 +73,7 @@ describe("Resumo evolutivo · 3 meses", () => {
     const piorou = screen.getByText("O que piorou").closest("div")!;
 
     expect(within(melhorou).getByText(/Faturamento subiu/)).toBeInTheDocument();
-    expect(within(melhorou).getByText(/comprou pela primeira vez/)).toBeInTheDocument();
+    expect(within(melhorou).getByText(/compraram pela primeira vez/)).toBeInTheDocument();
     // julho caiu contra junho: a janela teve mês de alta e mês de queda
     expect(piorou.textContent).toMatch(/ticket médio|Ticket médio|caiu|queda/i);
   });

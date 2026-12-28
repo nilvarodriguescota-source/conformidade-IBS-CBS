@@ -9,7 +9,10 @@ A tela oferece duas planilhas-modelo para baixar e preencher (a ferramenta recon
 - **Opção 1:** o cliente vem em uma linha própria, `Cliente: CÓDIGO - NOME - Data da última compra: … - Fone: … - Celular: …`.
 - **Opção 2:** o cliente vem em colunas próprias, `cliente` e `última compra`. Não tem telefone, que fica sem informação no levantamento.
 
-Depois do upload, a tela oferece o botão **Baixar relatório**, que gera um Excel com tudo o que a tela mostra, uma aba por assunto (sem os gráficos; os números deles estão nas tabelas).
+Depois do upload, a tela oferece dois relatórios:
+
+- **Baixar relatório em PDF**: documento com capa, gráficos e tabelas, em A4 deitado, pronto para apresentar. As listas longas mostram só as primeiras linhas e avisam quantas ficaram de fora.
+- **Baixar relatório em Excel**: tudo o que a tela mostra, uma aba por assunto (sem os gráficos; os números deles estão nas tabelas).
 
 Esta pasta é independente do sistema de Conformidade IBS/CBS: tem `package.json`, código e testes próprios. Veio do repositório `nilvarodriguescota-source/client-evolution-tracker` (commit `c734d2b`); mudanças feitas lá não chegam aqui sozinhas.
 
@@ -20,6 +23,7 @@ Esta pasta é independente do sistema de Conformidade IBS/CBS: tem `package.json
 - `npm test` roda os testes; `npm run dev` abre a ferramenta em http://localhost:8080.
 - Leitura e cálculo: `src/lib/`. Tela: `src/pages/Index.tsx` e `src/components/`.
 - Relatório em Excel: `src/lib/relatorio-excel.ts`. Informação nova na tela deve entrar nele também. Textos comuns aos dois: `src/lib/apresentacao.ts`.
+- Relatório em PDF: `src/lib/relatorio-pdf.ts`; fontes e imagens em `src/assets/pdf` (fontes geradas por `scripts/fontes-pdf.py`). Para ver as páginas: `PASTA_PDF=/tmp npm test -- relatorio-pdf` grava PDFs de exemplo.
 - Planilhas-modelo: `src/assets/modelo-planilha-vendas.xlsx` e `modelo-planilha-vendas-opcao-2.xlsx`. Para trocar, substitua o arquivo (só com dados fictícios) e rode `npm run gerar`.
 - A biblioteca `xlsx` é o `xlsx-js-style`: a mesma SheetJS 0.18.5, com cores e fontes na gravação.
 - Dados de clientes não entram neste repositório: planilhas e PDFs são ignorados pelo Git.

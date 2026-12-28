@@ -87,16 +87,16 @@ export function destaques(result: AnalysisResult): { positivos: string[]; negati
   }
 
   if (e.novosNoPeriodo > 0) {
-    positivos.push(`${e.novosNoPeriodo} cliente${e.novosNoPeriodo > 1 ? "s" : ""} comprou pela primeira vez ao longo do período.`);
+    positivos.push(`${e.novosNoPeriodo} cliente${e.novosNoPeriodo > 1 ? "s compraram" : " comprou"} pela primeira vez ao longo do período.`);
   }
   if (e.perdidosNoPeriodo > 0) {
-    negativos.push(`${e.perdidosNoPeriodo} cliente${e.perdidosNoPeriodo > 1 ? "s" : ""} está há 2 meses ou mais sem comprar.`);
+    negativos.push(`${e.perdidosNoPeriodo} cliente${e.perdidosNoPeriodo > 1 ? "s estão" : " está"} há 2 meses ou mais sem comprar.`);
   }
   if (result.carteira.frequenciaReduzida.length > 0) {
-    negativos.push(`${result.carteira.frequenciaReduzida.length} cliente${result.carteira.frequenciaReduzida.length > 1 ? "s" : ""} deixou de comprar no último mês — recuperável.`);
+    negativos.push(`${result.carteira.frequenciaReduzida.length} cliente${result.carteira.frequenciaReduzida.length > 1 ? "s deixaram" : " deixou"} de comprar no último mês — recuperável.`);
   }
   if (e.clientesRecorrentes > 0) {
-    positivos.push(`${e.clientesRecorrentes} cliente${e.clientesRecorrentes > 1 ? "s" : ""} comprou em todos os ${e.meses} meses.`);
+    positivos.push(`${e.clientesRecorrentes} cliente${e.clientesRecorrentes > 1 ? "s compraram" : " comprou"} em todos os ${e.meses} meses.`);
   }
   if (e.taxaRetencaoMedia !== null) {
     empurrar(
