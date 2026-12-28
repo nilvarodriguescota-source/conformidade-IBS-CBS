@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+
+# Dados de clientes
+*.xlsx
+*.xls
+*.csv
+*.pdf
