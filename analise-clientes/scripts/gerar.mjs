@@ -7,7 +7,7 @@ import { build } from "vite";
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(raiz); // o Tailwind procura as classes a partir da pasta atual
-const { output } = await build({ root: raiz, logLevel: "warn", build: { write: false, chunkSizeWarningLimit: 2000, assetsInlineLimit: 1024 * 1024 } });
+const { output } = await build({ root: raiz, logLevel: "warn", build: { write: false, rollupOptions: { output: { inlineDynamicImports: true } }, chunkSizeWarningLimit: 2000, assetsInlineLimit: 1024 * 1024 } });
 
 const scripts = output.filter((a) => a.type === "chunk");
 const estilos = output.filter((a) => a.fileName.endsWith(".css"));
