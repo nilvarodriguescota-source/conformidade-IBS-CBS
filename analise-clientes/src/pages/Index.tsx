@@ -77,7 +77,8 @@ const Index = () => {
               Colunas esperadas: Código, Descrição, UN, Qtd. venda, Preço médio venda, Venda bruta
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Os clientes devem estar separados por linhas de cabeçalho no formato "Cliente: CÓDIGO - NOME - ..."
+              Os clientes podem vir em linhas de cabeçalho no formato "Cliente: CÓDIGO - NOME - ..." (opção 1)
+              ou em colunas próprias, "cliente" e "última compra" (opção 2)
             </p>
             <BaixarModelo />
           </div>

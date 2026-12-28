@@ -2,6 +2,7 @@ import {
   descobrirAbas,
   lerPastaDeTrabalho,
   lerCabecalhoCliente,
+  lerClienteEmColuna,
   lerCabecalhoProdutos,
   lerPeriodoDoNome,
   normalizarTexto,
@@ -580,7 +581,7 @@ function ehSomaDoCliente(
  * units sold are the sum of the "Qtd. venda" column of those same rows.
  */
 function parsePeriod(aba: AbaDescoberta): PeriodData {
-  const { rows, nome } = aba;
+  const { rows, nome, colunasCliente } = aba;
 
   const validator = new ExcelValidator(nome);
   const clientes = new Map<string, ClientData>();
@@ -628,7 +629,19 @@ function parsePeriod(aba: AbaDescoberta): PeriodData {
     }
 
     // ---- Client header (any column, any casing, any dash) --------------------
-    const cliente = lerCabecalhoCliente(row);
+    // Second layout: the client comes in columns of its own. A total typed in the
+    // client column is not a client, and a client repeated on its own sale rows
+    // does not start another block.
+    const emColuna = colunasCliente ? lerClienteEmColuna(row, colunasCliente) : null;
+    const repetido: boolean =
+      !!emColuna?.temProduto &&
+      !!currentClient &&
+      normalizarTexto(emColuna.nome) === normalizarTexto(currentClient.nome);
+    const cliente = colunasCliente
+      ? emColuna && !repetido && !ehRotulo(emColuna.nome)
+        ? emColuna
+        : null
+      : lerCabecalhoCliente(row);
     if (cliente) {
       emTotais = false;
       const { codigo: codigoCliente, nome: nomeCliente, coluna } = cliente;
@@ -686,7 +699,8 @@ function parsePeriod(aba: AbaDescoberta): PeriodData {
         clientes.set(chave, currentClient);
         blocos.set(currentClient, [{ valores: [], qtds: [], linha: excelRow }]);
       }
-      continue;
+      // Second layout only: client and product typed on the same row.
+      if (!emColuna?.temProduto) continue;
     }
 
     const codigo = texto(row, colunas.codigo);

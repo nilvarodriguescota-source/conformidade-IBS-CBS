@@ -8,5 +8,6 @@ dist/
 *.csv
 *.pdf
 
-# Planilha-modelo publicada no site (só dados fictícios)
+# Planilhas-modelo publicadas no site (só dados fictícios)
 !src/assets/modelo-planilha-vendas.xlsx
+!src/assets/modelo-planilha-vendas-opcao-2.xlsx
