@@ -13,7 +13,8 @@ import {
   type Financeiro,
   type ResultadoPrecificacao,
 } from "../servicos/precificacao.js";
-import { $, $$, esc } from "../ui/comum.js";
+import type { DadosRelatorio } from "../ui/relatorio-precificacao.js";
+import { $, $$, aguardar, esc } from "../ui/comum.js";
 
 type Modo = "preco" | "margem";
 
@@ -75,7 +76,8 @@ const CORES: Record<string, string> = {
   margem: "var(--ok-claro)",
 };
 
-function desenharComposicao(r: ResultadoPrecificacao): void {
+/** Partes do preço de venda; null quando alguma é negativa (sem gráfico de composição). */
+function partesDoPreco(r: ResultadoPrecificacao): { chave: string; rotulo: string; valor: number }[] | null {
   const v = Object.fromEntries(r.linhas.map((l) => [l.chave, l.valor]));
   const base = r.precoVendaReal;
   const partes = [
@@ -84,10 +86,14 @@ function desenharComposicao(r: ResultadoPrecificacao): void {
     { chave: "variaveis", rotulo: "Comissão, frete e outros", valor: -(v.comissao! + v.frete! + v.outros!) },
     { chave: "margem", rotulo: "Margem de contribuição", valor: r.margem },
   ];
-  const bloco = $("[data-composicao]")!;
-  const valido = base > 0 && partes.every((p) => p.valor >= -1e-9);
-  bloco.hidden = !valido;
-  if (!valido) return;
+  return base > 0 && partes.every((p) => p.valor >= -1e-9) ? partes : null;
+}
+
+function desenharComposicao(r: ResultadoPrecificacao): void {
+  const base = r.precoVendaReal;
+  const partes = partesDoPreco(r);
+  $("[data-composicao]")!.hidden = !partes;
+  if (!partes) return;
   $("[data-barra]")!.innerHTML = partes
     .filter((p) => p.valor > 1e-9)
     .map((p) => `<span style="flex-grow:${p.valor / base};background:${CORES[p.chave]}" title="${esc(p.rotulo)}: ${pct.format(p.valor / base)}"></span>`)
@@ -100,12 +106,32 @@ function desenharComposicao(r: ResultadoPrecificacao): void {
     .join("");
 }
 
+/** Resultado que está na tela, para o relatório em PDF (null enquanto houver erro nos campos). */
+let ultimo: ResultadoPrecificacao | null = null;
+
+function definirUltimo(r: ResultadoPrecificacao | null): void {
+  ultimo = r;
+  const botao = $<HTMLButtonElement>("[data-pdf]");
+  if (botao && !botao.dataset.textoOriginal) botao.disabled = !r;
+}
+
 function limparResultados(): void {
+  definirUltimo(null);
   for (const n of ["precoVenda", "margem", "margemPct", "precoNotaFiscal", "cbs", "markup", "margemTabela", "margemPctTabela", "cbsTabela", "precoNotaTabela"])
     saida(n, "—");
   $("[data-linhas]")!.innerHTML = "";
   $("[data-composicao]")!.hidden = true;
   $("[data-usar]")!.hidden = true;
+}
+
+/** Linhas da formação de preços como aparecem na tela e no PDF. */
+function linhasVisiveis(r: ResultadoPrecificacao, temPrazo: boolean): { rotulo: string; valor: number }[] {
+  return r.linhas
+    .filter((l) => Math.abs(l.valor) >= 0.005 || ["preco", "custo", "creditoIcms", "debitoIcms"].includes(l.chave))
+    .map((l) => ({
+      valor: l.valor,
+      rotulo: temPrazo && l.chave === "preco" ? "Preço de venda (valor presente)" : temPrazo && l.chave === "custo" ? "Custo da mercadoria (valor presente)" : l.rotulo,
+    }));
 }
 
 function calcular(): void {
@@ -159,6 +185,7 @@ function calcular(): void {
     }
   }
   mostrarErro(null);
+  definirUltimo(r);
 
   saida("precoVenda", reais(r.precoVenda));
   saida("margem", reais(r.margem));
@@ -173,12 +200,8 @@ function calcular(): void {
   painel.classList.toggle("margem-negativa", r.margem < -0.005);
 
   const temPrazo = fin.prazoRecebimento > 0 || fin.prazoPagamento > 0;
-  $("[data-linhas]")!.innerHTML = r.linhas
-    .filter((l) => Math.abs(l.valor) >= 0.005 || ["preco", "custo", "creditoIcms", "debitoIcms"].includes(l.chave))
-    .map((l) => {
-      const rotulo = temPrazo && l.chave === "preco" ? "Preço de venda (valor presente)" : temPrazo && l.chave === "custo" ? "Custo da mercadoria (valor presente)" : l.rotulo;
-      return `<tr class="${l.valor < 0 ? "saida" : "entrada"}"><th scope="row">${esc(rotulo)}</th><td>${reais(l.valor)}</td></tr>`;
-    })
+  $("[data-linhas]")!.innerHTML = linhasVisiveis(r, temPrazo)
+    .map((l) => `<tr class="${l.valor < 0 ? "saida" : "entrada"}"><th scope="row">${esc(l.rotulo)}</th><td>${reais(l.valor)}</td></tr>`)
     .join("");
   desenharComposicao(r);
 
@@ -190,6 +213,77 @@ function calcular(): void {
     modo === "preco"
       ? `Simular outra margem a partir deste custo <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg>`
       : `Conferir este preço na aba "Encontrar a margem atual" <svg class="i i-sm i-seta" aria-hidden="true"><use href="#i-seta"/></svg>`;
+}
+
+/** Relatório em PDF do cálculo que está na tela (o gerador só é baixado no primeiro clique). */
+async function gerarPdf(botao: HTMLButtonElement): Promise<void> {
+  const r = ultimo;
+  if (!r) return;
+  const prazo = { recebimento: valor("prazoRecebimento"), pagamento: valor("prazoPagamento") };
+  const temPrazo = prazo.recebimento > 0 || prazo.pagamento > 0;
+  const porcento = (nome: string) => pct.format(valor(nome) / 100);
+  const dados: DadosRelatorio = {
+    modo,
+    produto: (form.elements.namedItem("nome") as HTMLInputElement).value.trim(),
+    destaques: [
+      { rotulo: modo === "preco" ? "Preço de venda" : "Preço de venda calculado", valor: reais(r.precoVenda) },
+      { rotulo: "Margem de contribuição", valor: reais(r.margem) },
+      { rotulo: modo === "preco" ? "Margem de contribuição (%)" : "Margem objetivada (%)", valor: pct.format(r.margemPct) },
+    ],
+    notaFiscal: [
+      { rotulo: "Preço na nota fiscal", valor: reais(r.precoNotaFiscal) },
+      { rotulo: "CBS por fora", valor: reais(r.cbs) },
+      { rotulo: "Markup", valor: r.markup > 0 ? `${decimal(4).format(r.markup)}×` : "—" },
+    ],
+    composicao: (partesDoPreco(r) ?? []).map((p) => ({
+      chave: p.chave,
+      rotulo: p.rotulo,
+      parte: p.valor / r.precoVendaReal,
+      pct: pct.format(p.valor / r.precoVendaReal),
+      valor: reais(p.valor),
+    })),
+    linhas: linhasVisiveis(r, temPrazo).map((l) => ({ rotulo: l.rotulo, valor: reais(l.valor) })),
+    totais: [
+      { rotulo: "Margem de contribuição", valor: reais(r.margem) },
+      { rotulo: "% margem de contribuição", valor: pct.format(r.margemPct) },
+      { rotulo: "CBS (por fora, não entra na margem)", valor: reais(r.cbs) },
+      { rotulo: "Preço na nota fiscal", valor: reais(r.precoNotaFiscal) },
+    ],
+    informados: [
+      modo === "preco" ? { rotulo: "Preço de venda", valor: reais(valor("precoVenda")) } : { rotulo: "Margem desejada", valor: porcento("margemDesejada") },
+      { rotulo: "Custo da mercadoria", valor: reais(valor("custo")) },
+      { rotulo: "Crédito de ICMS", valor: porcento("creditoIcms") },
+      { rotulo: "Débito de ICMS", valor: porcento("debitoIcms") },
+      { rotulo: "CBS", valor: porcento("cbs") },
+      { rotulo: "PIS", valor: porcento("pis") },
+      { rotulo: "COFINS", valor: porcento("cofins") },
+      { rotulo: "IRPJ", valor: porcento("irpj") },
+      { rotulo: "CSLL", valor: porcento("csll") },
+      { rotulo: "Comissão", valor: porcento("comissao") },
+      { rotulo: "Frete de venda", valor: porcento("frete") },
+      { rotulo: "Outros custos variáveis", valor: porcento("outros") },
+      ...(temPrazo
+        ? [
+            { rotulo: "Custo financeiro mensal", valor: porcento("custoMensal") },
+            { rotulo: "Prazo de recebimento", valor: `${prazo.recebimento} dias` },
+            { rotulo: "Prazo de pagamento", valor: `${prazo.pagamento} dias` },
+          ]
+        : []),
+    ],
+  };
+  const falha = $("[data-pdf-erro]")!;
+  falha.hidden = true;
+  aguardar(botao, true, "Gerando o PDF...");
+  try {
+    const { baixarRelatorio } = await import("../ui/relatorio-precificacao.js");
+    await baixarRelatorio(dados);
+  } catch (e) {
+    console.error(e);
+    falha.hidden = false;
+  } finally {
+    aguardar(botao, false);
+    definirUltimo(ultimo);
+  }
 }
 
 function guardar(): void {
@@ -260,4 +354,5 @@ $("[data-usar]")!.addEventListener("click", (e) => {
   definirModo(modo === "preco" ? "margem" : "preco");
   $("#calculadora")!.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+$("[data-pdf]")!.addEventListener("click", (e) => void gerarPdf(e.currentTarget as HTMLButtonElement));
 definirModo(modo);

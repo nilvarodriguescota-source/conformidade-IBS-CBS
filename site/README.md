@@ -21,11 +21,12 @@ Visitante → ibs-cbs.html (página da ferramenta) → Planos → "Assinar" → 
 
 | Endereço | Arquivo-fonte | Papel |
 | --- | --- | --- |
-| `/` | `html/index.html` + `paginas/empresa.ts` | Site institucional da Sabores Estratégicos: empresa, soluções, ferramentas, conteúdos e contato |
+| `/` | `html/index.html` + `paginas/home.ts` | Site institucional da Sabores Estratégicos: empresa, soluções, ferramentas, conteúdos e contato |
 | `/consultoria` | `html/consultoria.html` + `paginas/empresa.ts` | Soluções de consultoria, na identidade do "cartão com paleta orgânica" (Instrument Serif + Outfit, terracota e creme) |
+| `/ferramenta-precificacao`, `/ferramenta-analise-clientes`, `/ferramenta-diagnostico` | `html/ferramenta-*.html` + `paginas/ferramenta-planos.ts` | Apresentação, exemplos e planos de cada ferramenta (é para cá que o menu leva); "Acessar a ferramenta" abre a ferramenta, que continua livre |
 | `/ferramenta-ibs-cbs` | `html/ferramenta-ibs-cbs.html` + `paginas/empresa.ts` | Apresentação e acesso da ferramenta ("Acessar Ferramenta" → sistema) |
 | `/precificacao` | `html/precificacao.html` + `paginas/precificacao.ts` (cálculos em `servicos/precificacao.ts`) | Ferramenta Precificação (menu Ferramentas), aberta a todos: aba 1 parte do preço de venda e mostra a margem de contribuição; aba 2 parte da margem desejada e calcula o preço. Mesmas fórmulas da planilha "Formação de Preços – RTC" (CBS por fora, ICMS sobre a CBS) |
-| `/diagnostico` | `html/diagnostico.html`, **gerado** por `../diagnostico-tributario` (`npm run gerar` lá; não editar à mão) | Ferramenta Diagnóstico Tributário (menu Ferramentas → Diagnóstico Empresarial), aberta a todos: compara os regimes de 2027 e gera o relatório em PDF. Código e testes próprios, separados do IBS/CBS |
+| `/diagnostico` | `html/diagnostico.html`, **gerado** por `../diagnostico-tributario` (`npm run gerar` lá; não editar à mão) | Ferramenta Diagnóstico Tributário (menu Ferramentas → Diagnóstico Tributário), aberta a todos: compara os regimes de 2027 e gera o relatório em PDF. Código e testes próprios, separados do IBS/CBS |
 | `/analise-clientes` | `html/analise-clientes.html`, **gerado** por `../analise-clientes` (`npm run gerar` lá; não editar à mão) | Ferramenta Análise de Clientes (menu Ferramentas → Análise de Clientes), acesso livre |
 | `/ibs-cbs` | `html/ibs-cbs.html` + `paginas/inicio.ts` | Página de venda da ferramenta: problema, risco, solução, demonstração, o que você descobre, diferenciais, público, exemplo de análise, planos, quem está por trás, FAQ |
 | `/entrar` | `html/entrar.html` + `paginas/entrar.ts` | Login (volta para `?voltar=` ou para a área do cliente) |
@@ -44,6 +45,8 @@ site/
   config/          ← o que o negócio edita
     produto.ts       nome, contatos, razão social (null = "a definir" na tela)
     planos.ts        planos, preços, XMLs por mês, recursos, links da Kiwify
+    planos-ferramentas.ts  planos da Precificação, Análise de Clientes e Diagnóstico (link null = contratação por e-mail)
+    vitrine.ts       vídeos, comentários do Instagram e logos de clientes (só material real e autorizado)
     integracoes.ts   endereço e chave pública do Supabase, endereço do site
     treinamento.ts   aulas em vídeo (links do YouTube) da aba Treinamento
   servicos/        ← regras de conta, sem nada de tela
@@ -59,7 +62,7 @@ site/
   estilos/         ← tokens.css (cores e fontes), base, componentes e um CSS por página
   html/            ← páginas; html/partes/ tem cabeçalhos (cabecalho-empresa: menu institucional com
                      o suspenso Ferramentas; cabecalho-site: página da ferramenta), rodapés, ícones e painéis
-  imagens/, fontes/
+  imagens/, fontes/   (imagens/demonstracoes: prints das ferramentas, sem nomes de clientes nem de produtos)
 ```
 
 `scripts/build-site.mjs` monta tudo em `public/` (chamado por `scripts/build-web.mjs`,
@@ -77,6 +80,7 @@ npm run site:tipos   # checagem de tipos do código do site
 
 ## Editar sem programar
 
+- **Versão mostrada na tela "Análise atual" do sistema:** `src/versao.ts`.
 - **Preços, limites e recursos:** `config/planos.ts`. `xmlsPorMes` é o limite de XMLs de venda
   por mês de cada plano (o webhook grava na assinatura; depois de mudar, publique de novo a função
   do Supabase). `valoresIlustrativos: true` volta a mostrar o aviso de pré-lançamento acima dos planos.

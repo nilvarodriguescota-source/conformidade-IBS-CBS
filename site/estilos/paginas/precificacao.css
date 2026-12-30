@@ -148,3 +148,12 @@
   .p-legenda{grid-template-columns:1fr}
   .p-bloco{padding:20px 18px 6px}
 }
+
+/* ---------- Relatório em PDF e explicação dos campos ---------- */
+.p-pdf{display:grid;gap:10px;margin-top:22px;text-align:center}
+.p-pdf p{margin:0;font-size:13.5px;color:var(--noite-texto-2)}
+.p-pdf .p-pdf-erro{color:var(--ouro-300);font-weight:600}
+.p-campos{display:grid;gap:14px;margin:18px 0 4px;font-size:14px;line-height:1.55}
+.p-campos div{padding-top:12px;border-top:1px solid var(--linha)}
+.p-campos dt{font-weight:700;color:var(--verde-900)}
+.p-campos dd{margin:2px 0 0;color:var(--texto-2)}

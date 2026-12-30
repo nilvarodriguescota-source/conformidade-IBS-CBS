@@ -1,5 +1,6 @@
 /* Página inicial da Sabores Estratégicos (index.html) */
 @import "../empresa-comum.css";
+@import "../vitrine.css";
 
 /* =========================== HERO =========================== */
 .e-hero{position:relative;overflow:hidden;padding:calc(var(--altura-topo) + clamp(48px,8vh,96px)) 0 clamp(96px,12vw,160px);
@@ -60,12 +61,24 @@
 .e-retrato figcaption strong{display:block;font-family:var(--serif);font-size:24px;color:var(--verde-900)}
 .e-retrato figcaption span{font-size:13.5px;color:var(--texto-3)}
 
+.e-empresa-larga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.e-empresa-larga .e-valores{margin-top:0}
+.e-trajetoria{display:grid;gap:0;margin-top:32px}
+.e-trajetoria li{position:relative;padding:0 0 22px 28px}
+.e-trajetoria li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--ouro-500)}
+.e-trajetoria li:not(:last-child)::after{content:"";position:absolute;left:4px;top:22px;bottom:-6px;width:1px;background:var(--linha-2)}
+.e-trajetoria strong{display:block;font-family:var(--serif);font-size:23px;line-height:1.15;color:var(--verde-900)}
+.e-trajetoria span{display:block;margin-top:4px;font-size:15.5px;line-height:1.6;color:var(--texto-2)}
+.e-formacao-titulo{margin-top:14px;font-size:24px}
+.e-formacao-titulo+.v-lista{margin-top:12px}
+
 /* =========================== SOLUÇÕES =========================== */
 .e-solucoes{background:linear-gradient(180deg,transparent,var(--papel-2) 30%,var(--papel-2) 70%,transparent)}
-/* 3 cards de consultoria na primeira linha e as ferramentas, mais largas, na segunda */
 .e-cartoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .e-cartoes>.e-cartao{grid-column:span 2}
-.e-cartoes>.e-cartao-ferramenta{grid-column:span 3}
+.e-cartoes.ferramentas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.e-cartoes.ferramentas>.e-cartao{grid-column:auto}
+.e-preco{margin-bottom:14px;font-size:15px;font-weight:700;color:var(--noite-texto)}
 .e-cartao{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border:1px solid var(--linha);border-radius:var(--r-xl);background:var(--superficie);box-shadow:var(--sombra-2);
   transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
 .e-cartao:hover{transform:translateY(-4px);box-shadow:var(--sombra-3);border-color:var(--ouro-300)}
@@ -85,17 +98,6 @@
 
 /* =========================== FERRAMENTAS =========================== */
 .e-ferramentas{background:var(--grao-claro),var(--grad-noite);border-radius:clamp(28px,4vw,56px);margin:0 clamp(8px,1.5vw,20px)}
-.e-ferramentas-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}
-.e-ferramentas .lead{margin-bottom:34px}
-.e-ferramentas-acoes{display:flex;flex-wrap:wrap;gap:12px}
-.e-trilha{position:relative;display:grid;gap:14px;counter-reset:t}
-.e-trilha::before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:1px;background:linear-gradient(var(--ouro-500),rgba(201,174,124,.15))}
-.e-trilha li{position:relative;display:flex;align-items:center;gap:18px;padding:14px 18px 14px 12px;border:1px solid var(--noite-linha);border-radius:var(--r-lg);background:rgba(244,238,226,.03)}
-.e-trilha-n{display:grid;place-items:center;flex:none;width:32px;height:32px;margin-left:-2px;border-radius:50%;background:var(--noite-3);border:1px solid var(--ouro-600);font-size:13px;font-weight:800;color:var(--ouro-300)}
-.e-trilha strong{display:block;font-family:var(--serif);font-size:22px;line-height:1.1;color:var(--noite-texto)}
-.e-trilha small{display:block;margin-top:2px;font-size:13px;color:var(--noite-texto-3)}
-.e-trilha li.atual{border-color:rgba(201,174,124,.55);background:rgba(201,174,124,.08);box-shadow:var(--brilho-ouro)}
-.e-trilha li.atual .e-trilha-n{background:var(--grad-ouro);color:var(--verde-950);border-color:transparent}
 
 /* =========================== CONTEÚDOS =========================== */
 .e-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -105,7 +107,7 @@
 .e-tema h3{flex:1;font-size:26px;line-height:1.12}
 
 /* Livro à venda na Amazon */
-.e-livro{display:grid;grid-template-columns:clamp(200px,24vw,300px) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,80px);margin-top:32px;padding:clamp(28px,5vw,60px);border-radius:var(--r-xl);background:var(--grao-claro),var(--grad-noite);box-shadow:var(--sombra-noite);color:var(--noite-texto-2)}
+.e-livro{display:grid;grid-template-columns:clamp(200px,24vw,300px) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,80px);margin-bottom:32px;padding:clamp(28px,5vw,60px);border-radius:var(--r-xl);background:var(--grao-claro),var(--grad-noite);box-shadow:var(--sombra-noite);color:var(--noite-texto-2)}
 .e-livro-capa img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 0 0 1px var(--noite-linha-2),0 30px 60px -20px rgba(0,0,0,.8)}
 .e-livro h3{margin-bottom:12px;font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--noite-texto)}
 .e-livro h3 em{color:var(--ouro-300)}
@@ -128,11 +130,12 @@
 /* =========================== RESPONSIVO =========================== */
 @media (max-width:1180px){
   .e-cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .e-cartoes>.e-cartao,.e-cartoes>.e-cartao-ferramenta{grid-column:auto}
+  .e-cartoes.ferramentas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .e-cartoes>.e-cartao{grid-column:auto}
   .e-cartoes>.e-cartao:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (max-width:980px){
-  .e-hero-grade,.e-empresa-grade,.e-ferramentas-grade,.e-contato-caixa{grid-template-columns:1fr}
+  .e-hero-grade,.e-empresa-grade,.e-empresa-larga,.e-contato-caixa{grid-template-columns:minmax(0,1fr)}
   .e-hero-visual{min-height:400px;max-width:560px;width:100%;margin:0 auto}
   .e-temas{grid-template-columns:1fr}
   .e-tema{min-height:0}
@@ -141,9 +144,11 @@
   .e-livro{grid-template-columns:minmax(0,1fr)}
   .e-livro-capa{width:min(220px,70%)}
   .e-livro-lista{grid-template-columns:1fr}
-  .e-cartoes,.e-valores{grid-template-columns:1fr}
+  .e-cartoes,.e-cartoes.ferramentas,.e-valores{grid-template-columns:1fr}
   .e-cartoes>.e-cartao:last-child:nth-child(odd){grid-column:auto}
   .e-hero-ctas .btn{width:100%}
+  .e-hero-ctas .btn,.e-contato-canais .btn{padding-inline:18px;gap:8px}
+  .e-contato-canais,.e-hero-texto{min-width:0}
   .e-hero-visual{min-height:360px}
   .e-flutuante{padding:9px 12px 9px 9px}
   .e-flutuante b{font-size:16px}

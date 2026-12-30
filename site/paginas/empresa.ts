@@ -52,7 +52,7 @@ function destacarFerramentaAtual(): void {
   if (!pagina) return;
   for (const seletor of [".menu-suspenso-painel .ferramenta-item", ".menu-movel-grupo a.sub"]) {
     const itens = $$<HTMLAnchorElement>(seletor);
-    const atual = itens.find((a) => a.getAttribute("href") === `${pagina}.html`);
+    const atual = itens.find((a) => [`${pagina}.html`, `ferramenta-${pagina}.html`].includes(a.getAttribute("href") ?? ""));
     if (atual) for (const a of itens) a.classList.toggle("destaque", a === atual);
   }
 }

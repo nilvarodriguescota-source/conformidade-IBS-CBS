@@ -49,6 +49,8 @@ export async function construirSite({ raiz, pub }) {
     legalComments: "none",
     logLevel: "warning",
     chunkNames: "comum-[hash]",
+    // Recursos opcionais do jsPDF que o relatório da Precificação não usa
+    external: ["html2canvas", "dompurify", "canvg"],
     define: definicoesPublicas(),
   });
 

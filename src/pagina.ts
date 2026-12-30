@@ -1,3 +1,5 @@
+import { VERSAO_SISTEMA } from "./versao.js";
+
 /** HTML da aplicação. `cabecalhoExtra` entra antes dos scripts (a versão web injeta ali o navegador.js). */
 export function paginaHtml(cabecalhoExtra = ""): string {
   return `<!DOCTYPE html>
@@ -127,7 +129,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer
 /* ---------- Análise atual ---------- */
 .painel-analise{position:relative;overflow:hidden;padding:30px 32px}
 .painel-analise::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--verde-700),var(--ouro-500))}
-.estado-analise{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--verde-100);border-radius:10px;background:var(--verde-50);font-size:14.5px;font-weight:600;color:var(--verde-900)}
+.versao-sistema{float:right;max-width:320px;margin:0 0 14px 24px;text-align:right;font-size:13px;line-height:1.4;color:var(--texto-2)}
+.versao-sistema strong{color:var(--verde-900)}
+.versao-sistema span::before{content:" · "}
+.versao-sistema small{display:block;font-size:12px;color:var(--texto-3)}
+.estado-analise{clear:both;display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--verde-100);border-radius:10px;background:var(--verde-50);font-size:14.5px;font-weight:600;color:var(--verde-900)}
 .estado-analise::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--ouro-500);box-shadow:0 0 0 4px var(--ouro-100)}
 .upload{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
 .upload-zona{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:178px;padding:26px 22px;text-align:center;border:1.5px dashed var(--ouro-400);border-radius:14px;background:linear-gradient(180deg,var(--ouro-50),var(--superficie));cursor:pointer;transition:border-color .15s,background-color .15s,box-shadow .15s}
@@ -505,6 +511,7 @@ details>summary:hover{color:var(--verde-900)}
  .card{box-shadow:none}
  .item-res{box-shadow:none}
 }
+@media (max-width:640px){.versao-sistema{float:none;max-width:none;margin:0 0 12px;text-align:left}}
 </style>
 </head>
 <body>
@@ -538,6 +545,7 @@ ${cabecalhoExtra ? '<a class="voltar-site" href="index.html" target="_top">Volta
 
 <section id="importar" class="tela active">
 <div class="card painel-analise">
+<div class="versao-sistema"><strong>Versão ${VERSAO_SISTEMA.numero}</strong><span>Revisão de ${VERSAO_SISTEMA.revisao}</span><small>${VERSAO_SISTEMA.resumo}</small></div>
 <h2>Análise atual</h2>
 <p id="resumoAnalise" class="estado-analise">Carregando...</p>
 <div class="upload">

@@ -39,27 +39,27 @@ export const produto = {
     /** Especialidade em uma linha. */
     especialidade: "Consultora em gestão e negócios para o setor de alimentação: administração, finanças, gestão tributária e processos de padarias, cafeterias, indústrias de alimentos e distribuidoras." as string | null,
     /** Experiência em até duas frases. Os "+20 anos" estão em `destaque`; se ele sair, volte com eles para cá. */
-    experiencia: "Oito anos como diretora-geral em indústria de alimentos, no comando de operação, equipe e resultado." as string | null,
+    experiencia: "De 2012 a 2019, diretora em indústria de alimentos, à frente de contabilidade, fiscal, pessoas, financeiro, compras, estoque, expedição e produção." as string | null,
     /** Por que a análise existe, em uma ou duas frases. */
     motivo: "O Conformidade IBS/CBS nasceu da necessidade de transformar a complexidade da Reforma Tributária em uma análise prática: identificar o que está correto, o que precisa ser revisado e onde pode haver imposto calculado a mais." as string | null,
     /** Caminho da foto (retrato 4:5) dentro de site/imagens/, ex.: "site/imagens/nilva.jpg". */
     foto: "site/imagens/nilva-rodrigues.webp" as string | null,
     /** Número em destaque sobre a foto; sem foto, não aparece. */
     destaque: { valor: "+20 anos", texto: "de gestão no setor alimentício" } as { valor: string; texto: string } | null,
-    /** Formação, na ordem em que aparece; `destaque` marca o curso ligado à análise. */
+    /** Formação, na ordem em que aparece; `destaque` marca o curso ligado à análise; `emCurso`, o que ainda não terminou (apague ao concluir). */
     formacao: [
-      { curso: "Reforma Tributária do Consumo", nivel: "MBA", destaque: true },
+      { curso: "Reforma Tributária do Consumo", nivel: "MBA", destaque: true, emCurso: "conclusão prevista para fevereiro de 2027" },
       { curso: "Ciências Contábeis", nivel: "Graduação" },
       { curso: "Finanças e Controladoria", nivel: "MBA" },
       { curso: "Planejamento Estratégico e Custos", nivel: "Pós-graduação" },
       { curso: "Engenharia de Produção", nivel: "Pós-graduação" },
       { curso: "Análise e Auditoria Trabalhista", nivel: "Especialização" },
       { curso: "Auditoria e Perícia Previdenciária Trabalhista", nivel: "Extensão" },
-    ] as { curso: string; nivel: string; destaque?: boolean }[],
+    ] as { curso: string; nivel: string; destaque?: boolean; emCurso?: string }[],
     /** Frase da responsável, exibida abaixo da foto. */
     citacao: "Gestão boa não é a mais complexa. É a que o dono consegue acompanhar todos os dias." as string | null,
     /** Região de atendimento, como no cartão (fica junto dos contatos). */
-    local: "Florianópolis e região" as string | null,
+    local: "Florianópolis e região · todo o Brasil on-line" as string | null,
     /** Endereços completos; os vazios não aparecem. */
     linkedin: "https://www.linkedin.com/in/nilva-rodrigues-bb845122/" as string | null,
     site: "https://saboresestrategicos.com.br" as string | null,

@@ -35,7 +35,7 @@
       <div class="hero-caminho" data-revelar>
         <a class="hero-voltar" href="index.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-seta-esq"/></svg>Voltar à página principal</a>
         <nav class="hero-trilha" aria-label="Você está em">
-          <a href="index.html">Sabores Estratégicos</a><span aria-hidden="true">/</span><a href="ferramenta-ibs-cbs.html">Ferramentas</a><span aria-hidden="true">/</span><span aria-current="page">Conformidade IBS/CBS</span>
+          <a href="index.html">Sabores Estratégicos</a><span aria-hidden="true">/</span><a href="index.html#ferramentas">Ferramentas</a><span aria-hidden="true">/</span><span aria-current="page">Conformidade IBS/CBS</span>
         </nav>
       </div>
       <a class="hero-selo" href="#risco" data-revelar>
@@ -49,6 +49,7 @@
         <a class="btn btn-ouro btn-grande" href="#planos">Conferir minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
         <a class="btn btn-fantasma btn-grande" href="#exemplo">Ver um exemplo</a>
       </div>
+      <p class="v-hero-nota" data-revelar style="--atraso:.28s">Já é cliente? <a href="sistema.html">Acessar a ferramenta</a></p>
       <ul class="hero-provas" data-revelar style="--atraso:.32s">
         <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Notas NF-e e NFC-e</li>
         <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Até 10.000 notas por envio</li>
@@ -82,15 +83,15 @@
               <div class="mini-painel rosca">
                 <small>Conformidade</small>
                 <div class="rosca-grafico">
-                  <svg viewBox="0 0 120 120"><circle class="trilho" cx="60" cy="60" r="46"/><circle class="arco ok" cx="60" cy="60" r="46" pathLength="100" style="--fatia:93;--inicio:0"/><circle class="arco pend" cx="60" cy="60" r="46" pathLength="100" style="--fatia:7;--inicio:93"/></svg>
+                  <svg viewBox="0 0 120 120"><circle class="trilho" cx="60" cy="60" r="46"/><circle class="arco ok" cx="60" cy="60" r="46" pathLength="100" style="--fatia:84;--inicio:0"/><circle class="arco eco" cx="60" cy="60" r="46" pathLength="100" style="--fatia:9;--inicio:84"/><circle class="arco pend" cx="60" cy="60" r="46" pathLength="100" style="--fatia:7;--inicio:93"/></svg>
                 </div>
               </div>
               <div class="mini-painel barras">
                 <small>Resultados apurados</small>
                 <div class="barras-grafico">
-                  <span style="--h:92%" class="ok"></span><span style="--h:22%" class="pend"></span><span style="--h:4%" class="neutro"></span>
+                  <span style="--h:92%" class="ok"></span><span style="--h:12%" class="eco"></span><span style="--h:9%" class="pend"></span>
                 </div>
-                <div class="barras-legenda"><i class="ok"></i>Corretos<i class="pend"></i>Pendentes<i class="neutro"></i>Incorretos</div>
+                <div class="barras-legenda"><i class="ok"></i>Corretos<i class="eco"></i>Recalcular<i class="pend"></i>Validar</div>
               </div>
             </div>
             <div class="lista-itens">
@@ -162,7 +163,7 @@
         </article>
       </div>
     </div>
-    <p class="risco-nota" data-revelar><b>Por que corrigir agora?</b> Em 2026 o IBS e a CBS ainda estão em teste, com alíquotas pequenas (CBS 0,9% e IBS 0,1%), então o erro custa pouco. Em 2027 a CBS passa a ser cobrada de verdade, no lugar do PIS e da Cofins, com uma alíquota bem maior (ainda não definida), e o mesmo código errado passa a pesar em cada venda. Corrigir agora é como consertar um vazamento enquanto ele ainda é uma gota.</p>
+    <p class="risco-nota" data-revelar><b>Por que corrigir agora?</b> 2026 era ano de teste do IBS e da CBS, com alíquotas pequenas (CBS 0,9% e IBS 0,1%), então o erro custava pouco. Em 2027 a CBS passa a ser cobrada de verdade, no lugar do PIS e da Cofins, com uma alíquota bem maior, e o mesmo código errado passa a pesar em cada venda. Corrigir agora é como consertar um vazamento enquanto ele ainda é uma gota.</p>
     <div class="chamada" data-revelar>
       <p>Quais dos seus produtos estão assim? <b>Suas notas de venda respondem.</b></p>
       <a class="btn btn-verde btn-grande" href="#planos">Descobrir nas minhas notas <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -330,9 +331,9 @@
               <div class="dt-cartao">
                 <small>Resultados apurados</small>
                 <div class="dt-barras-h">
-                  <div><span>Corretos</span><i class="ok" style="--w:93%"></i><b>3.235</b></div>
-                  <div><span>Pendentes</span><i class="pend" style="--w:7%"></i><b>247</b></div>
-                  <div><span>Incorretos</span><i class="risco" style="--w:0%"></i><b>0</b></div>
+                  <div><span>Corretos</span><i class="ok" style="--w:84%"></i><b>2.917</b></div>
+                  <div><span>Recalcular</span><i class="eco" style="--w:9%"></i><b>318</b></div>
+                  <div><span>Validar</span><i class="pend" style="--w:7%"></i><b>247</b></div>
                 </div>
               </div>
               <div class="dt-cartao">
@@ -396,6 +397,16 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4b. VÍDEO DO SISTEMA (link em config/vitrine.ts, videos.conformidade) ================= -->
+<section class="vitrine-produto no-escuro v-video-faixa" id="video" data-video="conformidade">
+  <div class="container">
+    <div class="cabeca-secao"><h2 class="titulo-secao">O sistema <em>em uso, em vídeo.</em></h2></div>
+    <div class="v-video" data-video-quadro>
+      <div class="v-video-espera"><span class="v-video-play"><svg class="i"><use href="#i-play"/></svg></span><b>Vídeo em breve</b><small>Do envio das notas ao relatório final. Enquanto isso, veja as telas acima.</small></div>
     </div>
   </div>
 </section>
@@ -528,14 +539,37 @@
       <article class="publico secundario" data-revelar style="--atraso:.18s">
         <span class="publico-icone"><svg class="i i-lg" aria-hidden="true"><use href="#i-calculadora"/></svg></span>
         <h3>Contadores e consultores</h3>
-        <p>Também serve para quem entrega um diagnóstico ao cliente, com o motivo e a lei em cada resultado. Uma empresa por análise.</p>
+        <p>Para quem atende empresas de alimentos e precisa entregar um diagnóstico, com o motivo e a lei em cada resultado. Uma empresa por análise.</p>
       </article>
     </div>
     <div class="chamada" data-revelar>
-      <p>Reconheceu a sua empresa aqui? <b>Confira o cadastro antes de 2027.</b></p>
+      <p>Reconheceu a sua empresa aqui? <b>Confira o cadastro agora.</b></p>
       <a class="btn btn-verde btn-grande" href="#planos">Ver os planos <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
     </div>
     <p class="para-quem-nota" data-revelar>Empresa do Simples Nacional? Antes de contratar, <a href="#faq-simples">leia a resposta sobre o Simples nas Dúvidas</a>.</p>
+  </div>
+</section>
+
+<!-- ================= 7b. DO RESULTADO À CORREÇÃO E SUPORTE ================= -->
+<section class="secao" id="rotina">
+  <div class="container">
+    <div class="cabeca-secao" data-revelar>
+      <h2 class="titulo-secao">Já tenho contador. <em>Para que serve?</em></h2>
+      <p class="lead">A ferramenta não substitui o contador. Ela entrega a ele a lista pronta do que conferir.</p>
+    </div>
+    <ol class="v-colunas" data-revelar>
+      <li><span class="v-etapa-n">1</span><h3>A ferramenta identifica</h3><p>Lê as notas de venda e aponta os produtos com código diferente da regra, com o motivo e a lei.</p></li>
+      <li><span class="v-etapa-n">2</span><h3>O contador revisa</h3><p>Confere os casos da lista em vez de procurar produto por produto.</p></li>
+      <li><span class="v-etapa-n">3</span><h3>A empresa ajusta</h3><p>Corrige o cadastro no sistema que emite as notas, e as próximas vendas já saem certas.</p></li>
+    </ol>
+    <div class="cabeca-secao v-segundo" data-revelar>
+      <h2 class="titulo-secao">Corrigir o cadastro é o primeiro passo. <em>Manter é um trabalho contínuo.</em></h2>
+    </div>
+    <div class="v-colunas" data-revelar>
+      <div><h3>Por que analisar todo mês</h3><p>Produto novo entra no cadastro, código é alterado, regra e alíquota mudam. A análise do mês mostra o que saiu do lugar antes de virar costume.</p></div>
+      <div><h3>O que o suporte resolve</h3><p>Acesso, envio dos arquivos, uso das telas e leitura do relatório. O atendimento é por e-mail e Instagram, em horário comercial.</p></div>
+      <div><h3>O que é consultoria</h3><p>Decidir o enquadramento de um produto, revisar o cadastro inteiro ou o regime da empresa. É um serviço à parte, com proposta própria. <a class="btn-link" href="index.html#contato">Converse com uma consultora</a></p></div>
+    </div>
   </div>
 </section>
 
@@ -553,13 +587,14 @@
         <div class="exemplo-valor">
           <small>Economia potencial</small>
           <b>R$ 486,30</b>
-          <p>É o saldo da conta refeita: o imposto que saiu a mais (desconto da lei que ficou de fora) menos o que saiu a menos (desconto usado sem a lei dar, ou nota sem os campos do IBS/CBS quando eles já eram obrigatórios). O valor é pequeno porque 2026 é ano de teste, com alíquotas de 0,9% (CBS) e 0,1% (IBS). O que pesa é o código errado, que continua nas próximas notas. <b>Não é dinheiro devolvido nem crédito:</b> serve para mostrar onde ajustar.</p>
+          <p>É o saldo da conta refeita: o imposto que saiu a mais (desconto da lei que ficou de fora) menos o que saiu a menos (desconto usado sem a lei dar, ou nota sem os campos do IBS/CBS quando eles já eram obrigatórios). O valor é pequeno porque 2026 era ano de teste, com alíquotas de 0,9% (CBS) e 0,1% (IBS). Em 2027, com a nova alíquota, este valor tende a ser mais expressivo. O que pesa é o código errado, que continua nas próximas notas. <b>Não é dinheiro devolvido nem crédito:</b> serve para mostrar onde ajustar.</p>
+          <dl class="v-conta"><div><dt>Imposto calculado a mais</dt><dd>R$ 620,00</dd></div><div><dt>Imposto calculado a menos</dt><dd>− R$ 133,70</dd></div><div><dt>Diferença</dt><dd>R$ 486,30</dd></div></dl>
         </div>
         <dl class="exemplo-numeros">
           <div class="neutro"><dt>Itens avaliados</dt><dd><b>3.482</b>Cada produto de cada nota de venda conta como um item.</dd></div>
-          <div class="ok"><dt>Corretos</dt><dd><b>2.917</b>O código bate com a lei. O que fazer: nada, é só manter.</dd></div>
-          <div class="eco"><dt>Corretos c/ recal impostos</dt><dd><b>318</b>A regra certa já é conhecida, mas a nota usou outro código ou saiu sem os campos do IBS/CBS. O que fazer: trocar os dois códigos no cadastro, como o relatório indica.</dd></div>
-          <div class="pend"><dt>Precisam validar</dt><dd><b>247</b>Depende do que o produto é. O que fazer: responder uma pergunta por produto em Pendências.</dd></div>
+          <div class="ok"><dt>Corretos · 83,8%</dt><dd><b>2.917</b>O código bate com a lei. O que fazer: nada, é só manter.</dd></div>
+          <div class="eco"><dt>Corretos c/ recal impostos · 9,1%</dt><dd><b>318</b>A regra certa já é conhecida, mas a nota usou outro código ou saiu sem os campos do IBS/CBS. O que fazer: trocar os dois códigos no cadastro, como o relatório indica.</dd></div>
+          <div class="pend"><dt>Precisam validar · 7,1%</dt><dd><b>247</b>Depende do que o produto é. O que fazer: responder uma pergunta por produto em Pendências.</dd></div>
         </dl>
       </div>
       <div class="exemplo-caso">
@@ -592,6 +627,14 @@
         <button type="button" data-valor="anual" aria-pressed="false">Anual <span class="tag" data-vantagem-anual></span></button>
       </div>
     </div>
+
+    <form class="v-escolha" data-escolha-plano>
+      <p><b>Quantas notas você emite por mês?</b>Multiplique a média de notas por dia pelos dias em que a empresa abre.</p>
+      <label>Notas por dia<input type="number" name="notas" inputmode="numeric" min="0" max="100000" value="150"></label>
+      <label>Dias por mês<input type="number" name="dias" inputmode="numeric" min="0" max="31" value="26"></label>
+      <output data-escolha-resultado aria-live="polite">150 notas por dia em 26 dias são 3.900 notas por mês.</output>
+    </form>
+    <p class="v-observacao centro v-simples">Empresa do Simples Nacional? <a href="#faq-simples">Leia esta resposta</a> antes de contratar.</p>
 
     <div class="planos-grade" data-planos>
       <noscript><p class="planos-sem-js">Ative o JavaScript do navegador para ver os planos e assinar.</p></noscript>
@@ -691,7 +734,7 @@
       </details>
       <details class="pergunta">
         <summary>A economia que aparece é dinheiro que volta para o caixa?<span class="pergunta-icone" aria-hidden="true"></span></summary>
-        <div class="resposta"><div><p>Não. Não é devolução nem crédito. É uma conta refeita: a análise calcula de novo o imposto de cada produto, com as alíquotas do período e o desconto que a lei dá, e mostra quanto saiu a mais (economia) ou a menos (valor a pagar). Em 2026 as alíquotas ainda são de teste (CBS 0,9% e IBS 0,1%), então os valores costumam ser pequenos. A partir de 2027, com a CBS no lugar do PIS e da Cofins, deixam de ser. O que pesa é o código errado, que continua nas próximas notas. Se a alíquota do período ainda não foi publicada, o valor fica em branco.</p></div></div>
+        <div class="resposta"><div><p>Não. Não é devolução nem crédito. É uma conta refeita: a análise calcula de novo o imposto de cada produto, com as alíquotas do período e o desconto que a lei dá, e mostra quanto saiu a mais (economia) ou a menos (valor a pagar). 2026 era ano de teste (CBS 0,9% e IBS 0,1%), por isso os valores de lá costumam ser pequenos. Em 2027, com a CBS no lugar do PIS e da Cofins, tendem a ser mais expressivos. O que pesa é o código errado, que continua nas próximas notas. Se a alíquota do período ainda não foi publicada, o valor fica em branco.</p></div></div>
       </details>
       <details class="pergunta">
         <summary>Quais notas entram na análise?<span class="pergunta-icone" aria-hidden="true"></span></summary>
@@ -720,6 +763,14 @@
       <details class="pergunta">
         <summary>Posso analisar mais de uma empresa?<span class="pergunta-icone" aria-hidden="true"></span></summary>
         <div class="resposta"><div><p>Sim, uma de cada vez. O navegador guarda uma análise por vez. Termine uma, exporte o relatório e clique em "Nova análise (limpar dados)" para começar a próxima. Atenção: essa opção apaga a análise atual, então exporte antes.</p></div></div>
+      </details>
+      <details class="pergunta">
+        <summary>E se eu trocar de computador ou ele der problema?<span class="pergunta-icone" aria-hidden="true"></span></summary>
+        <div class="resposta"><div><p>A análise fica só no navegador em que foi feita, então ela não aparece em outro computador. Baixe o relatório em Excel ou PDF ao terminar e guarde os XMLs: com eles você refaz a análise. Em computador compartilhado, quem usar o mesmo navegador pode ver a última análise; clique em "Nova análise (limpar dados)" ao sair.</p></div></div>
+      </details>
+      <details class="pergunta">
+        <summary>Tem fidelidade? Posso mudar de plano?<span class="pergunta-icone" aria-hidden="true"></span></summary>
+        <div class="resposta"><div><p>O plano mensal não tem fidelidade, e você pode trocar de plano quando precisar. Todos os planos têm os mesmos recursos; o que muda é a quantidade de notas por mês.</p></div></div>
       </details>
       <details class="pergunta">
         <summary>Como faço para contratar?<span class="pergunta-icone" aria-hidden="true"></span></summary>
