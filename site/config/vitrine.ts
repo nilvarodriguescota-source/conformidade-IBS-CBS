@@ -59,5 +59,11 @@ export const vitrine = {
   ] as { autor: string; texto: string[]; abertos?: number }[],
 
   /** Clientes atendidos. Exemplo: { nome: "Padaria X", logo: "site/imagens/clientes/padaria-x.webp" } */
-  clientes: [] as { nome: string; logo: string; site?: string }[],
+  clientes: [
+    { nome: "Saborear Alimentos", logo: "site/imagens/clientes/saborear-alimentos.webp" },
+    { nome: "Jurerê Padaria e Café", logo: "site/imagens/clientes/jurere-padaria-e-cafe.webp" },
+    { nome: "Doce & Pão Panificadora e Confeitaria", logo: "site/imagens/clientes/doce-e-pao.webp" },
+    { nome: "Cafeteria da Praça", logo: "site/imagens/clientes/cafeteria-da-praca.webp" },
+    { nome: "Ferraz Fernandes", logo: "site/imagens/clientes/ferraz-fernandes.webp" },
+  ] as { nome: string; logo: string; site?: string }[],
 };
