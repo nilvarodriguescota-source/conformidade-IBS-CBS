@@ -3,6 +3,7 @@
 @import "../base.css";
 @import "../componentes.css";
 @import "../site.css";
+@import "../vitrine.css";
 
 /* Textura: um grão muito leve nos fundos, para a página não parecer chapada.
    As seções claras são transparentes e mostram o papel do body, sem emenda entre elas. */
@@ -396,7 +397,7 @@
 .carimbo small{font-size:10px;letter-spacing:.24em;opacity:.8}
 .exemplo-topo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .exemplo-valor small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3)}
-.exemplo-valor b{display:block;margin:6px 0 14px;font-family:var(--serif);font-size:clamp(48px,5.6vw,72px);font-weight:600;line-height:1;letter-spacing:-.015em;color:var(--ouro-700)}
+.exemplo-valor>b{display:block;margin:6px 0 14px;font-family:var(--serif);font-size:clamp(48px,5.6vw,72px);font-weight:600;line-height:1;letter-spacing:-.015em;color:var(--ouro-700)}
 .exemplo-valor p{margin:0;font-size:15px;line-height:1.6;color:var(--texto-2)}
 .exemplo-numeros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
 .exemplo-numeros>div{position:relative;padding:16px 18px 16px 20px;border:1px solid var(--linha);border-radius:14px;background:var(--superficie);overflow:hidden}
@@ -744,3 +745,10 @@
   .cta-fundo img{width:200px;right:-30px;opacity:.1}
   .rodape{padding-bottom:96px}
 }
+
+/* Vídeo dentro do bloco escuro da demonstração, sem emenda */
+.v-video-faixa{position:relative;margin-top:-1px;padding:0 0 clamp(56px,7vw,96px);border-radius:0}
+.v-segundo{margin-top:clamp(64px,8vw,104px)}
+.v-simples{margin:-16px auto 36px}
+.hero .v-hero-nota{margin-top:18px}
+.quem-formacao li.destaque small{display:block;margin-top:3px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}

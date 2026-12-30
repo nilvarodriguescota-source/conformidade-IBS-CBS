@@ -26,7 +26,7 @@
   <div class="container">
     <nav class="trilha-pao clara" aria-label="Você está em" data-revelar>
       <a href="index.html">Sabores Estratégicos</a><span aria-hidden="true">/</span>
-      <a href="index.html#ferramentas">Ferramentas</a><span aria-hidden="true">/</span>
+      <a href="ferramenta-precificacao.html">Sobre a ferramenta e planos</a><span aria-hidden="true">/</span>
       <span aria-current="page">Precificação</span>
     </nav>
     <div class="p-assinatura" data-revelar>
@@ -94,6 +94,20 @@
         </fieldset>
 
         <details class="p-bloco p-financeiro">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-lampada"/></svg>O que é cada campo e onde encontrar<svg class="i i-sm p-abrir" aria-hidden="true"><use href="#i-chevron-b"/></svg></summary>
+          <dl class="p-campos">
+            <div><dt>Custo da mercadoria</dt><dd>Quanto você paga pelo produto, com IPI. Está na nota de compra do fornecedor. Se você produz, use o custo da ficha técnica.</dd></div>
+            <div><dt>Crédito de ICMS</dt><dd>O ICMS da compra que a empresa pode descontar. Está na nota de compra; confirme com o contador se você tem direito ao crédito.</dd></div>
+            <div><dt>Débito de ICMS</dt><dd>O ICMS cobrado na sua venda. Depende do produto e do estado e aparece nas suas notas de venda.</dd></div>
+            <div><dt>CBS</dt><dd>O imposto federal da Reforma Tributária que entra no lugar do PIS e da COFINS. Vai destacado por fora do preço.</dd></div>
+            <div><dt>PIS e COFINS</dt><dd>Preencha para vendas do período em que ainda são cobrados. Quando a CBS já valer para a venda, deixe em zero.</dd></div>
+            <div><dt>IRPJ e CSLL</dt><dd>Impostos sobre o lucro, como percentual da venda. O contador informa o percentual da sua empresa.</dd></div>
+            <div><dt>Comissão, frete e outros</dt><dd>O que você só gasta quando vende: comissão do vendedor, entrega, taxa do cartão, embalagem, aplicativo.</dd></div>
+            <div><dt>Margem desejada</dt><dd>Quanto você quer que sobre de cada venda, em percentual, para pagar as despesas fixas e formar o lucro.</dd></div>
+          </dl>
+        </details>
+
+        <details class="p-bloco p-financeiro">
           <summary><svg class="i" aria-hidden="true"><use href="#i-relogio"/></svg>Custo financeiro e prazos <span class="opcional">(opcional)</span><svg class="i i-sm p-abrir" aria-hidden="true"><use href="#i-chevron-b"/></svg></summary>
           <div class="grade-campos">
             <div class="campo campo-inteiro"><label for="custoMensal">Custo financeiro mensal</label><div class="p-entrada sufixo" data-unidade="% a.m."><input id="custoMensal" name="custoMensal" inputmode="decimal" autocomplete="off" value="1,14"></div><span class="ajuda">Fator diário: <b data-saida="fatorDiario">—</b></span></div>
@@ -157,6 +171,12 @@
             </tfoot>
           </table>
           <button class="btn-link p-usar" type="button" data-usar hidden></button>
+        </div>
+
+        <div class="p-pdf">
+          <button class="btn btn-ouro btn-grande btn-bloco" type="button" data-pdf disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="so-preco">Gerar relatório em PDF do cálculo 1</span><span class="so-margem">Gerar relatório em PDF do cálculo 2</span></button>
+          <p>Baixa um PDF com este resultado, para salvar ou imprimir.</p>
+          <p class="p-pdf-erro" data-pdf-erro role="alert" hidden>Não foi possível gerar o PDF. Recarregue a página e tente de novo.</p>
         </div>
       </div>
     </div>

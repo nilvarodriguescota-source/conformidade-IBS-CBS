@@ -12,6 +12,7 @@ import { rotas } from "../servicos/rotas.js";
 import type { CicloCobranca } from "../servicos/tipos.js";
 import { $, $$, esc, formatarMoeda, icone, iniciarPagina, numeroDoPreco, segmentado } from "../ui/comum.js";
 import { iniciarTopo } from "../ui/topo.js";
+import { iniciarVitrine } from "../ui/vitrine.js";
 
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -160,6 +161,31 @@ function iniciarPlanos(): void {
     if (destaque && matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() => centralizar(destaque, false));
     marcar();
   }
+}
+
+/** Notas por dia × dias abertos → plano que comporta o volume. */
+function iniciarEscolhaDoPlano(): void {
+  const form = $<HTMLFormElement>("[data-escolha-plano]");
+  const saida = $("[data-escolha-resultado]");
+  if (!form || !saida) return;
+  const milhar = new Intl.NumberFormat("pt-BR");
+  const calcular = () => {
+    const ler = (nome: string) => Math.max(0, Math.floor(Number((form.elements.namedItem(nome) as HTMLInputElement).value) || 0));
+    const [notas, dias] = [ler("notas"), ler("dias")];
+    const total = notas * dias;
+    if (!total) {
+      saida.textContent = "Preencha os dois campos para ver o plano.";
+      return;
+    }
+    const plano = configuracaoPlanos.planos.find((p) => p.xmlsPorMes == null || p.xmlsPorMes >= total);
+    const conta = `${milhar.format(notas)} notas por dia em ${dias} dias são ${milhar.format(total)} notas por mês. `;
+    saida.innerHTML = esc(conta) + (plano
+      ? `Plano que comporta: <b>${esc(plano.nome)}</b>. Se houver meses mais fortes, deixe uma folga.`
+      : `É mais do que o maior plano. <a href="index.html#contato"><b>Fale com a gente</b></a>.`);
+  };
+  form.addEventListener("input", calcular);
+  form.addEventListener("submit", (e) => e.preventDefault());
+  calcular();
 }
 
 /* ---------------- Hero ---------------- */
@@ -346,7 +372,7 @@ function preencherResponsavel(): void {
   if (formacao && r.formacao.length) {
     formacao.querySelector("ul")!.innerHTML = r.formacao
       .map((f) => f.destaque
-        ? `<li class="destaque">${esc(f.nivel)} em ${esc(f.curso)}</li>`
+        ? `<li class="destaque">${esc(f.nivel)} em ${esc(f.curso)}${f.emCurso ? ` <small>Em curso, ${esc(f.emCurso)}</small>` : ""}</li>`
         : `<li><span>${esc(f.curso)}</span> <small>${esc(f.nivel)}</small></li>`)
       .join("");
     formacao.hidden = false;
@@ -386,6 +412,8 @@ function iniciarCtaMovel(): void {
 iniciarPagina();
 iniciarTopo();
 iniciarPlanos();
+iniciarEscolhaDoPlano();
+iniciarVitrine();
 preencherResponsavel();
 iniciarParalaxe();
 iniciarContadores();

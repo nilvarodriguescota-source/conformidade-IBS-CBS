@@ -34,7 +34,7 @@
 
 [[redirects]]
   from = "/ferramentas"
-  to = "/ferramenta-ibs-cbs.html"
+  to = "/#ferramentas"
   status = 301
 
 [[redirects]]
@@ -55,6 +55,21 @@
 [[redirects]]
   from = "/ferramenta-ibs-cbs"
   to = "/ferramenta-ibs-cbs.html"
+  status = 200
+
+[[redirects]]
+  from = "/ferramenta-precificacao"
+  to = "/ferramenta-precificacao.html"
+  status = 200
+
+[[redirects]]
+  from = "/ferramenta-analise-clientes"
+  to = "/ferramenta-analise-clientes.html"
+  status = 200
+
+[[redirects]]
+  from = "/ferramenta-diagnostico"
+  to = "/ferramenta-diagnostico.html"
   status = 200
 
 [[redirects]]
