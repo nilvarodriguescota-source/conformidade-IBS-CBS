@@ -9,6 +9,12 @@ import { $, $$, esc, icone, numeroDoPreco } from "./comum.js";
 /** Molduras de "o material entra aqui": só nos endereços de teste e no computador. */
 const mostrarMolduras = () => acessoLivreParaTestes() || ["localhost", "127.0.0.1"].includes(location.hostname);
 
+function tocarAoClicar(quadro: HTMLElement, codigo: string, titulo: string): void {
+  $("button", quadro)!.addEventListener("click", () => {
+    quadro.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${codigo}?autoplay=1&rel=0" title="${titulo}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  });
+}
+
 /** Vídeo do YouTube: o player só carrega depois do clique (nada do YouTube antes disso). */
 function iniciarVideos(): void {
   for (const area of $$("[data-video]")) {
@@ -16,9 +22,7 @@ function iniciarVideos(): void {
     if (!codigo) continue; // fica o que está no HTML: aviso "em breve" ou área escondida
     const quadro = $("[data-video-quadro]", area)!;
     quadro.innerHTML = `<button type="button" class="v-video-botao"><span class="v-video-play">${icone("play")}</span><b>Assistir à demonstração</b><small>O vídeo abre aqui mesmo, pelo YouTube</small></button>`;
-    $("button", quadro)!.addEventListener("click", () => {
-      quadro.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${codigo}?autoplay=1&rel=0" title="Demonstração em vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-    });
+    tocarAoClicar(quadro, codigo, "Demonstração em vídeo");
     area.hidden = false;
   }
 }
@@ -26,12 +30,21 @@ function iniciarVideos(): void {
 function iniciarComentarios(): void {
   const area = $("[data-comentarios]");
   if (!area) return;
-  const itens = vitrine.comentarios.map(
-    (c) => `<figure class="v-comentario"><blockquote>${esc(c.texto)}</blockquote><figcaption><b>${esc(c.autor)}</b>${c.negocio ? `<span>${esc(c.negocio)}</span>` : ""}${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">Ver no Instagram</a>` : ""}</figcaption></figure>`,
-  );
+  const paragrafos = (texto: string[]) => texto.map((t) => `<p>${esc(t)}</p>`).join("");
+  const itens = vitrine.comentarios.map((c) => {
+    const abertos = c.abertos ?? c.texto.length;
+    const resto = c.texto.slice(abertos);
+    return `<figure class="v-comentario"><blockquote>${paragrafos(c.texto.slice(0, abertos))}${resto.length ? `<details><summary>Ler completo<span class="sr">: ${esc(c.autor)}</span></summary>${paragrafos(resto)}</details>` : ""}</blockquote><figcaption>${esc(c.autor)}</figcaption></figure>`;
+  });
+  const video = vitrine.depoimentoEmVideo;
+  const codigo = video && codigoDoVideo(video.link);
+  if (codigo)
+    itens.splice(1, 0, `<figure class="v-comentario-video"><div class="v-video em-pe" data-depoimento-video><button type="button" class="v-video-botao"><span class="v-video-play">${icone("play")}</span><b>Depoimento em vídeo</b><small>Abre aqui mesmo, pelo YouTube</small></button></div>${video.autor ? `<figcaption>${esc(video.autor)}</figcaption>` : ""}</figure>`);
   if (!itens.length && mostrarMolduras())
-    itens.push(...Array.from({ length: 3 }, () => `<div class="v-moldura"><b>Espaço para comentário</b><span>Texto e nome do cliente, como no Instagram</span></div>`));
+    itens.push(...Array.from({ length: 3 }, () => `<div class="v-moldura"><b>Espaço para comentário</b><span>Texto e nome de quem escreveu</span></div>`));
   $("[data-comentarios-lista]", area)!.innerHTML = itens.join("");
+  const quadro = $("[data-depoimento-video]", area);
+  if (quadro && codigo) tocarAoClicar(quadro, codigo, "Depoimento em vídeo");
   area.hidden = !itens.length;
 }
 

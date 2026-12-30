@@ -46,7 +46,7 @@ site/
     produto.ts       nome, contatos, razão social (null = "a definir" na tela)
     planos.ts        planos, preços, XMLs por mês, recursos, links da Kiwify
     planos-ferramentas.ts  planos da Precificação, Análise de Clientes e Diagnóstico (link null = contratação por e-mail)
-    vitrine.ts       vídeos, comentários do Instagram e logos de clientes (só material real e autorizado)
+    vitrine.ts       vídeos, depoimentos e logos de clientes (só material real e autorizado)
     integracoes.ts   endereço e chave pública do Supabase, endereço do site
     treinamento.ts   aulas em vídeo (links do YouTube) da aba Treinamento
   servicos/        ← regras de conta, sem nada de tela
