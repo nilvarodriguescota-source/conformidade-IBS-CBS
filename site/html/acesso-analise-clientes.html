@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Análise de Clientes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B140F">
+<link rel="icon" type="image/png" href="marca/icone.png">
+<link rel="stylesheet" href="site/css/autenticacao.css">
+<script type="module" src="site/js/entrar.js"></script>
+</head>
+<body class="pagina-auth" data-ferramenta="analise-clientes">
+<!-- @parte icones -->
+<div class="auth">
+  <aside class="auth-marca no-escuro">
+    <div class="auth-marca-fundo" aria-hidden="true">
+      <span class="auth-brilho"></span>
+      <img src="site/imagens/coruja-negativa-grande.png" alt="" width="408" height="480">
+    </div>
+    <a class="marca clara" href="index.html" aria-label="Voltar ao início">
+      <img class="marca-coruja" src="site/imagens/coruja-negativa-grande.png" alt="" width="34" height="40">
+      <span class="marca-texto"><strong>Análise de Clientes</strong><small>Sabores Estratégicos</small></span>
+    </a>
+    <div class="auth-marca-meio">
+      <p class="eyebrow">Análise de Clientes</p>
+      <h2>Veja quem compra, <em>quem diminuiu</em> e quem parou.</h2>
+      <ul class="auth-beneficios">
+        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Faturamento, clientes e ticket médio mês a mês</li>
+        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Quem entrou, voltou e deixou de comprar</li>
+        <li><svg class="i i-sm" aria-hidden="true"><use href="#i-check"/></svg>Relatórios em PDF e Excel</li>
+      </ul>
+    </div>
+    <div class="auth-cartao" aria-hidden="true">
+    <div class="auth-cartao-topo"><span>Carteira de clientes</span><span class="chip chip-ok">Exemplo</span></div>
+    <b>395 <small>clientes ativos</small></b>
+    <div class="auth-cartao-barras"><i style="--w:66%" class="ok"></i><i style="--w:25%" class="eco"></i><i style="--w:9%" class="pend"></i></div>
+    <div class="auth-cartao-legenda"><span><i class="ok"></i>Ativos</span><span><i class="eco"></i>Em risco</span><span><i class="pend"></i>Inativos</span></div>
+    </div>
+  </aside>
+  <main class="auth-principal" id="conteudo">
+    <div class="auth-topo">
+      <a class="auth-voltar" href="index.html"><svg class="i i-sm" aria-hidden="true"><use href="#i-seta-esq"/></svg>Voltar ao site</a>
+      <span>Ainda não é cliente? <a href="ferramenta-analise-clientes.html#planos">Ver planos</a></span>
+    </div>
+
+    <div class="auth-caixa" data-revelar>
+      <p class="eyebrow">Área do cliente</p>
+      <h1>Bem-vindo de volta</h1>
+      <p class="auth-sub">Entre com seu e-mail e senha para abrir a ferramenta Análise de Clientes.</p>
+
+      <div class="alerta alerta-erro" role="alert" data-erro hidden></div>
+
+      <!-- @parte formulario-entrar -->
+
+      <div class="auth-separador"><span>novo por aqui?</span></div>
+      <a class="btn btn-contorno btn-grande btn-bloco" href="ferramenta-analise-clientes.html#planos">Conhecer os planos</a>
+
+      <p class="auth-seguro"><svg class="i i-sm" aria-hidden="true"><use href="#i-cadeado"/></svg>Conexão protegida. Nunca pedimos sua senha por e-mail ou telefone.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

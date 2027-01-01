@@ -3,6 +3,7 @@
  * O próprio link já abre a sessão; aqui o cliente só grava a senha e segue para a área do cliente.
  */
 import { autenticacao } from "../servicos/conta.js";
+import { destinoDepoisDaSenha } from "../servicos/ferramentas.js";
 import { rotas } from "../servicos/rotas.js";
 import { $, aguardar, alternarSenhas, icone, iniciarPagina, mensagemDeErro } from "../ui/comum.js";
 import { erroNoCampo, limparErros, medidorDeSenha, mostrarAlerta } from "../ui/formularios.js";
@@ -52,7 +53,7 @@ async function iniciar(): Promise<void> {
     aguardar(botao, true, "Salvando...");
     try {
       await autenticacao.definirSenha!(senha.value);
-      location.href = rotas.conta;
+      location.href = await destinoDepoisDaSenha();
     } catch (err) {
       aguardar(botao, false);
       mostrarAlerta(retorno, mensagemDeErro(err));

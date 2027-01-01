@@ -56,6 +56,27 @@ create table if not exists public.uso_xmls (
   primary key (email, mes, documento)
 );
 
+-- Ferramentas vendidas à parte (Precificação, Análise de Clientes, Diagnóstico Tributário): uma linha por
+-- cliente e ferramenta. fim_periodo vazio = sem data para acabar. Por enquanto a liberação é manual (fim do arquivo).
+create table if not exists public.acessos_ferramentas (
+  email           text not null check (email = lower(email)),
+  ferramenta      text not null check (ferramenta in ('precificacao', 'analise-clientes', 'diagnostico')),
+  plano           text,
+  inicio_periodo  timestamptz not null default now(),
+  fim_periodo     timestamptz,
+  origem          text not null default 'manual',
+  atualizada_em   timestamptz not null default now(),
+  primary key (email, ferramenta)
+);
+
+alter table public.acessos_ferramentas enable row level security;
+drop policy if exists "cliente lê os próprios acessos" on public.acessos_ferramentas;
+create policy "cliente lê os próprios acessos" on public.acessos_ferramentas
+  for select to authenticated using (email = lower(auth.jwt() ->> 'email'));
+revoke all on public.acessos_ferramentas from anon, authenticated;
+grant select on public.acessos_ferramentas to authenticated;
+grant all on public.acessos_ferramentas to service_role;
+
 alter table public.assinaturas    enable row level security;
 alter table public.pagamentos     enable row level security;
 alter table public.kiwify_eventos enable row level security;  -- sem política: só a chave secreta lê/grava
@@ -154,3 +175,9 @@ grant execute on function public.registrar_uso_xmls(text[]), public.uso_xmls_do_
 -- values ('cliente@empresa.com.br', 'profissional', 'mensal', 'ativa', now(), now() + interval '1 month', 'manual', 5000)
 -- on conflict (email) do update set status = 'ativa', fim_periodo = excluded.fim_periodo,
 --   limite_xmls_mes = excluded.limite_xmls_mes, atualizada_em = now();
+
+-- Liberar uma ferramenta à parte: troque o e-mail, a ferramenta ('precificacao', 'analise-clientes' ou
+-- 'diagnostico'), o plano e o prazo, e rode. Para encerrar, rode de novo com fim_periodo = now().
+-- insert into public.acessos_ferramentas (email, ferramenta, plano, fim_periodo)
+-- values ('cliente@empresa.com.br', 'precificacao', 'Profissional', now() + interval '1 month')
+-- on conflict (email, ferramenta) do update set plano = excluded.plano, fim_periodo = excluded.fim_periodo, atualizada_em = now();

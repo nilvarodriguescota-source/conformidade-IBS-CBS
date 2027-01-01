@@ -4,8 +4,8 @@
  * Os planos da Conformidade IBS/CBS continuam em planos.ts.
  *
  * `link`: endereço do checkout (Kiwify). Enquanto estiver null, o botão abre um e-mail para a
- * consultoria já com o nome do plano. Estes planos são só a oferta: as ferramentas continuam
- * abertas e nenhum limite é cobrado dentro delas.
+ * consultoria já com o nome do plano. O acesso é liberado por cliente na tabela
+ * acessos_ferramentas (sql/supabase.sql); o limite de cada plano ainda não é contado pelas ferramentas.
  */
 export type FerramentaId = "precificacao" | "analise-clientes" | "diagnostico";
 

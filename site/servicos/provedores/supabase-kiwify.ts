@@ -213,6 +213,12 @@ export const pagamentoKiwify: ProvedorPagamento = {
 
   assinaturaAtual: lerAssinatura,
 
+  async acessosFerramentas(usuario: Usuario) {
+    const { data, error } = await (await sb()).from("acessos_ferramentas").select("ferramenta, fim_periodo").eq("email", usuario.email);
+    if (error) throw new ErroServico("Não foi possível consultar seu acesso agora. Tente de novo em instantes.", "consulta_acesso");
+    return (data as { ferramenta: string; fim_periodo: string | null }[]).map((l) => ({ ferramenta: l.ferramenta, fimPeriodo: l.fim_periodo }));
+  },
+
   /** Não grava nada: a assinatura só existe depois que a Kiwify confirma a compra. */
   async registrarEscolhaDePlano(usuario: Usuario, planoId: string, ciclo: CicloCobranca) {
     const atual = await lerAssinatura(usuario);

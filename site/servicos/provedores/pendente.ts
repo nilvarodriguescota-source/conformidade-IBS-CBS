@@ -23,6 +23,7 @@ export const autenticacaoPendente: ProvedorAutenticacao = {
 export const pagamentoPendente: ProvedorPagamento = {
   nome: "pendente",
   assinaturaAtual: async () => null,
+  acessosFerramentas: async () => [],
   registrarEscolhaDePlano: pagamento,
   iniciarCheckout: pagamento,
   trocarPlano: pagamento,

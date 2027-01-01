@@ -2,7 +2,7 @@
 
 Sistema de diagnóstico rápido, com base na planilha "Planejamento Tributário 2027": compara Lucro Presumido, Lucro Real, Simples Nacional e Simples Híbrido e gera o relatório em PDF com a identidade da Sabores Estratégicos.
 
-**Para usar:** abra a página `/diagnostico` do site (menu Ferramentas → Diagnóstico Tributário). O acesso é livre, sem login.
+**Para usar:** abra a página `/diagnostico` do site (menu Ferramentas → Diagnóstico Tributário). Abre com login e acesso liberado; nos endereços de teste, abre direto.
 
 Esta pasta é independente do sistema de Conformidade IBS/CBS: tem `package.json`, código e testes próprios, e nada dela entra no cálculo nem nos testes de lá. Veio do repositório `nilvarodriguescota-source/diagn-sticoempresa` (commit `a7c5b77`).
 

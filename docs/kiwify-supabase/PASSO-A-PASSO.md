@@ -273,6 +273,12 @@ ative "mostrar arquivos ocultos" para conferir).
 
 - **Liberar acesso sem compra** (cortesia, parceiro): Supabase → **Authentication → Users → Invite user**
   com o e-mail; depois rode no SQL Editor o `insert` comentado no fim de `sql/supabase.sql`.
+- **Liberar Precificação, Análise de Clientes ou Diagnóstico Tributário**: rode uma vez o arquivo
+  `sql/supabase.sql` atualizado (cria a tabela `acessos_ferramentas`). Para cada cliente: **Authentication →
+  Users → Invite user** com o e-mail e, no SQL Editor, o último `insert` comentado do arquivo, com o
+  e-mail, a ferramenta e o prazo. Enquanto não houver linha, o cliente entra mas vê o aviso de que a conta
+  não tem a ferramenta. **Antes de vender estas ferramentas pela Kiwify**, o webhook precisa ser adaptado:
+  hoje ele só conhece os planos da Conformidade e trataria um plano "Essencial" daqui como o de lá.
 - **Aumentar o limite de XMLs de um cliente**: Supabase → **Table Editor** → `assinaturas` → linha do
   e-mail → mude `limite_xmls_mes` (vazio = sem limite). A próxima compra ou renovação volta ao limite do plano.
 - **Ver quanto cada cliente usou**: SQL Editor →
