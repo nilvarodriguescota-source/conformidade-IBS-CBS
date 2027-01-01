@@ -346,7 +346,7 @@ function iniciarFaq(): void {
 /** Seção "Quem está por trás": lê config/produto.ts (responsavel); campo null vira "a definir". */
 function preencherResponsavel(): void {
   const r = produto.responsavel;
-  const rotulos = { nome: "nome", especialidade: "especialidade", experiencia: "experiência", motivo: "por que a análise existe" } as const;
+  const rotulos = { nome: "nome", especialidade: "especialidade", experiencia: "experiência", motivo: "por que a análise existe", base: "preparo técnico" } as const;
   for (const el of $$("[data-responsavel]")) {
     const campo = el.dataset.responsavel as keyof typeof rotulos;
     if (!(campo in rotulos)) continue;
@@ -367,15 +367,6 @@ function preencherResponsavel(): void {
   if (citacao && r.citacao) {
     citacao.innerHTML = `<p>${esc(r.citacao)}</p>`;
     citacao.hidden = false;
-  }
-  const formacao = $("[data-responsavel-formacao]");
-  if (formacao && r.formacao.length) {
-    formacao.querySelector("ul")!.innerHTML = r.formacao
-      .map((f) => f.destaque
-        ? `<li class="destaque">${esc(f.nivel)} em ${esc(f.curso)}${f.emCurso ? ` <small>Em curso, ${esc(f.emCurso)}</small>` : ""}</li>`
-        : `<li><span>${esc(f.curso)}</span> <small>${esc(f.nivel)}</small></li>`)
-      .join("");
-    formacao.hidden = false;
   }
   // LinkedIn e site da consultoria: o vazio some, em vez de "a definir"
   const links = {

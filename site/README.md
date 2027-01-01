@@ -22,7 +22,7 @@ Visitante → ibs-cbs.html (página da ferramenta) → Planos → "Assinar" → 
 | Endereço | Arquivo-fonte | Papel |
 | --- | --- | --- |
 | `/` | `html/index.html` + `paginas/home.ts` | Site institucional da Sabores Estratégicos: empresa, soluções, ferramentas, conteúdos e contato |
-| `/consultoria` | `html/consultoria.html` + `paginas/empresa.ts` | Soluções de consultoria, na identidade do "cartão com paleta orgânica" (Instrument Serif + Outfit, terracota e creme) |
+| `/consultoria` | `html/consultoria.html` + `paginas/empresa.ts` | Soluções de consultoria, no mesmo padrão visual da página inicial (verde, creme e dourado) |
 | `/ferramenta-precificacao`, `/ferramenta-analise-clientes`, `/ferramenta-diagnostico` | `html/ferramenta-*.html` + `paginas/ferramenta-planos.ts` | Apresentação, exemplos e planos de cada ferramenta (é para cá que o menu leva); "Acessar a ferramenta" leva à página de acesso |
 | `/acesso-precificacao`, `/acesso-analise-clientes`, `/acesso-diagnostico` | `html/acesso-*.html` + `paginas/entrar.ts` | Login de cada ferramenta. O build põe `paginas/guarda-ferramenta.ts` nas três ferramentas: só abrem com login e linha em `acessos_ferramentas` (`sql/supabase.sql`). Nos endereços de teste (`config/ambiente.ts`) abrem sem login |
 | `/ferramenta-ibs-cbs` | `html/ferramenta-ibs-cbs.html` + `paginas/empresa.ts` | Apresentação e acesso da ferramenta ("Acessar Ferramenta" → sistema) |
