@@ -368,9 +368,8 @@ function preencherResponsavel(): void {
     citacao.innerHTML = `<p>${esc(r.citacao)}</p>`;
     citacao.hidden = false;
   }
-  // LinkedIn e site da consultoria: o vazio some, em vez de "a definir"
+  // site da consultoria: o vazio some, em vez de "a definir"
   const links = {
-    linkedin: r.linkedin && { texto: "LinkedIn", simbolo: "linkedin" },
     site: r.site && { texto: r.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""), simbolo: "globo" },
   };
   for (const el of $$("[data-responsavel-link]")) {

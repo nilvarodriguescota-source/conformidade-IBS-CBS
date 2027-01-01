@@ -46,14 +46,13 @@ export const produto = {
     foto: "site/imagens/nilva-rodrigues.webp" as string | null,
     /** Número em destaque sobre a foto; sem foto, não aparece. */
     destaque: { valor: "+20 anos", texto: "de gestão no setor alimentício" } as { valor: string; texto: string } | null,
-    /** Preparo técnico em uma ou duas frases, sem lista de cursos. O MBA em Reforma Tributária termina em fevereiro de 2027: atualize ao concluir. */
-    base: "Formada em Ciências Contábeis, com MBA em Finanças e Controladoria, está concluindo o MBA em Reforma Tributária do Consumo." as string | null,
+    /** Preparo técnico em uma ou duas frases, sem lista de cursos. */
+    base: "Sua formação reúne Ciências Contábeis, MBA em Finanças e Controladoria e MBA em Reforma Tributária do Consumo." as string | null,
     /** Frase da responsável, exibida abaixo da foto. */
     citacao: "Gestão boa não é a mais complexa. É a que o dono consegue acompanhar todos os dias." as string | null,
     /** Região de atendimento, como no cartão (fica junto dos contatos). */
     local: "Florianópolis e região · todo o Brasil on-line" as string | null,
     /** Endereços completos; os vazios não aparecem. */
-    linkedin: "https://www.linkedin.com/in/nilva-rodrigues-bb845122/" as string | null,
     site: "https://saboresestrategicos.com.br" as string | null,
   },
 
