@@ -37,9 +37,9 @@ export const produto = {
   responsavel: {
     nome: "Nilva Rodrigues" as string | null,
     /** Quem ela atende e em quê, em uma linha. */
-    especialidade: "Nilva ajuda padarias, restaurantes, cafeterias, indústrias de alimentos e distribuidoras a organizar a gestão, as finanças e os tributos." as string | null,
+    especialidade: "Há mais de 20 anos, Nilva trabalha com padarias, cafeterias, distribuidoras e indústrias de alimentos. Conhece os processos de cada uma e onde o cadastro, o custo e o imposto costumam dar problema." as string | null,
     /** Experiência em até duas frases. Os "+20 anos" estão em `destaque`; se ele sair, volte com eles para cá. */
-    experiencia: "Por mais de sete anos, dirigiu uma indústria de alimentos e respondeu por contabilidade, fiscal, pessoas, financeiro, compras, estoque, expedição e produção. Por isso a análise mostra a regra e também o que corrigir no cadastro de cada produto." as string | null,
+    experiencia: "Também já esteve na cadeira de quem decide: por mais de sete anos, dirigiu uma indústria de alimentos, da contabilidade e do fiscal às compras, à produção e à expedição. Por isso a análise mostra a regra e também o que corrigir no cadastro de cada produto." as string | null,
     /** Por que a análise existe, em uma ou duas frases. */
     motivo: "O Conformidade IBS/CBS nasceu da necessidade de transformar a complexidade da Reforma Tributária em uma análise prática: identificar o que está correto, o que precisa ser revisado e onde pode haver imposto calculado a mais." as string | null,
     /** Caminho da foto (retrato 4:5) dentro de site/imagens/, ex.: "site/imagens/nilva.jpg". */
