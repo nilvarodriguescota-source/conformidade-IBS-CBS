@@ -58,12 +58,13 @@
 .campo>label,.campo .rotulo{font-size:13.5px;font-weight:650;color:var(--verde-900)}
 .campo .opcional{font-weight:500;color:var(--texto-3)}
 .entrada{position:relative}
-.campo input,.campo select{width:100%;min-height:50px;padding:13px 15px;border:1px solid var(--linha-2);border-radius:var(--r-sm);background:var(--superficie);font-size:15px;color:var(--texto);
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:13px 15px;border:1px solid var(--linha-2);border-radius:var(--r-sm);background:var(--superficie);font-size:15px;color:var(--texto);
   transition:border-color .2s,box-shadow .2s,background-color .2s}
-.campo input::placeholder{color:#949C96}
-.campo input:hover,.campo select:hover{border-color:var(--verde-300)}
-.campo input:focus,.campo select:focus{outline:none;border-color:var(--verde-600);box-shadow:0 0 0 4px var(--ouro-100)}
-.campo.invalido input{border-color:var(--risco-forte);box-shadow:0 0 0 4px var(--risco-fundo)}
+.campo textarea{min-height:190px;font-family:inherit;line-height:1.6;resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:#949C96}
+.campo input:hover,.campo select:hover,.campo textarea:hover{border-color:var(--verde-300)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--verde-600);box-shadow:0 0 0 4px var(--ouro-100)}
+.campo.invalido input,.campo.invalido textarea{border-color:var(--risco-forte);box-shadow:0 0 0 4px var(--risco-fundo)}
 .campo .ajuda{font-size:12.5px;color:var(--texto-3)}
 .campo .erro-campo{font-size:12.5px;font-weight:600;color:var(--risco)}
 .entrada .ver-senha{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:8px;background:none;color:var(--texto-3)}

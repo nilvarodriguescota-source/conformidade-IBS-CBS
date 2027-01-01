@@ -181,7 +181,7 @@ function iniciarEscolhaDoPlano(): void {
     const conta = `${milhar.format(notas)} notas por dia em ${dias} dias são ${milhar.format(total)} notas por mês. `;
     saida.innerHTML = esc(conta) + (plano
       ? `Plano que comporta: <b>${esc(plano.nome)}</b>. Se houver meses mais fortes, deixe uma folga.`
-      : `É mais do que o maior plano. <a href="index.html#contato"><b>Fale com a gente</b></a>.`);
+      : `É mais do que o maior plano. <a href="contato.html"><b>Fale com a gente</b></a>.`);
   };
   form.addEventListener("input", calcular);
   form.addEventListener("submit", (e) => e.preventDefault());

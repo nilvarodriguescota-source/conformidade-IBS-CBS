@@ -28,6 +28,11 @@
 # Site da empresa na raiz; o sistema de XML fica em /sistema.html (área do cliente em /conta.html).
 # Endereços sem ".html", para links e divulgação.
 [[redirects]]
+  from = "/contato"
+  to = "/contato.html"
+  status = 200
+
+[[redirects]]
   from = "/consultoria"
   to = "/consultoria.html"
   status = 200
