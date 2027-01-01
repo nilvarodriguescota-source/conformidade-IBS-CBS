@@ -1,0 +1,19 @@
+/* Fale Conosco (contato.html): página de mensagem */
+@import "../empresa-comum.css";
+@import "../vitrine.css";
+
+.m-grade{align-items:start}
+.m-canais{display:grid;gap:14px;justify-items:start;margin-top:32px}
+.m-canais .contato{font-size:15.5px;color:var(--noite-texto-2)}
+.m-canais a.contato:hover{color:var(--noite-texto)}
+.m-cartao{padding:clamp(24px,3.4vw,44px);border-radius:var(--r-xl);background:var(--superficie);color:var(--texto);box-shadow:var(--sombra-3)}
+.m-cartao h2{margin-bottom:24px;font-size:clamp(30px,3vw,38px);color:var(--verde-900)}
+.m-cartao .alerta{margin-bottom:20px}
+.m-cartao,.m-cartao .alerta{scroll-margin-top:calc(var(--altura-topo) + 24px)}
+.m-cartao [hidden]{display:none}
+.m-nota{margin:14px 0 0;font-size:13.5px;text-align:center;color:var(--texto-3)}
+.m-enviada{padding:clamp(20px,4vw,48px) 0;text-align:center}
+.m-enviada:focus{outline:none}
+.m-enviada>.i{width:56px;height:56px;margin:0 auto 18px;color:var(--ok)}
+.m-enviada h2{margin-bottom:12px}
+.m-enviada p{margin:0 0 26px;font-size:16.5px;line-height:1.6;overflow-wrap:anywhere;color:var(--texto-2)}

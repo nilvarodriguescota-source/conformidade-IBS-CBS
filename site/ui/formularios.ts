@@ -16,7 +16,7 @@ export function cnpjValido(cnpj: string): boolean {
 }
 
 /** Marca o campo como inválido e mostra a mensagem abaixo dele (ou limpa, com mensagem vazia). */
-export function erroNoCampo(input: HTMLInputElement, mensagem: string): void {
+export function erroNoCampo(input: HTMLInputElement | HTMLTextAreaElement, mensagem: string): void {
   const campo = input.closest(".campo");
   if (!campo) return;
   campo.classList.toggle("invalido", !!mensagem);
@@ -37,7 +37,7 @@ export function erroNoCampo(input: HTMLInputElement, mensagem: string): void {
 }
 
 export function limparErros(form: HTMLFormElement): void {
-  for (const input of $$<HTMLInputElement>("input", form)) erroNoCampo(input, "");
+  for (const input of $$<HTMLInputElement | HTMLTextAreaElement>("input, textarea", form)) erroNoCampo(input, "");
 }
 
 export function mostrarAlerta(el: HTMLElement | null, mensagem: string, tipo: "erro" | "aviso" | "sucesso" | "" = "erro", rolar = true): void {

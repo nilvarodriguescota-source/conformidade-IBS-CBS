@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fale Conosco · Sabores Estratégicos</title>
+<meta name="description" content="Envie uma mensagem para a Sabores Estratégicos sobre consultoria, ferramentas ou a sua empresa.">
+<meta name="theme-color" content="#0B140F">
+<link rel="icon" type="image/png" href="marca/icone.png">
+<link rel="stylesheet" href="site/css/contato.css">
+<script type="module" src="site/js/empresa.js"></script>
+<script type="module" src="site/js/contato.js"></script>
+</head>
+<body class="pagina-empresa" data-pagina="contato">
+<!-- @parte icones -->
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<!-- @parte cabecalho-empresa -->
+
+<main id="conteudo">
+<section class="v-hero no-escuro m-contato" id="inicio">
+  <div class="container">
+    <nav class="trilha-pao clara" aria-label="Você está em">
+      <a href="index.html">Sabores Estratégicos</a><span aria-hidden="true">/</span><span aria-current="page">Fale Conosco</span>
+    </nav>
+    <div class="v-hero-grade m-grade">
+      <div>
+        <h1>Vamos conversar sobre <em>a sua empresa?</em></h1>
+        <p class="lead">Conte o que você precisa. Sua mensagem chega direto ao nosso e-mail e respondemos em <span data-contato="horario"></span>.</p>
+        <div class="m-canais">
+          <span data-contato="email" data-icone></span>
+          <span data-contato="instagram" data-icone></span>
+        </div>
+      </div>
+      <div class="m-cartao">
+        <!-- Nome do formulário no painel do Netlify: "contato". O campo "subject" vira o assunto do e-mail e "email", o endereço de resposta. -->
+        <form name="contato" method="POST" data-netlify="true" netlify-honeypot="site" data-form-contato>
+          <input type="hidden" name="form-name" value="contato">
+          <p hidden><label>Não preencha este campo: <input name="site" tabindex="-1" autocomplete="off"></label></p>
+          <h2>Envie sua mensagem</h2>
+          <div class="alerta" role="alert" data-retorno hidden></div>
+          <div class="grade-campos">
+            <div class="campo">
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="campo">
+              <label for="email">Seu e-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="assunto">Assunto</label>
+            <input id="assunto" name="subject" data-remove-prefix type="text" maxlength="150" required>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="7" maxlength="5000" required></textarea>
+          </div>
+          <button class="btn btn-verde btn-grande btn-bloco" type="submit">Enviar mensagem <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
+          <p class="m-nota">Usamos seus dados só para responder a esta mensagem.</p>
+        </form>
+        <div class="m-enviada" data-enviada tabindex="-1" hidden>
+          <svg class="i" aria-hidden="true"><use href="#i-check-circulo"/></svg>
+          <h2>Mensagem enviada</h2>
+          <p>Obrigada pelo contato. A resposta vai para <strong data-enviada-email></strong>.</p>
+          <a class="btn btn-contorno" href="index.html">Voltar à página principal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- @parte rodape-empresa -->
+</body>
+</html>
