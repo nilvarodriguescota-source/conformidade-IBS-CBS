@@ -11,7 +11,7 @@
 export const vitrine = {
   /** Vídeo mostrando cada sistema em uso: cole o link do YouTube. Sem link, a página avisa "em breve" (Conformidade) ou não mostra a área. */
   videos: {
-    conformidade: null,
+    conformidade: "https://youtu.be/sMzXwDaEsW8",
     precificacao: null,
     "analise-clientes": null,
     diagnostico: null,
