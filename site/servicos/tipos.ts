@@ -78,6 +78,13 @@ export interface ResultadoUsoXmls extends UsoXmls {
   novos: number;
 }
 
+/** Acesso a uma das ferramentas vendidas à parte (tabela acessos_ferramentas). */
+export interface AcessoFerramenta {
+  ferramenta: string;
+  /** Fim do período pago (null = sem data para acabar). */
+  fimPeriodo: string | null;
+}
+
 export interface DadosCadastro {
   nome: string;
   email: string;
@@ -132,6 +139,8 @@ export interface ProvedorAutenticacao {
 export interface ProvedorPagamento {
   readonly nome: string;
   assinaturaAtual(usuario: Usuario): Promise<Assinatura | null>;
+  /** Ferramentas liberadas para o cliente (Precificação, Análise de Clientes, Diagnóstico), vencidas ou não. */
+  acessosFerramentas(usuario: Usuario): Promise<AcessoFerramenta[]>;
   /** Guarda o plano escolhido no cadastro como assinatura pendente, antes do pagamento. */
   registrarEscolhaDePlano(usuario: Usuario, planoId: string, ciclo: CicloCobranca): Promise<Assinatura>;
   iniciarCheckout(pedido: PedidoCheckout): Promise<ResultadoCheckout>;

@@ -58,6 +58,21 @@
   status = 200
 
 [[redirects]]
+  from = "/acesso-precificacao"
+  to = "/acesso-precificacao.html"
+  status = 200
+
+[[redirects]]
+  from = "/acesso-analise-clientes"
+  to = "/acesso-analise-clientes.html"
+  status = 200
+
+[[redirects]]
+  from = "/acesso-diagnostico"
+  to = "/acesso-diagnostico.html"
+  status = 200
+
+[[redirects]]
   from = "/ferramenta-precificacao"
   to = "/ferramenta-precificacao.html"
   status = 200

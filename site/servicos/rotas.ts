@@ -4,6 +4,7 @@
  */
 import { configuracaoPlanos, linkKiwify, planoDestaque, planoPorId } from "../config/planos.js";
 import { produto } from "../config/produto.js";
+import type { FerramentaId } from "../config/planos-ferramentas.js";
 import type { CicloCobranca } from "./tipos.js";
 
 function comParametros(pagina: string, parametros: Record<string, string | null | undefined>): string {
@@ -22,6 +23,9 @@ export const rotas = {
   recuperarSenha: "recuperar-senha.html",
   termos: "termos.html",
   privacidade: "privacidade.html",
+  /** Precificação, Análise de Clientes e Diagnóstico: a ferramenta e a página de acesso (login) dela. */
+  ferramentaPaga: (id: FerramentaId) => `${id}.html`,
+  acessoFerramenta: (id: FerramentaId, semAcesso = false) => comParametros(`acesso-${id}.html`, { "sem-acesso": semAcesso ? "1" : null }),
   entrar: (voltar?: string) => comParametros("entrar.html", { voltar }),
   /** "Assinar" leva direto ao checkout da Kiwify (a conta nasce da compra); sem link configurado, cai no cadastro. */
   cadastro: (plano?: string | null, ciclo?: CicloCobranca | null) =>

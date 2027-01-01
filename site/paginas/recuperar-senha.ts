@@ -1,10 +1,14 @@
 /** Recuperação de senha: pede ao provedor de autenticação o e-mail de redefinição. */
 import { autenticacao } from "../servicos/conta.js";
+import { destinoSeguro, parametro, rotas } from "../servicos/rotas.js";
 import { ErroServico } from "../servicos/tipos.js";
-import { $, aguardar, iniciarPagina, mensagemDeErro } from "../ui/comum.js";
+import { $, $$, aguardar, iniciarPagina, mensagemDeErro } from "../ui/comum.js";
 import { emailValido, erroNoCampo, mostrarAlerta } from "../ui/formularios.js";
 
 iniciarPagina();
+
+// Quem veio da página de acesso de uma ferramenta volta para ela
+$$<HTMLAnchorElement>("#conteudo a[href='entrar.html']").forEach((a) => (a.href = destinoSeguro(parametro("voltar"), rotas.entrar())));
 
 const form = $<HTMLFormElement>("[data-form-recuperar]")!;
 const retorno = $("[data-retorno]");

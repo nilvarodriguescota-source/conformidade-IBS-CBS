@@ -1,0 +1,21 @@
+<form class="auth-form" data-form-entrar novalidate>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@empresa.com.br" required>
+        </div>
+        <div class="campo">
+          <div class="campo-linha"><label for="senha">Senha</label><a class="auth-link" href="recuperar-senha.html" data-esqueci>Esqueci minha senha</a></div>
+          <div class="entrada">
+            <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button type="button" class="ver-senha" aria-label="Mostrar senha"><svg class="i" aria-hidden="true"><use href="#i-olho"/></svg></button>
+          </div>
+        </div>
+        <button class="btn btn-verde btn-grande btn-bloco" type="submit">Entrar <svg class="i i-seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </form>
+
+      <div data-link-acesso hidden>
+        <div class="auth-separador"><span>ou sem senha</span></div>
+        <div class="alerta" role="status" data-retorno-link hidden></div>
+        <button class="btn btn-contorno btn-grande btn-bloco" type="button" data-enviar-link><svg class="i i-sm" aria-hidden="true"><use href="#i-email"/></svg>Receber link de acesso por e-mail</button>
+        <p class="auth-rodape">Use o mesmo e-mail da compra. O link entra direto na sua conta.</p>
+      </div>

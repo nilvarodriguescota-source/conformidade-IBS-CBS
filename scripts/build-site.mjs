@@ -31,6 +31,16 @@ export function definicoesPublicas() {
   };
 }
 
+/** Ferramentas que só abrem com login e acesso liberado (site/servicos/ferramentas.ts). */
+const FERRAMENTAS_COM_LOGIN = ["precificacao", "analise-clientes", "diagnostico"];
+
+/** Esconde a página e carrega a conferência de acesso antes de qualquer outra coisa. */
+function comGuarda(html, id) {
+  const abre = /<head>/i;
+  if (!abre.test(html)) throw new Error(`${id}.html sem <head>: não dá para proteger a ferramenta.`);
+  return html.replace(abre, (h) => `${h}\n<script>document.documentElement.dataset.guarda="${id}";document.documentElement.style.visibility="hidden"</script>\n<script type="module" src="site/js/guarda-ferramenta.js"></script>`);
+}
+
 export async function construirSite({ raiz, pub }) {
   const site = join(raiz, "site");
   const saida = join(pub, "site");
@@ -82,6 +92,8 @@ export async function construirSite({ raiz, pub }) {
     readdirSync(join(dirHtml, "partes")).map((f) => [f.replace(/\.html$/, ""), readFileSync(join(dirHtml, "partes", f), "utf8")]),
   );
   for (const f of readdirSync(dirHtml).filter((f) => f.endsWith(".html"))) {
-    writeFileSync(join(pub, f), montarHtml(join(dirHtml, f), partes));
+    const html = montarHtml(join(dirHtml, f), partes);
+    const id = f.replace(/\.html$/, "");
+    writeFileSync(join(pub, f), FERRAMENTAS_COM_LOGIN.includes(id) ? comGuarda(html, id) : html);
   }
 }

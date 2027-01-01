@@ -2,7 +2,7 @@
 
 Lê a planilha de vendas (.xls ou .xlsx, uma aba por mês) e compara os períodos: evolução do faturamento, clientes novos e perdidos, e produtos.
 
-**Para usar:** abra a página `/analise-clientes` do site (menu Ferramentas → Análise de Clientes). O acesso é livre, sem login. A planilha é lida no próprio navegador; nada é enviado para fora nem fica guardado.
+**Para usar:** abra a página `/analise-clientes` do site (menu Ferramentas → Análise de Clientes). Abre com login e acesso liberado; nos endereços de teste, abre direto. A planilha é lida no próprio navegador; nada é enviado para fora nem fica guardado.
 
 A tela oferece duas planilhas-modelo para baixar e preencher (a ferramenta reconhece qual foi usada):
 

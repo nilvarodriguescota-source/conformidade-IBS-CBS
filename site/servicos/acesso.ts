@@ -7,7 +7,8 @@
  * registrar_uso_xmls), que é quem decide se uma análise pode ser contada.
  */
 import { catalogoRecursos, planoPorId, type Plano, type RecursoId } from "../config/planos.js";
-import type { Assinatura, Sessao } from "./tipos.js";
+import type { FerramentaId } from "../config/planos-ferramentas.js";
+import type { AcessoFerramenta, Assinatura, Sessao } from "./tipos.js";
 import { rotas } from "./rotas.js";
 
 export type MotivoAcesso =
@@ -101,4 +102,9 @@ export function podeUsar(recurso: RecursoId, sessao: Sessao | null, assinatura: 
 
 export function nomeDoRecurso(recurso: RecursoId): string {
   return catalogoRecursos[recurso].nome;
+}
+
+/** O cliente tem esta ferramenta, dentro do período pago? */
+export function ferramentaLiberada(acessos: AcessoFerramenta[], id: FerramentaId, agora = new Date()): boolean {
+  return acessos.some((a) => a.ferramenta === id && (a.fimPeriodo == null || new Date(a.fimPeriodo) > agora));
 }
